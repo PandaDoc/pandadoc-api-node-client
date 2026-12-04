@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Current status of a webhook subscription.
+*/
 export enum WebhookSubscriptionStatusEnum {
     Active = 'ACTIVE',
     Inactive = 'INACTIVE',

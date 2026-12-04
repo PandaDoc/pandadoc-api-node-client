@@ -11,6 +11,9 @@ import { ProductCatalogItemPriceTier } from '../models/ProductCatalogItemPriceTi
 import { ProductCatalogPricingMethodEnum } from '../models/ProductCatalogPricingMethodEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Price of a catalog item in one currency: a flat `price` or the volume `tiers`, together with the optional `cost`, billing type and billing cycle. 
+*/
 export class ProductCatalogItemPriceConfiguration {
     'currency': string;
     'price'?: number | null;

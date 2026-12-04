@@ -7,15 +7,18 @@
  * Do not edit the class manually.
  */
 
-import { ProductCatalogSearchCatalogItemResponseImagesInner } from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { HttpFile } from '../http/http';
 
+/**
+* A custom item referenced from a bundle in a response: its catalog uuid, display fields and the price used inside the bundle. 
+*/
 export class ProductCatalogCustomCatalogItemInBundle {
     'uuid'?: string;
     'title'?: string;
     'description'?: string | null;
     'imageUrl'?: string | null;
-    'images'?: Array<ProductCatalogSearchCatalogItemResponseImagesInner> | null;
+    'images'?: Array<ProductCatalogItemImage> | null;
     'price'?: number | null;
     'currency'?: string;
 
@@ -51,7 +54,7 @@ export class ProductCatalogCustomCatalogItemInBundle {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<ProductCatalogSearchCatalogItemResponseImagesInner>",
+            "type": "Array<ProductCatalogItemImage>",
             "format": ""
         },
         {

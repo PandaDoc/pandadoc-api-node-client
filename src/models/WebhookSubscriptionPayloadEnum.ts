@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Document sections that can be included in the webhook payload.
+*/
 export enum WebhookSubscriptionPayloadEnum {
     Metadata = 'metadata',
     Fields = 'fields',

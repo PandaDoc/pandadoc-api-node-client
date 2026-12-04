@@ -8,13 +8,18 @@
  */
 
 import { DocumentAttachmentResponseCreatedBy } from '../models/DocumentAttachmentResponseCreatedBy';
+import { DocumentAttachmentTypeEnum } from '../models/DocumentAttachmentTypeEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* A file attached to a document.
+*/
 export class DocumentAttachmentResponse {
     'uuid'?: string;
     'dateCreated'?: string;
     'createdBy'?: DocumentAttachmentResponseCreatedBy;
     'name'?: string | null;
+    'type'?: DocumentAttachmentTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -44,6 +49,12 @@ export class DocumentAttachmentResponse {
             "baseName": "name",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "type",
+            "baseName": "type",
+            "type": "DocumentAttachmentTypeEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -53,3 +64,5 @@ export class DocumentAttachmentResponse {
     public constructor() {
     }
 }
+
+

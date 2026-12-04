@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* A member of the workspace with their profile, role, license and verification state.
+*/
 export class MemberDetailsResponse {
     /**
     * A unique identifier of the user in the organization.
@@ -45,7 +48,7 @@ export class MemberDetailsResponse {
     /**
     * A boolean value that identifies if the email is verified.
     */
-    'emailsVerified'?: boolean;
+    'emailVerified'?: boolean;
     /**
     * A member\'s role in the workspace.
     */
@@ -117,8 +120,8 @@ export class MemberDetailsResponse {
             "format": ""
         },
         {
-            "name": "emailsVerified",
-            "baseName": "emails_verified",
+            "name": "emailVerified",
+            "baseName": "email_verified",
             "type": "boolean",
             "format": ""
         },

@@ -8,11 +8,14 @@
  */
 
 import { NotarizationRequestDetailsResponseCreatedBy } from '../models/NotarizationRequestDetailsResponseCreatedBy';
-import { NotarizationRequestDetailsResponseInviteesInner } from '../models/NotarizationRequestDetailsResponseInviteesInner';
 import { NotarizationRequestDetailsResponseRecording } from '../models/NotarizationRequestDetailsResponseRecording';
-import { NotarizationRequestDetailsResponseSignedDocumentsInner } from '../models/NotarizationRequestDetailsResponseSignedDocumentsInner';
+import { NotarizationRequestInvitee } from '../models/NotarizationRequestInvitee';
+import { NotarizationSignedDocument } from '../models/NotarizationSignedDocument';
 import { HttpFile } from '../http/http';
 
+/**
+* Detailed view of a single notarization request, including its status, participants, signed documents and session recording.
+*/
 export class NotarizationRequestDetailsResponse {
     /**
     * A unique identifier of the notarization request.
@@ -39,9 +42,17 @@ export class NotarizationRequestDetailsResponse {
     */
     'dateCompleted'?: Date | null;
     'createdBy'?: NotarizationRequestDetailsResponseCreatedBy;
-    'invitees'?: Array<NotarizationRequestDetailsResponseInviteesInner>;
-    'signedDocuments'?: Array<NotarizationRequestDetailsResponseSignedDocumentsInner>;
+    'invitees'?: Array<NotarizationRequestInvitee>;
+    'signedDocuments'?: Array<NotarizationSignedDocument>;
     'recording'?: NotarizationRequestDetailsResponseRecording | null;
+    /**
+    * The reason why the notarization session was terminated. Only present when the request status is INCOMPLETE.
+    */
+    'terminationReason'?: NotarizationRequestDetailsResponseTerminationReasonEnum | null;
+    /**
+    * Additional details about the termination reason provided by the notary. Only present when the request status is INCOMPLETE.
+    */
+    'terminationDetails'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -93,19 +104,31 @@ export class NotarizationRequestDetailsResponse {
         {
             "name": "invitees",
             "baseName": "invitees",
-            "type": "Array<NotarizationRequestDetailsResponseInviteesInner>",
+            "type": "Array<NotarizationRequestInvitee>",
             "format": ""
         },
         {
             "name": "signedDocuments",
             "baseName": "signed_documents",
-            "type": "Array<NotarizationRequestDetailsResponseSignedDocumentsInner>",
+            "type": "Array<NotarizationSignedDocument>",
             "format": ""
         },
         {
             "name": "recording",
             "baseName": "recording",
             "type": "NotarizationRequestDetailsResponseRecording",
+            "format": ""
+        },
+        {
+            "name": "terminationReason",
+            "baseName": "termination_reason",
+            "type": "NotarizationRequestDetailsResponseTerminationReasonEnum",
+            "format": ""
+        },
+        {
+            "name": "terminationDetails",
+            "baseName": "termination_details",
+            "type": "string",
             "format": ""
         }    ];
 
@@ -126,5 +149,12 @@ export enum NotarizationRequestDetailsResponseStatusEnum {
     Completed = 'COMPLETED',
     Incomplete = 'INCOMPLETE',
     Cancelled = 'CANCELLED'
+}
+export enum NotarizationRequestDetailsResponseTerminationReasonEnum {
+    SignerNoShow = 'SIGNER_NO_SHOW',
+    AudioVideoIssue = 'AUDIO_VIDEO_ISSUE',
+    FailedIdentityVerification = 'FAILED_IDENTITY_VERIFICATION',
+    TestSession = 'TEST_SESSION',
+    Other = 'OTHER'
 }
 

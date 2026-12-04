@@ -11,6 +11,9 @@ import { WebhookEventErrorEnum } from '../models/WebhookEventErrorEnum';
 import { WebhookEventTriggerEnum } from '../models/WebhookEventTriggerEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Summary of a single webhook delivery attempt shown in the event list.
+*/
 export class WebhookEventItemResponse {
     /**
     * Unique webhook subscription event identifier

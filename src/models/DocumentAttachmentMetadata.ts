@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Name settings applied to a file being attached to a document.
+*/
 export class DocumentAttachmentMetadata {
     /**
     * Optional name to set for uploaded file

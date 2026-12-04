@@ -9,12 +9,15 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Identity and completion state shared by the recipients and recipient groups a field can be assigned to.
+*/
 export class RecipientAssignmentDetails {
     'id'?: string;
     'email'?: string;
     'recipientType'?: string;
     'roles'?: Array<string>;
-    'signingOrder'?: number;
+    'signingOrder'?: number | null;
     'hasCompleted'?: boolean;
 
     static readonly discriminator: string | undefined = undefined;

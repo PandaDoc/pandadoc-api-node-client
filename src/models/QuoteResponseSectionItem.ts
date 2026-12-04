@@ -7,8 +7,9 @@
  * Do not edit the class manually.
  */
 
+import { QuoteResponseSectionItemDiscountsValue } from '../models/QuoteResponseSectionItemDiscountsValue';
 import { QuoteResponseSectionItemOptions } from '../models/QuoteResponseSectionItemOptions';
-import { QuoteResponseSummaryDiscountsValue } from '../models/QuoteResponseSummaryDiscountsValue';
+import { QuoteUpdateRequestBillingFrequencyEnum } from '../models/QuoteUpdateRequestBillingFrequencyEnum';
 import { HttpFile } from '../http/http';
 
 export class QuoteResponseSectionItem {
@@ -19,20 +20,26 @@ export class QuoteResponseSectionItem {
     'qty'?: string | null;
     'price'?: string | null;
     'cost'?: string | null;
-    'billingFrequency'?: string | null;
+    'billingFrequency'?: QuoteUpdateRequestBillingFrequencyEnum | null;
     'contractTerm'?: string | null;
     'pricingMethod'?: string | null;
     'type'?: string | null;
     'referenceType'?: string | null;
     'options'?: QuoteResponseSectionItemOptions | null;
     'customColumns'?: { [key: string]: string; } | null;
+    'formulaColumns'?: { [key: string]: string | null; } | null;
     'externalColumns'?: { [key: string]: string; };
-    'discounts'?: { [key: string]: QuoteResponseSummaryDiscountsValue; } | null;
-    'taxes'?: { [key: string]: QuoteResponseSummaryDiscountsValue; } | null;
-    'fees'?: { [key: string]: QuoteResponseSummaryDiscountsValue; } | null;
+    'discounts'?: { [key: string]: QuoteResponseSectionItemDiscountsValue; } | null;
+    'taxes'?: { [key: string]: QuoteResponseSectionItemDiscountsValue; } | null;
+    'fees'?: { [key: string]: QuoteResponseSectionItemDiscountsValue; } | null;
     'multipliers'?: { [key: string]: string; } | null;
     'total'?: string | null;
     'overallTotal'?: string | null;
+    'totalQty'?: string | null;
+    'referenceId'?: string | null;
+    'thumbnail'?: string | null;
+    'images'?: Array<string> | null;
+    'mergedData'?: any | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -84,7 +91,7 @@ export class QuoteResponseSectionItem {
         {
             "name": "billingFrequency",
             "baseName": "billing_frequency",
-            "type": "string",
+            "type": "QuoteUpdateRequestBillingFrequencyEnum",
             "format": ""
         },
         {
@@ -124,6 +131,12 @@ export class QuoteResponseSectionItem {
             "format": ""
         },
         {
+            "name": "formulaColumns",
+            "baseName": "formula_columns",
+            "type": "{ [key: string]: string | null; }",
+            "format": ""
+        },
+        {
             "name": "externalColumns",
             "baseName": "external_columns",
             "type": "{ [key: string]: string; }",
@@ -132,19 +145,19 @@ export class QuoteResponseSectionItem {
         {
             "name": "discounts",
             "baseName": "discounts",
-            "type": "{ [key: string]: QuoteResponseSummaryDiscountsValue; }",
+            "type": "{ [key: string]: QuoteResponseSectionItemDiscountsValue; }",
             "format": ""
         },
         {
             "name": "taxes",
             "baseName": "taxes",
-            "type": "{ [key: string]: QuoteResponseSummaryDiscountsValue; }",
+            "type": "{ [key: string]: QuoteResponseSectionItemDiscountsValue; }",
             "format": ""
         },
         {
             "name": "fees",
             "baseName": "fees",
-            "type": "{ [key: string]: QuoteResponseSummaryDiscountsValue; }",
+            "type": "{ [key: string]: QuoteResponseSectionItemDiscountsValue; }",
             "format": ""
         },
         {
@@ -164,6 +177,36 @@ export class QuoteResponseSectionItem {
             "baseName": "overall_total",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "totalQty",
+            "baseName": "total_qty",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "referenceId",
+            "baseName": "reference_id",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "thumbnail",
+            "baseName": "thumbnail",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "images",
+            "baseName": "images",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "mergedData",
+            "baseName": "merged_data",
+            "type": "any",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -173,3 +216,5 @@ export class QuoteResponseSectionItem {
     public constructor() {
     }
 }
+
+

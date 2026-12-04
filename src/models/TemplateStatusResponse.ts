@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Template processing status returned while a template is being created.
+*/
 export class TemplateStatusResponse {
     'id'?: string;
     'name'?: string;

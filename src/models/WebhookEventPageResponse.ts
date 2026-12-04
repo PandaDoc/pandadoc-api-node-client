@@ -10,6 +10,9 @@
 import { WebhookEventItemResponse } from '../models/WebhookEventItemResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* A page of webhook delivery events recorded for the workspace.
+*/
 export class WebhookEventPageResponse {
     'items'?: Array<WebhookEventItemResponse>;
 

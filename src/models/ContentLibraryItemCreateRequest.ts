@@ -9,7 +9,14 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request payload for creating a content library item.
+*/
 export class ContentLibraryItemCreateRequest {
+    /**
+    * Only applicable when creating a content library item from a DOCX file. When `true`, the DOCX is converted into editable content, so the resulting content library item can be edited. 
+    */
+    'editable'?: boolean;
     /**
     * The name of the Content Library Item.
     */
@@ -20,6 +27,12 @@ export class ContentLibraryItemCreateRequest {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "editable",
+            "baseName": "editable",
+            "type": "boolean",
+            "format": ""
+        },
         {
             "name": "name",
             "baseName": "name",

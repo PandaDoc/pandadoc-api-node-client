@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Event type that triggered the webhook delivery.
+*/
 export enum WebhookEventTriggerEnum {
     RecipientCompleted = 'recipient_completed',
     DocumentUpdated = 'document_updated',
@@ -22,5 +25,7 @@ export enum WebhookEventTriggerEnum {
     TemplateUpdated = 'template_updated',
     TemplateDeleted = 'template_deleted',
     ContentLibraryItemCreated = 'content_library_item_created',
-    ContentLibraryItemCreationFailed = 'content_library_item_creation_failed'
+    ContentLibraryItemCreationFailed = 'content_library_item_creation_failed',
+    RecipientQesVerified = 'recipient_qes_verified',
+    RecipientViewed = 'recipient_viewed'
 }

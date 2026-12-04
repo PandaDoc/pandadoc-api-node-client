@@ -9,12 +9,16 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* The document as it stands after being reverted to draft.
+*/
 export class DocumentRevertToDraftResponse {
     'id'?: string;
     'name'?: string;
     'status'?: string;
     'dateCreated'?: string;
     'dateModified'?: string;
+    'dateCompleted'?: string | null;
     'expirationDate'?: string | null;
     'version'?: string;
 
@@ -50,6 +54,12 @@ export class DocumentRevertToDraftResponse {
         {
             "name": "dateModified",
             "baseName": "date_modified",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dateCompleted",
+            "baseName": "date_completed",
             "type": "string",
             "format": ""
         },

@@ -9,7 +9,7 @@ const PDF_URL =
   "https://cdn2.hubspot.net/hubfs/2127247/public-templates/SamplePandaDocPdf_FieldTags.pdf";
 
 async function createDocumentFromPdfUrl(
-  apiInstance: pd_api.DocumentsApi
+  apiInstance: pd_api.CreateDocumentsApi
 ): Promise<pd_api.DocumentCreateResponse> {
   const documentCreateRequest: pd_api.DocumentCreateRequest = {
     name: "Sample Document from PDF with Field Tags",
@@ -22,16 +22,12 @@ async function createDocumentFromPdfUrl(
         lastName: "Ron",
         role: "user",
         signingOrder: 1,
-        type: pd_api.CreateDocumentActorTypeEnum.Recipient,
-        name: "",
       },
       {
         email: "john@example.com",
         firstName: "John",
         lastName: "Doe",
         signingOrder: 2,
-        type: pd_api.CreateDocumentActorTypeEnum.Recipient,
-        name: "",
       },
     ],
     fields: {
@@ -51,7 +47,7 @@ async function createDocumentFromPdfUrl(
 }
 
 async function ensureDocumentCreated(
-  apiInstance: pd_api.DocumentsApi,
+  apiInstance: pd_api.RetrieveDocumentsDetailsApi,
   document: pd_api.DocumentCreateResponse
 ): Promise<void> {
   /*
@@ -77,7 +73,7 @@ async function ensureDocumentCreated(
     retries++;
 
     let response = await apiInstance.statusDocument({
-      id: String(document.id),
+      documentId: String(document.id),
     });
     if (response.status === "document.draft") {
       return;
@@ -88,11 +84,11 @@ async function ensureDocumentCreated(
 }
 
 async function sendDocument(
-  apiInstance: pd_api.DocumentsApi,
+  apiInstance: pd_api.SendSignDocumentsApi,
   document: pd_api.DocumentCreateResponse
 ): Promise<void> {
   await apiInstance.sendDocument({
-    id: String(document.id),
+    documentId: String(document.id),
     documentSendRequest: {
       silent: false,
       subject: "Sent via Node SDK",
@@ -103,20 +99,22 @@ async function sendDocument(
 
 async function runExample(): Promise<void> {
   let cfg = pd_api.createConfiguration({
-    authMethods: { apiKey: `API-Key ${API_KEY}` }, // or authMethods: {oauth2: `Bearer ${OAUTH2_KEY}`}
+    authMethods: { apiKey: `API-Key ${API_KEY}` }, // or authMethods: { oauth2: { accessToken: OAUTH2_KEY } }
     baseServer: new pd_api.ServerConfiguration(
       // Defining the host is optional and defaults to https://api.pandadoc.com
       "https://api.pandadoc.com",
       {}
     ),
   });
-  const apiInstance = new pd_api.DocumentsApi(cfg);
+  const createDocumentsApi = new pd_api.CreateDocumentsApi(cfg);
+  const retrieveDocumentsApi = new pd_api.RetrieveDocumentsDetailsApi(cfg);
+  const sendSignDocumentsApi = new pd_api.SendSignDocumentsApi(cfg);
 
   try {
-    let createdDocument = await createDocumentFromPdfUrl(apiInstance);
+    let createdDocument = await createDocumentFromPdfUrl(createDocumentsApi);
     console.log("Document was successfully uploaded: %o", createdDocument);
-    await ensureDocumentCreated(apiInstance, createdDocument);
-    await sendDocument(apiInstance, createdDocument);
+    await ensureDocumentCreated(retrieveDocumentsApi, createdDocument);
+    await sendDocument(sendSignDocumentsApi, createdDocument);
     console.log(
       "Document was successfully created and sent to the recipients!"
     );

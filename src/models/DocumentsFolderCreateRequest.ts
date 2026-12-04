@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for creating a folder in the documents folder tree.
+*/
 export class DocumentsFolderCreateRequest {
     /**
     * Name the folder for the Documents you are creating.

@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { ContentLibraryItemListResponseResultsInner } from '../models/ContentLibraryItemListResponseResultsInner';
+import { ContentLibraryItemListItem } from '../models/ContentLibraryItemListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Paginated list of content library items.
+*/
 export class ContentLibraryItemListResponse {
-    'results'?: Array<ContentLibraryItemListResponseResultsInner>;
+    'results'?: Array<ContentLibraryItemListItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +24,7 @@ export class ContentLibraryItemListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<ContentLibraryItemListResponseResultsInner>",
+            "type": "Array<ContentLibraryItemListItem>",
             "format": ""
         }    ];
 

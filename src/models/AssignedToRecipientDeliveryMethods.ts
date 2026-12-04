@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Delivery channels enabled for the recipient a field is assigned to.
+*/
 export class AssignedToRecipientDeliveryMethods {
     'sms'?: boolean;
     'email'?: boolean;

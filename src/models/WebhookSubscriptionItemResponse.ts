@@ -12,6 +12,9 @@ import { WebhookSubscriptionStatusEnum } from '../models/WebhookSubscriptionStat
 import { WebhookSubscriptionTriggerEnum } from '../models/WebhookSubscriptionTriggerEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* A webhook subscription with its delivery URL, trigger list, payload options and current status.
+*/
 export class WebhookSubscriptionItemResponse {
     'uuid'?: string | null;
     'name'?: string;

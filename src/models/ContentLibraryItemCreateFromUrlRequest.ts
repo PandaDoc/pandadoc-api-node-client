@@ -9,15 +9,22 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Create a content library item from a publicly accessible file URL.
+*/
 export class ContentLibraryItemCreateFromUrlRequest {
-    /**
-    * The name of the Content Library Item.
-    */
-    'name'?: string;
     /**
     * Secure (HTTPS) and publicly accessible URL to the PDF document.
     */
     'url'?: string;
+    /**
+    * Only applicable when creating a content library item from a DOCX file. When `true`, the DOCX is converted into editable content, so the resulting content library item can be edited. 
+    */
+    'editable'?: boolean;
+    /**
+    * The name of the Content Library Item.
+    */
+    'name'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -25,14 +32,20 @@ export class ContentLibraryItemCreateFromUrlRequest {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "name",
-            "baseName": "name",
+            "name": "url",
+            "baseName": "url",
             "type": "string",
             "format": ""
         },
         {
-            "name": "url",
-            "baseName": "url",
+            "name": "editable",
+            "baseName": "editable",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "name",
+            "baseName": "name",
             "type": "string",
             "format": ""
         }    ];

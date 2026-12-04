@@ -8,16 +8,19 @@
  */
 
 import { CreateDocumentActor } from '../models/CreateDocumentActor';
-import { DocumentCreateByTemplateRequestContentPlaceholdersInner } from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInner';
+import { DocumentContentPlaceholder } from '../models/DocumentContentPlaceholder';
 import { DocumentCreateByTemplateRequestFieldsValue } from '../models/DocumentCreateByTemplateRequestFieldsValue';
-import { DocumentCreateByTemplateRequestImagesInner } from '../models/DocumentCreateByTemplateRequestImagesInner';
 import { DocumentCreateByTemplateRequestOwner } from '../models/DocumentCreateByTemplateRequestOwner';
-import { DocumentCreateByTemplateRequestTextsInner } from '../models/DocumentCreateByTemplateRequestTextsInner';
-import { DocumentCreateByTemplateRequestTokensInner } from '../models/DocumentCreateByTemplateRequestTokensInner';
+import { DocumentImageBlock } from '../models/DocumentImageBlock';
+import { DocumentTextBlock } from '../models/DocumentTextBlock';
 import { PricingTableRequest } from '../models/PricingTableRequest';
 import { TableRequest } from '../models/TableRequest';
+import { TokenValue } from '../models/TokenValue';
 import { HttpFile } from '../http/http';
 
+/**
+* Create a document from an existing PandaDoc template, pre-filling recipients, fields, tokens and content blocks.
+*/
 export class DocumentCreateByTemplateRequest {
     /**
     * The ID of a template you want to use. You can copy it from an in app template url such as `https://app.pandadoc.com/a/#/templates/{ID}/content`. A template ID is also obtained by listing templates.
@@ -30,7 +33,7 @@ export class DocumentCreateByTemplateRequest {
     /**
     * You can pass a list of images to image blocks (one image in one block) for replacement.
     */
-    'images'?: Array<DocumentCreateByTemplateRequestImagesInner>;
+    'images'?: Array<DocumentImageBlock>;
     /**
     * Information to construct or populate a pricing table can be passed when creating a document. All product information must be passed when creating a new document. Products stored in PandaDoc cannot be used to populate table rows at this time. Keep in mind that this is an array, so multiple table objects can be passed to a document. Make sure that \"Automatically add products to this table\" is enabled in the PandaDoc template pricing tables you wish to populate via API.
     */
@@ -42,7 +45,7 @@ export class DocumentCreateByTemplateRequest {
     /**
     * You can pass a list of rich text values to pre-fill text blocks in a template. This is useful for inserting dynamic content like introductions or terms and conditions. Markdown is supported.
     */
-    'texts'?: Array<DocumentCreateByTemplateRequestTextsInner>;
+    'texts'?: Array<DocumentTextBlock>;
     /**
     * Set this parameter as true if you want to detect title variables in the document.
     */
@@ -50,7 +53,7 @@ export class DocumentCreateByTemplateRequest {
     /**
     * You may replace Content Library Item Placeholders with a few content library items each and pre-fill fields/variables values, pricing table items, and assign recipients to roles from there.
     */
-    'contentPlaceholders'?: Array<DocumentCreateByTemplateRequestContentPlaceholdersInner>;
+    'contentPlaceholders'?: Array<DocumentContentPlaceholder>;
     /**
     * Name the document you are creating.
     */
@@ -67,7 +70,7 @@ export class DocumentCreateByTemplateRequest {
     /**
     * Also known as variables. Pass values for the variables in the template to render them into the created document or make them available for insertion later.
     */
-    'tokens'?: Array<DocumentCreateByTemplateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
     /**
     * You can pass any data in a key-value format to associate it with a document. Searching by metadata is available in the List Documents endpoint and is also included in the Document Details response.
     */
@@ -97,7 +100,7 @@ export class DocumentCreateByTemplateRequest {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<DocumentCreateByTemplateRequestImagesInner>",
+            "type": "Array<DocumentImageBlock>",
             "format": ""
         },
         {
@@ -115,7 +118,7 @@ export class DocumentCreateByTemplateRequest {
         {
             "name": "texts",
             "baseName": "texts",
-            "type": "Array<DocumentCreateByTemplateRequestTextsInner>",
+            "type": "Array<DocumentTextBlock>",
             "format": ""
         },
         {
@@ -127,7 +130,7 @@ export class DocumentCreateByTemplateRequest {
         {
             "name": "contentPlaceholders",
             "baseName": "content_placeholders",
-            "type": "Array<DocumentCreateByTemplateRequestContentPlaceholdersInner>",
+            "type": "Array<DocumentContentPlaceholder>",
             "format": ""
         },
         {
@@ -157,7 +160,7 @@ export class DocumentCreateByTemplateRequest {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentCreateByTemplateRequestTokensInner>",
+            "type": "Array<TokenValue>",
             "format": ""
         },
         {

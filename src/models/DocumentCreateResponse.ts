@@ -7,10 +7,13 @@
  * Do not edit the class manually.
  */
 
-import { DocumentCreateResponseLinksInner } from '../models/DocumentCreateResponseLinksInner';
 import { DocumentStatusEnum } from '../models/DocumentStatusEnum';
+import { ResourceLink } from '../models/ResourceLink';
 import { HttpFile } from '../http/http';
 
+/**
+* The document created by the request, returned while its content is still being processed.
+*/
 export class DocumentCreateResponse {
     'id'?: string;
     'name'?: string;
@@ -20,7 +23,7 @@ export class DocumentCreateResponse {
     'expirationDate'?: string | null;
     'version'?: string | null;
     'uuid'?: string;
-    'links'?: Array<DocumentCreateResponseLinksInner>;
+    'links'?: Array<ResourceLink>;
     'infoMessage'?: string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -79,7 +82,7 @@ export class DocumentCreateResponse {
         {
             "name": "links",
             "baseName": "links",
-            "type": "Array<DocumentCreateResponseLinksInner>",
+            "type": "Array<ResourceLink>",
             "format": ""
         },
         {

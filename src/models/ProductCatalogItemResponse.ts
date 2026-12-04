@@ -7,12 +7,15 @@
  * Do not edit the class manually.
  */
 
-import { ProductCatalogItemResponseBundleItemsInner } from '../models/ProductCatalogItemResponseBundleItemsInner';
-import { ProductCatalogItemResponseDefaultPriceConfiguration } from '../models/ProductCatalogItemResponseDefaultPriceConfiguration';
-import { ProductCatalogItemResponseVariantsInner } from '../models/ProductCatalogItemResponseVariantsInner';
+import { ProductCatalogItemPriceConfigurationResponse } from '../models/ProductCatalogItemPriceConfigurationResponse';
+import { ProductCatalogItemResponseBundleItem } from '../models/ProductCatalogItemResponseBundleItem';
+import { ProductCatalogItemVariant } from '../models/ProductCatalogItemVariant';
 import { ProductCatalogTypeEnum } from '../models/ProductCatalogTypeEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* A product catalog item as returned by the API. Bundles additionally carry `bundle_items`, and every item exposes its default price configuration plus one entry per product variant. 
+*/
 export class ProductCatalogItemResponse {
     'uuid'?: string;
     'title'?: string;
@@ -23,9 +26,9 @@ export class ProductCatalogItemResponse {
     'categoryId'?: string | null;
     'categoryName'?: string | null;
     'type'?: ProductCatalogTypeEnum;
-    'bundleItems'?: Array<ProductCatalogItemResponseBundleItemsInner> | null;
-    'defaultPriceConfiguration'?: ProductCatalogItemResponseDefaultPriceConfiguration;
-    'variants'?: Array<ProductCatalogItemResponseVariantsInner>;
+    'bundleItems'?: Array<ProductCatalogItemResponseBundleItem> | null;
+    'defaultPriceConfiguration'?: ProductCatalogItemPriceConfigurationResponse;
+    'variants'?: Array<ProductCatalogItemVariant>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -89,19 +92,19 @@ export class ProductCatalogItemResponse {
         {
             "name": "bundleItems",
             "baseName": "bundle_items",
-            "type": "Array<ProductCatalogItemResponseBundleItemsInner>",
+            "type": "Array<ProductCatalogItemResponseBundleItem>",
             "format": ""
         },
         {
             "name": "defaultPriceConfiguration",
             "baseName": "default_price_configuration",
-            "type": "ProductCatalogItemResponseDefaultPriceConfiguration",
+            "type": "ProductCatalogItemPriceConfigurationResponse",
             "format": ""
         },
         {
             "name": "variants",
             "baseName": "variants",
-            "type": "Array<ProductCatalogItemResponseVariantsInner>",
+            "type": "Array<ProductCatalogItemVariant>",
             "format": ""
         }    ];
 

@@ -1,6 +1,6 @@
 {
   "name": "pandadoc-node-client",
-  "version": "7.0.0-rc.9",
+  "version": "7.0.0-rc.87",
   "description": "The Official PandaDoc Node client SDK",
   "author": "PandaDoc",
   "repository": {
@@ -20,8 +20,9 @@
   "type": "commonjs",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/index.js"
     }
   },
   "files": [

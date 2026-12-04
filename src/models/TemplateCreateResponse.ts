@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Template created by a create-template request.
+*/
 export class TemplateCreateResponse {
     'id'?: string;
     'name'?: string;

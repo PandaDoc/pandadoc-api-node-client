@@ -9,10 +9,14 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Selection behaviour of a quote section: whether the section is optional, whether it is selected by default, how many of its items a recipient may pick, and whether data merge is enabled for it. 
+*/
 export class QuoteSectionSettings {
     'optional'?: boolean;
     'selected'?: boolean;
     'selectionType'?: QuoteSectionSettingsSelectionTypeEnum;
+    'dataMergeEnabled'?: boolean;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -35,6 +39,12 @@ export class QuoteSectionSettings {
             "name": "selectionType",
             "baseName": "selection_type",
             "type": "QuoteSectionSettingsSelectionTypeEnum",
+            "format": ""
+        },
+        {
+            "name": "dataMergeEnabled",
+            "baseName": "data_merge_enabled",
+            "type": "boolean",
             "format": ""
         }    ];
 

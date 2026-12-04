@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* The shared key used to verify the signature of webhook deliveries.
+*/
 export class WebhookSubscriptionSharedKeyResponse {
     'sharedKey'?: string;
 

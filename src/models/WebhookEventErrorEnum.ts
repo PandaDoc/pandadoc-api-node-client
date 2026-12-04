@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Reason a webhook delivery failed.
+*/
 export enum WebhookEventErrorEnum {
     InternalError = 'INTERNAL_ERROR',
     NotValidUrl = 'NOT_VALID_URL',

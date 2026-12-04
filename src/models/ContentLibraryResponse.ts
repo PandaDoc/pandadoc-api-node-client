@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* A content library item returned by write operations, with its processing status.
+*/
 export class ContentLibraryResponse {
     'id'?: string;
     'name'?: string;

@@ -11,13 +11,14 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { ChangeDocumentStatus409Response } from '../models/ChangeDocumentStatus409Response';
-import { CreateDocument400Response } from '../models/CreateDocument400Response';
+import { AuthenticationError } from '../models/AuthenticationError';
+import { ConflictError } from '../models/ConflictError';
 import { DocumentAttachmentRequest } from '../models/DocumentAttachmentRequest';
 import { DocumentAttachmentResponse } from '../models/DocumentAttachmentResponse';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { StatusDocument404Response } from '../models/StatusDocument404Response';
+import { DocumentLockedResponse } from '../models/DocumentLockedResponse';
+import { NotFoundError } from '../models/NotFoundError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
+import { ValidationError } from '../models/ValidationError';
 
 /**
  * no description
@@ -27,15 +28,15 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Creates an attachment for a particular document
      * Create Document Attachment
-     * @param id Document UUID
-     * @param documentAttachmentRequest 
+     * @param documentId Specify document ID. 
+     * @param documentAttachmentRequest The attachment to create: a publicly accessible &#x60;source&#x60; URL of the file, plus the &#x60;name&#x60; it should be stored under in the document. 
      */
-    public async createDocumentAttachment(id: string, documentAttachmentRequest: DocumentAttachmentRequest, _options?: Configuration): Promise<RequestContext> {
+    public async createDocumentAttachment(documentId: string, documentAttachmentRequest: DocumentAttachmentRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "createDocumentAttachment", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "createDocumentAttachment", "documentId");
         }
 
 
@@ -46,8 +47,8 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/documents/{document_id}/attachments'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
@@ -88,24 +89,24 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Creates an attachment for a particular document
      * Create Document Attachment From Upload
-     * @param id Document UUID
+     * @param documentId Specify document ID. 
      * @param file Binary file to be attached to a document
      * @param name Optional name to set for uploaded file
      */
-    public async createDocumentAttachmentFromFileUpload(id: string, file?: HttpFile, name?: string, _options?: Configuration): Promise<RequestContext> {
+    public async createDocumentAttachmentFromUpload(documentId: string, file?: HttpFile, name?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "createDocumentAttachmentFromFileUpload", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "createDocumentAttachmentFromUpload", "documentId");
         }
 
 
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments?upload'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/documents/{document_id}/attachments?upload'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
@@ -166,15 +167,15 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Deletes an attachment from the document.
      * Delete Document Attachment
-     * @param id Document UUID.
+     * @param documentId Specify document ID. 
      * @param attachmentId Attachment UUID.
      */
-    public async deleteDocumentAttachment(id: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
+    public async deleteDocumentAttachment(documentId: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "deleteDocumentAttachment", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "deleteDocumentAttachment", "documentId");
         }
 
 
@@ -185,8 +186,8 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments/{attachment_id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)))
+        const localVarPath = '/public/v1/documents/{document_id}/attachments/{attachment_id}'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)))
             .replace('{' + 'attachment_id' + '}', encodeURIComponent(String(attachmentId)));
 
         // Make Request Context
@@ -216,16 +217,16 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
 
     /**
      * Returns details of the specific document\'s attachment.
-     * Document Attachment Details
-     * @param id Document UUID.
+     * Get Document Attachment Details
+     * @param documentId Specify document ID. 
      * @param attachmentId Attachment UUID.
      */
-    public async detailsDocumentAttachment(id: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
+    public async detailsDocumentAttachment(documentId: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "detailsDocumentAttachment", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "detailsDocumentAttachment", "documentId");
         }
 
 
@@ -236,8 +237,8 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments/{attachment_id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)))
+        const localVarPath = '/public/v1/documents/{document_id}/attachments/{attachment_id}'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)))
             .replace('{' + 'attachment_id' + '}', encodeURIComponent(String(attachmentId)));
 
         // Make Request Context
@@ -268,15 +269,15 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Download an attachment by ID.
      * Download Document Attachment
-     * @param id Document UUID.
+     * @param documentId Specify document ID. 
      * @param attachmentId Attachment UUID.
      */
-    public async downloadDocumentAttachment(id: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
+    public async downloadDocumentAttachment(documentId: string, attachmentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "downloadDocumentAttachment", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "downloadDocumentAttachment", "documentId");
         }
 
 
@@ -287,8 +288,8 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments/{attachment_id}/download'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)))
+        const localVarPath = '/public/v1/documents/{document_id}/attachments/{attachment_id}/download'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)))
             .replace('{' + 'attachment_id' + '}', encodeURIComponent(String(attachmentId)));
 
         // Make Request Context
@@ -319,20 +320,20 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Returns a list of attachments associated with a specified document.
      * List Document Attachments
-     * @param id Document UUID
+     * @param documentId Specify document ID.
      */
-    public async listDocumentAttachments(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async listDocumentAttachments(documentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("DocumentAttachmentsApi", "listDocumentAttachments", "id");
+        // verify required parameter 'documentId' is not null or undefined
+        if (documentId === null || documentId === undefined) {
+            throw new RequiredError("DocumentAttachmentsApi", "listDocumentAttachments", "documentId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/documents/{id}/attachments'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/documents/{document_id}/attachments'
+            .replace('{' + 'document_id' + '}', encodeURIComponent(String(documentId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -381,35 +382,43 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("423", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: DocumentLockedResponse = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "DocumentLockedResponse", ""
+            ) as DocumentLockedResponse;
+            throw new ApiException<DocumentLockedResponse>(response.httpStatusCode, "Document is locked for editing", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -435,10 +444,10 @@ export class DocumentAttachmentsApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to createDocumentAttachmentFromFileUpload
+     * @params response Response returned by the server for a request to createDocumentAttachmentFromUpload
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async createDocumentAttachmentFromFileUploadWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentAttachmentResponse >> {
+     public async createDocumentAttachmentFromUploadWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentAttachmentResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: DocumentAttachmentResponse = ObjectSerializer.deserialize(
@@ -449,35 +458,43 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("423", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: DocumentLockedResponse = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "DocumentLockedResponse", ""
+            ) as DocumentLockedResponse;
+            throw new ApiException<DocumentLockedResponse>(response.httpStatusCode, "Document is locked for editing", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -513,27 +530,35 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("423", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: DocumentLockedResponse = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "DocumentLockedResponse", ""
+            ) as DocumentLockedResponse;
+            throw new ApiException<DocumentLockedResponse>(response.httpStatusCode, "Document is locked for editing", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -573,35 +598,35 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("409", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ChangeDocumentStatus409Response = ObjectSerializer.deserialize(
+            const body: ConflictError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ChangeDocumentStatus409Response", ""
-            ) as ChangeDocumentStatus409Response;
-            throw new ApiException<ChangeDocumentStatus409Response>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
+                "ConflictError", ""
+            ) as ConflictError;
+            throw new ApiException<ConflictError>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -638,35 +663,35 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", "binary"
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", "binary"
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", "binary"
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", "binary"
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("409", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ChangeDocumentStatus409Response = ObjectSerializer.deserialize(
+            const body: ConflictError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ChangeDocumentStatus409Response", "binary"
-            ) as ChangeDocumentStatus409Response;
-            throw new ApiException<ChangeDocumentStatus409Response>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
+                "ConflictError", "binary"
+            ) as ConflictError;
+            throw new ApiException<ConflictError>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", "binary"
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", "binary"
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -706,35 +731,35 @@ export class DocumentAttachmentsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("409", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ChangeDocumentStatus409Response = ObjectSerializer.deserialize(
+            const body: ConflictError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ChangeDocumentStatus409Response", ""
-            ) as ChangeDocumentStatus409Response;
-            throw new ApiException<ChangeDocumentStatus409Response>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
+                "ConflictError", ""
+            ) as ConflictError;
+            throw new ApiException<ConflictError>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

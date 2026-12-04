@@ -7,6 +7,7 @@
  * Do not edit the class manually.
  */
 
+import { RecipientTypeEnum } from '../models/RecipientTypeEnum';
 import { HttpFile } from '../http/http';
 
 /**
@@ -14,8 +15,8 @@ import { HttpFile } from '../http/http';
 */
 export class RecipientPersonalDetails {
     'id'?: string;
-    'recipientType'?: string;
-    'role'?: string;
+    'recipientType'?: RecipientTypeEnum;
+    'role'?: string | null;
     'roles'?: Array<string>;
     'signingOrder'?: number | null;
     'email'?: string | null;
@@ -35,7 +36,7 @@ export class RecipientPersonalDetails {
         {
             "name": "recipientType",
             "baseName": "recipient_type",
-            "type": "string",
+            "type": "RecipientTypeEnum",
             "format": ""
         },
         {
@@ -76,3 +77,5 @@ export class RecipientPersonalDetails {
     public constructor() {
     }
 }
+
+

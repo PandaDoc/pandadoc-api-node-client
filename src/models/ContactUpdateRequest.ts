@@ -9,12 +9,16 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Payload for updating an existing contact. Only the fields you provide are changed.
+*/
 export class ContactUpdateRequest {
     'firstName'?: string | null;
     'lastName'?: string | null;
     'company'?: string | null;
     'jobTitle'?: string | null;
     'phone'?: string | null;
+    'country'?: string | null;
     'state'?: string | null;
     'streetAddress'?: string | null;
     'city'?: string | null;
@@ -52,6 +56,12 @@ export class ContactUpdateRequest {
         {
             "name": "phone",
             "baseName": "phone",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "country",
+            "baseName": "country",
             "type": "string",
             "format": ""
         },

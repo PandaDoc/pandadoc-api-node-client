@@ -12,6 +12,9 @@ import { QuoteUpdateRequestSummary } from '../models/QuoteUpdateRequestSummary';
 import { UpdateIntegrationQuoteSection } from '../models/UpdateIntegrationQuoteSection';
 import { HttpFile } from '../http/http';
 
+/**
+* Quote update payload. Sections and items are replaced by the lists in the request, so pass every section and item you want to keep, in the desired order. 
+*/
 export class QuoteUpdateRequest {
     /**
     * Currency code (ISO 4217)

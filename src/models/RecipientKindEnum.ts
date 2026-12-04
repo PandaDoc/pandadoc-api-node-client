@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Whether the added recipient is a single contact (`contact`) or a whole contact group (`contact_group`).
+*/
 export enum RecipientKindEnum {
     Contact = 'contact',
     ContactGroup = 'contact_group'

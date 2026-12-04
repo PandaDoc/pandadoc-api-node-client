@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Numeric pricing method identifier of a price configuration. Flat-priced items use `0`; items priced by volume tiers use `1`. 
+*/
 export enum ProductCatalogPricingMethodEnum {
     NUMBER_0 = 0,
     NUMBER_1 = 1,

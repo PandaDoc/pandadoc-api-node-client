@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request payload for creating a template folder.
+*/
 export class TemplatesFolderCreateRequest {
     /**
     * Name the folder for Templates you are creating.

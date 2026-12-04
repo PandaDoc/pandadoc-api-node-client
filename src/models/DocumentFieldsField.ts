@@ -7,22 +7,34 @@
  * Do not edit the class manually.
  */
 
+import { DocumentFieldPlacementEnum } from '../models/DocumentFieldPlacementEnum';
+import { DocumentFieldSettings } from '../models/DocumentFieldSettings';
 import { DocumentFieldTypeEnum } from '../models/DocumentFieldTypeEnum';
 import { DocumentFieldsFieldAssignedTo } from '../models/DocumentFieldsFieldAssignedTo';
 import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
 import { HttpFile } from '../http/http';
 
+/**
+* A field placed on a document, with its assignment, layout and settings.
+*/
 export class DocumentFieldsField {
     'uuid'?: string;
     'name'?: string;
     'title'?: string;
     'value'?: any | null;
+    'isFilled'?: boolean;
     'fieldId'?: string;
     'type'?: DocumentFieldTypeEnum;
     'placeholder'?: string;
     'assignedTo'?: DocumentFieldsFieldAssignedTo;
     'layout'?: DocumentFieldsLayout;
     'sectionUuid'?: string;
+    'placement'?: DocumentFieldPlacementEnum;
+    'settings'?: DocumentFieldSettings;
+    /**
+    * Merge field name used to populate the field with data from your CRM or API. Returned only for `text`, `checkbox`, `date`, `dropdown`, and `radio_buttons` fields. 
+    */
+    'mergeField'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -51,6 +63,12 @@ export class DocumentFieldsField {
             "name": "value",
             "baseName": "value",
             "type": "any",
+            "format": ""
+        },
+        {
+            "name": "isFilled",
+            "baseName": "is_filled",
+            "type": "boolean",
             "format": ""
         },
         {
@@ -88,6 +106,24 @@ export class DocumentFieldsField {
             "baseName": "section_uuid",
             "type": "string",
             "format": "uuid"
+        },
+        {
+            "name": "placement",
+            "baseName": "placement",
+            "type": "DocumentFieldPlacementEnum",
+            "format": ""
+        },
+        {
+            "name": "settings",
+            "baseName": "settings",
+            "type": "DocumentFieldSettings",
+            "format": ""
+        },
+        {
+            "name": "mergeField",
+            "baseName": "merge_field",
+            "type": "string",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

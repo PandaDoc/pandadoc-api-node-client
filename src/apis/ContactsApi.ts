@@ -11,14 +11,14 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { AuthenticationError } from '../models/AuthenticationError';
 import { ContactCreateRequest } from '../models/ContactCreateRequest';
 import { ContactDetailsResponse } from '../models/ContactDetailsResponse';
 import { ContactListResponse } from '../models/ContactListResponse';
 import { ContactUpdateRequest } from '../models/ContactUpdateRequest';
-import { CreateDocument400Response } from '../models/CreateDocument400Response';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
+import { RequestError } from '../models/RequestError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
+import { ValidationError } from '../models/ValidationError';
 
 /**
  * no description
@@ -28,7 +28,7 @@ export class ContactsApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * This method adds a contact into a contacts list.
      * Create contact
-     * @param contactCreateRequest 
+     * @param contactCreateRequest The contact to create.
      */
     public async createContact(contactCreateRequest: ContactCreateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -81,20 +81,20 @@ export class ContactsApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * This method deletes a contact.
      * Delete Contact
-     * @param id Contact id.
+     * @param contactId Contact id. 
      */
-    public async deleteContact(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async deleteContact(contactId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("ContactsApi", "deleteContact", "id");
+        // verify required parameter 'contactId' is not null or undefined
+        if (contactId === null || contactId === undefined) {
+            throw new RequiredError("ContactsApi", "deleteContact", "contactId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/contacts/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/contacts/{contact_id}'
+            .replace('{' + 'contact_id' + '}', encodeURIComponent(String(contactId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
@@ -123,21 +123,21 @@ export class ContactsApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
      * Returns contact details by its ID.
-     * Contact Details
-     * @param id Contact id.
+     * Get Contact Details
+     * @param contactId Contact id.
      */
-    public async detailsContact(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async detailsContact(contactId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("ContactsApi", "detailsContact", "id");
+        // verify required parameter 'contactId' is not null or undefined
+        if (contactId === null || contactId === undefined) {
+            throw new RequiredError("ContactsApi", "detailsContact", "contactId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/contacts/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/contacts/{contact_id}'
+            .replace('{' + 'contact_id' + '}', encodeURIComponent(String(contactId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -209,15 +209,15 @@ export class ContactsApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * This method updates a contact details.
      * Update Contact
-     * @param id Contact id.
-     * @param contactUpdateRequest 
+     * @param contactId Contact id.
+     * @param contactUpdateRequest The contact fields to update.
      */
-    public async updateContact(id: string, contactUpdateRequest: ContactUpdateRequest, _options?: Configuration): Promise<RequestContext> {
+    public async updateContact(contactId: string, contactUpdateRequest: ContactUpdateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("ContactsApi", "updateContact", "id");
+        // verify required parameter 'contactId' is not null or undefined
+        if (contactId === null || contactId === undefined) {
+            throw new RequiredError("ContactsApi", "updateContact", "contactId");
         }
 
 
@@ -228,8 +228,8 @@ export class ContactsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         // Path Params
-        const localVarPath = '/public/v1/contacts/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/contacts/{contact_id}'
+            .replace('{' + 'contact_id' + '}', encodeURIComponent(String(contactId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
@@ -289,27 +289,27 @@ export class ContactsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -345,35 +345,35 @@ export class ContactsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -413,35 +413,35 @@ export class ContactsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -481,35 +481,35 @@ export class ContactsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -549,27 +549,27 @@ export class ContactsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Basic information about one document section: its UUID and name, plus the UUID of the document it belongs to.
+*/
 export class SectionInfoResponse {
     'uuid'?: string;
     'name'?: string;

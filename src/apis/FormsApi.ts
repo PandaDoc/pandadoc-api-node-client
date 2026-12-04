@@ -11,11 +11,11 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { AuthenticationError } from '../models/AuthenticationError';
 import { FormListResponse } from '../models/FormListResponse';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
+import { PermissionError } from '../models/PermissionError';
+import { RequestError } from '../models/RequestError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
 
 /**
  * no description
@@ -26,13 +26,13 @@ export class FormsApiRequestFactory extends BaseAPIRequestFactory {
      * Retrieve a paginated list of forms with optional filtering and sorting options.
      * List Forms
      * @param count Specify how many forms to return. Default is 50 forms, maximum is 100 forms.
-     * @param page Specify which page of the dataset to return.
+     * @param page Specify which page of the dataset to return. 
      * @param status Specify which status of the forms dataset to return.
-     * @param orderBy Specify the form dataset order to return.
+     * @param orderBy Specify the form dataset order to return. 
      * @param asc Specify sorting the result-set in ascending or descending order.
      * @param name Specify the form name.
      */
-    public async listForm(count?: number, page?: number, status?: Array<'draft' | 'active' | 'disabled'>, orderBy?: 'name' | 'responses' | 'status' | 'created_date' | 'modified_date', asc?: boolean, name?: string, _options?: Configuration): Promise<RequestContext> {
+    public async listForms(count?: number, page?: number, status?: Array<'draft' | 'active' | 'disabled'>, orderBy?: 'name' | 'responses' | 'status' | 'created_date' | 'modified_date', asc?: boolean, name?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
 
@@ -110,10 +110,10 @@ export class FormsApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to listForm
+     * @params response Response returned by the server for a request to listForms
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async listFormWithHttpInfo(response: ResponseContext): Promise<HttpInfo<FormListResponse >> {
+     public async listFormsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<FormListResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: FormListResponse = ObjectSerializer.deserialize(
@@ -124,35 +124,35 @@ export class FormsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

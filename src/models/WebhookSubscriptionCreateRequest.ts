@@ -11,6 +11,9 @@ import { WebhookSubscriptionPayloadEnum } from '../models/WebhookSubscriptionPay
 import { WebhookSubscriptionTriggerEnum } from '../models/WebhookSubscriptionTriggerEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Payload for creating a webhook subscription that delivers event notifications to a URL.
+*/
 export class WebhookSubscriptionCreateRequest {
     /**
     * Set a name for the Webhooks subscription.

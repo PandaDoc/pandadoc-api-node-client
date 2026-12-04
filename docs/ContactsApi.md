@@ -5,10 +5,10 @@ All URIs are relative to *https://api.pandadoc.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createContact**](ContactsApi.md#createContact) | **POST** /public/v1/contacts | Create contact
-[**deleteContact**](ContactsApi.md#deleteContact) | **DELETE** /public/v1/contacts/{id} | Delete Contact
-[**detailsContact**](ContactsApi.md#detailsContact) | **GET** /public/v1/contacts/{id} | Contact Details
+[**deleteContact**](ContactsApi.md#deleteContact) | **DELETE** /public/v1/contacts/{contact_id} | Delete Contact
+[**detailsContact**](ContactsApi.md#detailsContact) | **GET** /public/v1/contacts/{contact_id} | Get Contact Details
 [**listContacts**](ContactsApi.md#listContacts) | **GET** /public/v1/contacts | List contacts
-[**updateContact**](ContactsApi.md#updateContact) | **PATCH** /public/v1/contacts/{id} | Update Contact
+[**updateContact**](ContactsApi.md#updateContact) | **PATCH** /public/v1/contacts/{contact_id} | Update Contact
 
 
 # **createContact**
@@ -30,7 +30,7 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContactsApi(configuration);
 
 const body:pd_api.ContactsApiCreateContactRequest = {
-  // ContactCreateRequest
+  // ContactCreateRequest | The contact to create.
   contactCreateRequest: {
     email: "user01@pandadoc.com",
     firstName: "John",
@@ -56,7 +56,7 @@ apiInstance.createContact(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contactCreateRequest** | **ContactCreateRequest**|  |
+ **contactCreateRequest** | **ContactCreateRequest**| The contact to create. |
 
 
 ### Return type
@@ -102,8 +102,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContactsApi(configuration);
 
 const body:pd_api.ContactsApiDeleteContactRequest = {
-  // string | Contact id.
-  id: "SyoufNkJiHRn24LpuJ7RXb",
+  // string | Contact id. 
+  contactId: "SyoufNkJiHRn24LpuJ7RXb",
 };
 
 apiInstance.deleteContact(body).then((data) => {
@@ -116,7 +116,7 @@ apiInstance.deleteContact(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Contact id. | defaults to undefined
+ **contactId** | [**string**] | Contact id.  | defaults to undefined
 
 
 ### Return type
@@ -164,7 +164,7 @@ const apiInstance = new pd_api.ContactsApi(configuration);
 
 const body:pd_api.ContactsApiDetailsContactRequest = {
   // string | Contact id.
-  id: "SyoufNkJiHRn24LpuJ7RXb",
+  contactId: "SyoufNkJiHRn24LpuJ7RXb",
 };
 
 apiInstance.detailsContact(body).then((data) => {
@@ -177,7 +177,7 @@ apiInstance.detailsContact(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Contact id. | defaults to undefined
+ **contactId** | [**string**] | Contact id. | defaults to undefined
 
 
 ### Return type
@@ -286,14 +286,15 @@ const apiInstance = new pd_api.ContactsApi(configuration);
 
 const body:pd_api.ContactsApiUpdateContactRequest = {
   // string | Contact id.
-  id: "SyoufNkJiHRn24LpuJ7RXb",
-  // ContactUpdateRequest
+  contactId: "SyoufNkJiHRn24LpuJ7RXb",
+  // ContactUpdateRequest | The contact fields to update.
   contactUpdateRequest: {
     firstName: "John",
     lastName: "Doe",
     company: "John Doe Inc.",
     jobTitle: "CTO",
     phone: "+14842634627",
+    country: "country_example",
     state: "Texas",
     streetAddress: "1313 Mockingbird Lane",
     city: "Austin",
@@ -311,8 +312,8 @@ apiInstance.updateContact(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contactUpdateRequest** | **ContactUpdateRequest**|  |
- **id** | [**string**] | Contact id. | defaults to undefined
+ **contactUpdateRequest** | **ContactUpdateRequest**| The contact fields to update. |
+ **contactId** | [**string**] | Contact id. | defaults to undefined
 
 
 ### Return type

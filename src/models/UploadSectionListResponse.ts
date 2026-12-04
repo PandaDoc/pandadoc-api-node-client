@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { UploadSectionListResponseResultsInner } from '../models/UploadSectionListResponseResultsInner';
+import { UploadSectionListItem } from '../models/UploadSectionListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Sections belonging to a document, each listed with its UUID and name so it can be addressed by the section endpoints.
+*/
 export class UploadSectionListResponse {
-    'results'?: Array<UploadSectionListResponseResultsInner>;
+    'results'?: Array<UploadSectionListItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +24,7 @@ export class UploadSectionListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<UploadSectionListResponseResultsInner>",
+            "type": "Array<UploadSectionListItem>",
             "format": ""
         }    ];
 

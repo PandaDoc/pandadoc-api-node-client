@@ -8,11 +8,14 @@
  */
 
 import { CreateDocumentActor } from '../models/CreateDocumentActor';
-import { DocumentUpdateRequestTokensInner } from '../models/DocumentUpdateRequestTokensInner';
 import { PricingTableRequest } from '../models/PricingTableRequest';
-import { UploadSectionByTemplateRequestAllOfContentPlaceholders } from '../models/UploadSectionByTemplateRequestAllOfContentPlaceholders';
+import { TokenValue } from '../models/TokenValue';
+import { UploadSectionContentPlaceholder } from '../models/UploadSectionContentPlaceholder';
 import { HttpFile } from '../http/http';
 
+/**
+* Creates a new section by taking content from a PandaDoc template. Use it to populate the template\'s pricing tables, content placeholders and fields while the section is being uploaded.
+*/
 export class UploadSectionByTemplateRequest {
     /**
     * Name the document you are creating.
@@ -25,7 +28,7 @@ export class UploadSectionByTemplateRequest {
     /**
     * You may pass a list of tokens/values to pre-fill tokens (variables) used in a template. Name is a token (variable) name in a template. Value is a real value you would like to replace a token (variable) with. 
     */
-    'tokens'?: Array<DocumentUpdateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
     /**
     * Mark your document with one or several tags.
     */
@@ -41,7 +44,7 @@ export class UploadSectionByTemplateRequest {
     /**
     * You may replace Content Library Item Placeholders with a few content library items each and pre-fill fields/variables values, pricing table items, and assign recipients to roles from there.
     */
-    'contentPlaceholders'?: Array<UploadSectionByTemplateRequestAllOfContentPlaceholders>;
+    'contentPlaceholders'?: Array<UploadSectionContentPlaceholder>;
     /**
     * You can pass a list of fields/values to pre-fill fields used in a template. Note that the Signature field can\'t be pre-filled. Field values with the same merge id will override field values of the whole document by default, unless you set the merge_field_scope=upload query parameter.
     */
@@ -67,7 +70,7 @@ export class UploadSectionByTemplateRequest {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentUpdateRequestTokensInner>",
+            "type": "Array<TokenValue>",
             "format": ""
         },
         {
@@ -91,7 +94,7 @@ export class UploadSectionByTemplateRequest {
         {
             "name": "contentPlaceholders",
             "baseName": "content_placeholders",
-            "type": "Array<UploadSectionByTemplateRequestAllOfContentPlaceholders>",
+            "type": "Array<UploadSectionContentPlaceholder>",
             "format": ""
         },
         {

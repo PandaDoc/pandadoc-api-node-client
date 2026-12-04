@@ -9,10 +9,16 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* OAuth 2.0 access token issued by PandaDoc, together with its refresh token, lifetime and granted scope.
+*/
 export class OAuth2AccessTokenResponse {
     'accessToken'?: string;
     'tokenType'?: string;
     'expiresIn'?: number;
+    /**
+    * Granted permissions. `read`, `write`, or space-separated `read write`. `read+write` is deprecated. 
+    */
     'scope'?: string;
     'refreshToken'?: string;
 

@@ -61,6 +61,7 @@ export class Oauth2Authentication implements SecurityAuthentication {
     }
 }
 
+
 export type AuthMethods = {
     "default"?: SecurityAuthentication,
     "apiKey"?: SecurityAuthentication,

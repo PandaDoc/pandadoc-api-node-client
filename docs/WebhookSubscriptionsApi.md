@@ -5,11 +5,11 @@ All URIs are relative to *https://api.pandadoc.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createWebhookSubscription**](WebhookSubscriptionsApi.md#createWebhookSubscription) | **POST** /public/v1/webhook-subscriptions | Create Webhook Subscription
-[**deleteWebhookSubscription**](WebhookSubscriptionsApi.md#deleteWebhookSubscription) | **DELETE** /public/v1/webhook-subscriptions/{id} | Delete Webhook Subscription
-[**detailsWebhookSubscription**](WebhookSubscriptionsApi.md#detailsWebhookSubscription) | **GET** /public/v1/webhook-subscriptions/{id} | Webhook Subscription Details
+[**deleteWebhookSubscription**](WebhookSubscriptionsApi.md#deleteWebhookSubscription) | **DELETE** /public/v1/webhook-subscriptions/{webhook_subscription_id} | Delete Webhook Subscription
+[**detailsWebhookSubscription**](WebhookSubscriptionsApi.md#detailsWebhookSubscription) | **GET** /public/v1/webhook-subscriptions/{webhook_subscription_id} | Get Webhook Subscription Details
 [**listWebhookSubscriptions**](WebhookSubscriptionsApi.md#listWebhookSubscriptions) | **GET** /public/v1/webhook-subscriptions | List Webhook Subscriptions
-[**updateWebhookSubscription**](WebhookSubscriptionsApi.md#updateWebhookSubscription) | **PATCH** /public/v1/webhook-subscriptions/{id} | Update Webhook Subscription
-[**updateWebhookSubscriptionSharedKey**](WebhookSubscriptionsApi.md#updateWebhookSubscriptionSharedKey) | **PATCH** /public/v1/webhook-subscriptions/{id}/shared-key | Update Webhook Subscription Shared Key
+[**updateWebhookSubscription**](WebhookSubscriptionsApi.md#updateWebhookSubscription) | **PATCH** /public/v1/webhook-subscriptions/{webhook_subscription_id} | Update Webhook Subscription
+[**updateWebhookSubscriptionSharedKey**](WebhookSubscriptionsApi.md#updateWebhookSubscriptionSharedKey) | **PATCH** /public/v1/webhook-subscriptions/{webhook_subscription_id}/shared-key | Update Webhook Subscription Shared Key
 
 
 # **createWebhookSubscription**
@@ -31,7 +31,7 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.WebhookSubscriptionsApi(configuration);
 
 const body:pd_api.WebhookSubscriptionsApiCreateWebhookSubscriptionRequest = {
-  // WebhookSubscriptionCreateRequest
+  // WebhookSubscriptionCreateRequest | The webhook subscription to create, including the destination URL, payload fields and triggers.
   webhookSubscriptionCreateRequest: {
     name: "My Subscription",
     url: "https://example.com",
@@ -55,7 +55,7 @@ apiInstance.createWebhookSubscription(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhookSubscriptionCreateRequest** | **WebhookSubscriptionCreateRequest**|  |
+ **webhookSubscriptionCreateRequest** | **WebhookSubscriptionCreateRequest**| The webhook subscription to create, including the destination URL, payload fields and triggers. |
 
 
 ### Return type
@@ -102,8 +102,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.WebhookSubscriptionsApi(configuration);
 
 const body:pd_api.WebhookSubscriptionsApiDeleteWebhookSubscriptionRequest = {
-  // string | Webhook subscription uuid.
-  id: "d173751d-0057-4d5c-ab75-49a670a4ca68",
+  // string | Webhook subscription uuid 
+  webhookSubscriptionId: "d173751d-0057-4d5c-ab75-49a670a4ca68",
 };
 
 apiInstance.deleteWebhookSubscription(body).then((data) => {
@@ -116,7 +116,7 @@ apiInstance.deleteWebhookSubscription(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Webhook subscription uuid. | defaults to undefined
+ **webhookSubscriptionId** | [**string**] | Webhook subscription uuid  | defaults to undefined
 
 
 ### Return type
@@ -164,7 +164,7 @@ const apiInstance = new pd_api.WebhookSubscriptionsApi(configuration);
 
 const body:pd_api.WebhookSubscriptionsApiDetailsWebhookSubscriptionRequest = {
   // string | Webhook subscription uuid
-  id: "4fb6506c-02a0-427e-b445-b9e9ff0c822f",
+  webhookSubscriptionId: "4fb6506c-02a0-427e-b445-b9e9ff0c822f",
 };
 
 apiInstance.detailsWebhookSubscription(body).then((data) => {
@@ -177,7 +177,7 @@ apiInstance.detailsWebhookSubscription(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Webhook subscription uuid | defaults to undefined
+ **webhookSubscriptionId** | [**string**] | Webhook subscription uuid | defaults to undefined
 
 
 ### Return type
@@ -259,7 +259,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWebhookSubscription**
-> WebhookSubscriptionItemResponse updateWebhookSubscription(webhookSubscriptionPatchRequest)
+> WebhookSubscriptionItemResponse updateWebhookSubscription(webhookSubscriptionUpdateRequest)
 
 This operation updates the details of a webhook subscription.
 
@@ -278,9 +278,9 @@ const apiInstance = new pd_api.WebhookSubscriptionsApi(configuration);
 
 const body:pd_api.WebhookSubscriptionsApiUpdateWebhookSubscriptionRequest = {
   // string | Webhook subscription uuid
-  id: "d173751d-0057-4d5c-ab75-49a670a4ca68",
-  // WebhookSubscriptionPatchRequest
-  webhookSubscriptionPatchRequest: {
+  webhookSubscriptionId: "d173751d-0057-4d5c-ab75-49a670a4ca68",
+  // WebhookSubscriptionUpdateRequest | The webhook subscription fields to update.
+  webhookSubscriptionUpdateRequest: {
     name: "My Subscription",
     url: "https://example.com",
     active: true,
@@ -303,8 +303,8 @@ apiInstance.updateWebhookSubscription(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhookSubscriptionPatchRequest** | **WebhookSubscriptionPatchRequest**|  |
- **id** | [**string**] | Webhook subscription uuid | defaults to undefined
+ **webhookSubscriptionUpdateRequest** | **WebhookSubscriptionUpdateRequest**| The webhook subscription fields to update. |
+ **webhookSubscriptionId** | [**string**] | Webhook subscription uuid | defaults to undefined
 
 
 ### Return type
@@ -353,7 +353,7 @@ const apiInstance = new pd_api.WebhookSubscriptionsApi(configuration);
 
 const body:pd_api.WebhookSubscriptionsApiUpdateWebhookSubscriptionSharedKeyRequest = {
   // string | Webhook subscription uuid
-  id: "d173751d-0057-4d5c-ab75-49a670a4ca68",
+  webhookSubscriptionId: "d173751d-0057-4d5c-ab75-49a670a4ca68",
 };
 
 apiInstance.updateWebhookSubscriptionSharedKey(body).then((data) => {
@@ -366,7 +366,7 @@ apiInstance.updateWebhookSubscriptionSharedKey(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Webhook subscription uuid | defaults to undefined
+ **webhookSubscriptionId** | [**string**] | Webhook subscription uuid | defaults to undefined
 
 
 ### Return type

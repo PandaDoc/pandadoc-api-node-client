@@ -11,11 +11,11 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { ListSmsOptOutChangelogResponse } from '../models/ListSmsOptOutChangelogResponse';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
+import { AuthenticationError } from '../models/AuthenticationError';
+import { PermissionError } from '../models/PermissionError';
+import { RequestError } from '../models/RequestError';
+import { SmsOptOutChangelogListResponse } from '../models/SmsOptOutChangelogListResponse';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
 
 /**
  * no description
@@ -24,7 +24,7 @@ export class CommunicationPreferencesApiRequestFactory extends BaseAPIRequestFac
 
     /**
      * Retrieves a list of the most recent SMS opt-out changes for each phone numbers used in your workspace.  > 📘 You can filter results by time range using `timestamp_from` and `timestamp_to`. 
-     * Recent SMS Opt-out
+     * List Recent SMS Opt-Outs
      * @param timestampFrom The start of the timestamp.   If no timestamp is provided, 1 hour before the current time will be used. 
      * @param timestampTo The end of the timestamp range.   If no timestamp is provided the current time will be used. 
      */
@@ -82,54 +82,54 @@ export class CommunicationPreferencesApiResponseProcessor {
      * @params response Response returned by the server for a request to listRecentSmsOptOuts
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async listRecentSmsOptOutsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ListSmsOptOutChangelogResponse >> {
+     public async listRecentSmsOptOutsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SmsOptOutChangelogListResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: ListSmsOptOutChangelogResponse = ObjectSerializer.deserialize(
+            const body: SmsOptOutChangelogListResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ListSmsOptOutChangelogResponse", ""
-            ) as ListSmsOptOutChangelogResponse;
+                "SmsOptOutChangelogListResponse", ""
+            ) as SmsOptOutChangelogListResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: ListSmsOptOutChangelogResponse = ObjectSerializer.deserialize(
+            const body: SmsOptOutChangelogListResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ListSmsOptOutChangelogResponse", ""
-            ) as ListSmsOptOutChangelogResponse;
+                "SmsOptOutChangelogListResponse", ""
+            ) as SmsOptOutChangelogListResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

@@ -12,6 +12,9 @@ import { DocumentSendRequestSelectedApprovers } from '../models/DocumentSendRequ
 import { DocumentSendRequestSender } from '../models/DocumentSendRequestSender';
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for sending a document out to its recipients.
+*/
 export class DocumentSendRequest {
     /**
     * A message that will be sent by email with a link to a document to sign.

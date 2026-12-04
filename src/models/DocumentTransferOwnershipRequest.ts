@@ -9,11 +9,18 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for transferring ownership of a single document to another workspace member.
+*/
 export class DocumentTransferOwnershipRequest {
     /**
     * A unique identifier of a workspace member.
     */
     'membershipId'?: string;
+    /**
+    * If set to `true`, disables the email and in-app notifications about the ownership transfer that are sent to the new document owner.
+    */
+    'silent'?: boolean;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -24,6 +31,12 @@ export class DocumentTransferOwnershipRequest {
             "name": "membershipId",
             "baseName": "membership_id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "silent",
+            "baseName": "silent",
+            "type": "boolean",
             "format": ""
         }    ];
 

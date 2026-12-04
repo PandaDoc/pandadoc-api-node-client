@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* How many section items a recipient can select: `single` allows one, `multiple` allows any number, `custom` follows per-item selection options. 
+*/
 export enum QuoteUpdateRequestSettingsSelectionTypeTypeEnum {
     Custom = 'custom',
     Single = 'single',

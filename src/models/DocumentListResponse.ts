@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { DocumentListResponseResultsInner } from '../models/DocumentListResponseResultsInner';
+import { DocumentListItem } from '../models/DocumentListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* A single page of the workspace documents list.
+*/
 export class DocumentListResponse {
-    'results'?: Array<DocumentListResponseResultsInner>;
+    'results'?: Array<DocumentListItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +24,7 @@ export class DocumentListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<DocumentListResponseResultsInner>",
+            "type": "Array<DocumentListItem>",
             "format": ""
         }    ];
 

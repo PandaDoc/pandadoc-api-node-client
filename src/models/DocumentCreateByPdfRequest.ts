@@ -10,10 +10,17 @@
 import { CreateDocumentActor } from '../models/CreateDocumentActor';
 import { DocumentCreateByTemplateRequestFieldsValue } from '../models/DocumentCreateByTemplateRequestFieldsValue';
 import { DocumentCreateByTemplateRequestOwner } from '../models/DocumentCreateByTemplateRequestOwner';
-import { DocumentCreateByTemplateRequestTokensInner } from '../models/DocumentCreateByTemplateRequestTokensInner';
+import { TokenValue } from '../models/TokenValue';
 import { HttpFile } from '../http/http';
 
+/**
+* Create a document from an uploaded PDF or DOCX file, passing recipients, pre-filled fields and metadata alongside the file.
+*/
 export class DocumentCreateByPdfRequest {
+    /**
+    * Only applicable when creating a document from a DOCX file. When `true`, the DOCX is converted into editable content, so the resulting document can be edited.  Cannot be combined with `parse_form_fields` or `fields`, which place fields by coordinates on PDF pages. 
+    */
+    'editable'?: boolean;
     /**
     * Set this parameter as `true` if you create a document from a PDF with form fields and as `false` if you upload a PDF with field tags.
     */
@@ -38,7 +45,7 @@ export class DocumentCreateByPdfRequest {
     /**
     * Also known as variables. Pass values for the variables in the template to render them into the created document or make them available for insertion later.
     */
-    'tokens'?: Array<DocumentCreateByTemplateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
     /**
     * You can pass any data in a key-value format to associate it with a document. Searching by metadata is available in the List Documents endpoint and is also included in the Document Details response.
     */
@@ -53,6 +60,12 @@ export class DocumentCreateByPdfRequest {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "editable",
+            "baseName": "editable",
+            "type": "boolean",
+            "format": ""
+        },
         {
             "name": "parseFormFields",
             "baseName": "parse_form_fields",
@@ -92,7 +105,7 @@ export class DocumentCreateByPdfRequest {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentCreateByTemplateRequestTokensInner>",
+            "type": "Array<TokenValue>",
             "format": ""
         },
         {

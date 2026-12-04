@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Response status class of a logged API request.
+*/
 export enum ApiLogStatusEnum {
     NUMBER_100 = 100,
     NUMBER_200 = 200,

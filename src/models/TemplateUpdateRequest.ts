@@ -7,14 +7,22 @@
  * Do not edit the class manually.
  */
 
-import { DocumentUpdateRequestTokensInner } from '../models/DocumentUpdateRequestTokensInner';
+import { TemplateRoleUpdateItem } from '../models/TemplateRoleUpdateItem';
+import { TokenValue } from '../models/TokenValue';
 import { HttpFile } from '../http/http';
 
+/**
+* Request payload that replaces the template tokens and roles.
+*/
 export class TemplateUpdateRequest {
     /**
     * Create or initialize multiple CUSTOM variables with their values using tokens/values list. Template\'s predefined variables are read-only. Any attempts to do so will be ignored.
     */
-    'tokens'?: Array<DocumentUpdateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
+    /**
+    * Replace the full set of template roles. Items with an existing `id` are updated, items without an `id` are created as new roles, and existing roles whose `id` is not present in the list are deleted.
+    */
+    'roles'?: Array<TemplateRoleUpdateItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -24,7 +32,13 @@ export class TemplateUpdateRequest {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentUpdateRequestTokensInner>",
+            "type": "Array<TokenValue>",
+            "format": ""
+        },
+        {
+            "name": "roles",
+            "baseName": "roles",
+            "type": "Array<TemplateRoleUpdateItem>",
             "format": ""
         }    ];
 

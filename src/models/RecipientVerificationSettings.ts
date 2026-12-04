@@ -8,6 +8,7 @@
  */
 
 import { RecipientVerificationPlaceEnum } from '../models/RecipientVerificationPlaceEnum';
+import { RecipientVerificationSettingsEmailOtpVerification } from '../models/RecipientVerificationSettingsEmailOtpVerification';
 import { RecipientVerificationSettingsIdVerification } from '../models/RecipientVerificationSettingsIdVerification';
 import { RecipientVerificationSettingsKbaVerification } from '../models/RecipientVerificationSettingsKbaVerification';
 import { RecipientVerificationSettingsPasscodeVerification } from '../models/RecipientVerificationSettingsPasscodeVerification';
@@ -15,14 +16,15 @@ import { RecipientVerificationSettingsPhoneVerification } from '../models/Recipi
 import { HttpFile } from '../http/http';
 
 /**
-* To set up recipient verification, fill in verification_place and specify the type: passcode_verification, phone_verification, kba_verification or id_verification. - For passcode_verification, provide the passcode. - For phone_verification, provide the phone_number. - For kba_verification and id_verification, set the enabled parameter to true. 
+* To set up recipient verification, provide verification_place (required) and exactly one verification type: passcode_verification, phone_verification, kba_verification, id_verification, or email_otp_verification. All other verification type fields must be null. Providing more than one verification type returns a 400 error. - For passcode_verification, provide the passcode. - For phone_verification, provide the phone_number. - For email_otp_verification, provide the email. - For kba_verification and id_verification, set the enabled parameter to true. 
 */
 export class RecipientVerificationSettings {
     'verificationPlace'?: RecipientVerificationPlaceEnum;
     'passcodeVerification'?: RecipientVerificationSettingsPasscodeVerification | null;
-    'phoneVerification'?: RecipientVerificationSettingsPhoneVerification;
-    'kbaVerification'?: RecipientVerificationSettingsKbaVerification;
-    'idVerification'?: RecipientVerificationSettingsIdVerification;
+    'phoneVerification'?: RecipientVerificationSettingsPhoneVerification | null;
+    'kbaVerification'?: RecipientVerificationSettingsKbaVerification | null;
+    'idVerification'?: RecipientVerificationSettingsIdVerification | null;
+    'emailOtpVerification'?: RecipientVerificationSettingsEmailOtpVerification | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -57,6 +59,12 @@ export class RecipientVerificationSettings {
             "name": "idVerification",
             "baseName": "id_verification",
             "type": "RecipientVerificationSettingsIdVerification",
+            "format": ""
+        },
+        {
+            "name": "emailOtpVerification",
+            "baseName": "email_otp_verification",
+            "type": "RecipientVerificationSettingsEmailOtpVerification",
             "format": ""
         }    ];
 

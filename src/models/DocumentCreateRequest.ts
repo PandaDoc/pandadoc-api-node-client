@@ -7,24 +7,34 @@
  * Do not edit the class manually.
  */
 
-import { DocumentCreateRequestOneOf } from '../models/DocumentCreateRequestOneOf';
-import { DocumentCreateRequestOneOf1 } from '../models/DocumentCreateRequestOneOf1';
+import { DocumentCreateByPdfUrlRequest } from '../models/DocumentCreateByPdfUrlRequest';
+import { DocumentCreateByTemplateRequest } from '../models/DocumentCreateByTemplateRequest';
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for creating a document; send either the PandaDoc template variant or the PDF-by-URL variant.
+*/
 /**
  * @type DocumentCreateRequest
  * Type
  * @export
  */
-export type DocumentCreateRequest = DocumentCreateRequestOneOf | DocumentCreateRequestOneOf1;
+export type DocumentCreateRequest = DocumentCreateByPdfUrlRequest | DocumentCreateByTemplateRequest;
 
 /**
 * @type DocumentCreateRequestClass
+    * Request body for creating a document; send either the PandaDoc template variant or the PDF-by-URL variant.
 * @export
 */
 export class DocumentCreateRequestClass {
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
+
+    static readonly oneOfTypes: Array<string> = [
+        "DocumentCreateByPdfUrlRequest",
+        "DocumentCreateByTemplateRequest",
+    ];
 }
+
 

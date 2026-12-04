@@ -7,19 +7,27 @@
  * Do not edit the class manually.
  */
 
+import { DocumentDetailsActor } from '../models/DocumentDetailsActor';
+import { DocumentDetailsImage } from '../models/DocumentDetailsImage';
+import { DocumentDetailsLinkedObject } from '../models/DocumentDetailsLinkedObject';
 import { DocumentDetailsResponseApprovalExecution } from '../models/DocumentDetailsResponseApprovalExecution';
 import { DocumentDetailsResponseCreatedBy } from '../models/DocumentDetailsResponseCreatedBy';
 import { DocumentDetailsResponseGrandTotal } from '../models/DocumentDetailsResponseGrandTotal';
-import { DocumentDetailsResponseImagesInner } from '../models/DocumentDetailsResponseImagesInner';
-import { DocumentDetailsResponseLinkedObjectsInner } from '../models/DocumentDetailsResponseLinkedObjectsInner';
-import { DocumentDetailsResponseRecipientsInner } from '../models/DocumentDetailsResponseRecipientsInner';
-import { DocumentDetailsResponseTablesInner } from '../models/DocumentDetailsResponseTablesInner';
+import { DocumentDetailsResponseSentBy } from '../models/DocumentDetailsResponseSentBy';
 import { DocumentDetailsResponseTemplate } from '../models/DocumentDetailsResponseTemplate';
-import { DocumentDetailsResponseTextsInner } from '../models/DocumentDetailsResponseTextsInner';
+import { DocumentDetailsText } from '../models/DocumentDetailsText';
+import { DocumentLockInfo } from '../models/DocumentLockInfo';
+import { DocumentQESStatusEnum } from '../models/DocumentQESStatusEnum';
+import { DocumentStatusEnum } from '../models/DocumentStatusEnum';
 import { Field } from '../models/Field';
 import { PricingResponse } from '../models/PricingResponse';
+import { TableBlockSummary } from '../models/TableBlockSummary';
+import { Token } from '../models/Token';
 import { HttpFile } from '../http/http';
 
+/**
+* Full details of a document: recipients, fields, tokens, pricing tables and linked CRM objects.
+*/
 export class DocumentDetailsResponse {
     /**
     * Document ID.
@@ -71,7 +79,7 @@ export class DocumentDetailsResponse {
     /**
     * Document tokens.
     */
-    'tokens'?: Array<any>;
+    'tokens'?: Array<Token>;
     /**
     * Document fields.
     */
@@ -80,41 +88,43 @@ export class DocumentDetailsResponse {
     /**
     * Document tables.
     */
-    'tables'?: Array<DocumentDetailsResponseTablesInner>;
+    'tables'?: Array<TableBlockSummary>;
     /**
     * Document images.
     */
-    'images'?: Array<DocumentDetailsResponseImagesInner>;
+    'images'?: Array<DocumentDetailsImage>;
     /**
     * Document text blocks.
     */
-    'texts'?: Array<DocumentDetailsResponseTextsInner>;
+    'texts'?: Array<DocumentDetailsText>;
     /**
     * Document tags.
     */
     'tags'?: Array<string>;
-    /**
-    * Document sent by.
-    */
-    'sentBy'?: any | null;
+    'sentBy'?: DocumentDetailsResponseSentBy | null;
     /**
     * Document recipients.
     */
-    'recipients'?: Array<DocumentDetailsResponseRecipientsInner>;
+    'recipients'?: Array<DocumentDetailsActor>;
     'grandTotal'?: DocumentDetailsResponseGrandTotal;
     /**
     * Document linked objects.
     */
-    'linkedObjects'?: Array<DocumentDetailsResponseLinkedObjectsInner>;
+    'linkedObjects'?: Array<DocumentDetailsLinkedObject>;
+    'status'?: DocumentStatusEnum;
     /**
-    * Document status.
+    * The status of the QES (Qualified Electronic Signature) for the document. Null if the QES is disabled for document. 
     */
-    'status'?: string;
+    'qesStatus'?: DocumentQESStatusEnum | null;
     'approvalExecution'?: DocumentDetailsResponseApprovalExecution | null;
     /**
     * Document version.
     */
     'version'?: string;
+    /**
+    * Active editing lock on the document, if any. `null` when the document is not locked or the lock has expired. 
+    */
+    'lock'?: DocumentLockInfo | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -208,7 +218,7 @@ export class DocumentDetailsResponse {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<any>",
+            "type": "Array<Token>",
             "format": ""
         },
         {
@@ -226,19 +236,19 @@ export class DocumentDetailsResponse {
         {
             "name": "tables",
             "baseName": "tables",
-            "type": "Array<DocumentDetailsResponseTablesInner>",
+            "type": "Array<TableBlockSummary>",
             "format": ""
         },
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<DocumentDetailsResponseImagesInner>",
+            "type": "Array<DocumentDetailsImage>",
             "format": ""
         },
         {
             "name": "texts",
             "baseName": "texts",
-            "type": "Array<DocumentDetailsResponseTextsInner>",
+            "type": "Array<DocumentDetailsText>",
             "format": ""
         },
         {
@@ -250,13 +260,13 @@ export class DocumentDetailsResponse {
         {
             "name": "sentBy",
             "baseName": "sent_by",
-            "type": "any",
+            "type": "DocumentDetailsResponseSentBy",
             "format": ""
         },
         {
             "name": "recipients",
             "baseName": "recipients",
-            "type": "Array<DocumentDetailsResponseRecipientsInner>",
+            "type": "Array<DocumentDetailsActor>",
             "format": ""
         },
         {
@@ -268,13 +278,19 @@ export class DocumentDetailsResponse {
         {
             "name": "linkedObjects",
             "baseName": "linked_objects",
-            "type": "Array<DocumentDetailsResponseLinkedObjectsInner>",
+            "type": "Array<DocumentDetailsLinkedObject>",
             "format": ""
         },
         {
             "name": "status",
             "baseName": "status",
-            "type": "string",
+            "type": "DocumentStatusEnum",
+            "format": ""
+        },
+        {
+            "name": "qesStatus",
+            "baseName": "qes_status",
+            "type": "DocumentQESStatusEnum",
             "format": ""
         },
         {
@@ -288,6 +304,12 @@ export class DocumentDetailsResponse {
             "baseName": "version",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "lock",
+            "baseName": "lock",
+            "type": "DocumentLockInfo",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -297,3 +319,5 @@ export class DocumentDetailsResponse {
     public constructor() {
     }
 }
+
+

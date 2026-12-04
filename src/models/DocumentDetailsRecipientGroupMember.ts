@@ -19,7 +19,15 @@ export class DocumentDetailsRecipientGroupMember {
     'email'?: string | null;
     'sharedLink'?: string;
     'avatar'?: string | null;
+    /**
+    * Deprecated — use `date_current_revision_signed` instead. Latest signature by this member\'s user on any version of the document, with the same semantics as the recipient\'s `signature_date`. It does not identify who signed on the group\'s behalf.
+    * @deprecated
+    */
     'signatureDate'?: string | null;
+    /**
+    * When this member signed the current version of the document on the group\'s behalf. `null` for the other members, and until the group completes the current version.
+    */
+    'dateCurrentRevisionSigned'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -65,6 +73,12 @@ export class DocumentDetailsRecipientGroupMember {
         {
             "name": "signatureDate",
             "baseName": "signature_date",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dateCurrentRevisionSigned",
+            "baseName": "date_current_revision_signed",
             "type": "string",
             "format": ""
         }    ];

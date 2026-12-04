@@ -26,8 +26,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAuditTrailApi(configuration);
 
 const body:pd_api.DocumentAuditTrailApiListDocumentAuditTrailRequest = {
-  // string | Unique identifier of the document to retrieve the audit trail for.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
   // number | Maximum number of items to return. (optional)
   limit: 20,
   // number | Number of items to skip before starting to collect the result set. (optional)
@@ -44,7 +44,7 @@ apiInstance.listDocumentAuditTrail(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentId** | [**string**] | Unique identifier of the document to retrieve the audit trail for. | defaults to undefined
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
  **limit** | [**number**] | Maximum number of items to return. | (optional) defaults to 20
  **offset** | [**number**] | Number of items to skip before starting to collect the result set. | (optional) defaults to 0
 
@@ -67,6 +67,10 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successfully retrieved audit trail. |  -  |
+**401** | Authentication error |  -  |
+**403** | Permission error |  -  |
+**404** | Not found error |  -  |
+**429** | Too many requests error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

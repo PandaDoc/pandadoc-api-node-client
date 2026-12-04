@@ -11,14 +11,11 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { ListCatalogItemsSearchResponse } from '../models/ListCatalogItemsSearchResponse';
-import { ListLogsV2400Response } from '../models/ListLogsV2400Response';
-import { ListLogsV2401Response } from '../models/ListLogsV2401Response';
-import { ListLogsV2429Response } from '../models/ListLogsV2429Response';
-import { ListNotaries403Response } from '../models/ListNotaries403Response';
-import { ProductCatalogItemPatchRequest } from '../models/ProductCatalogItemPatchRequest';
+import { ApiError } from '../models/ApiError';
 import { ProductCatalogItemRequest } from '../models/ProductCatalogItemRequest';
 import { ProductCatalogItemResponse } from '../models/ProductCatalogItemResponse';
+import { ProductCatalogItemSearchListResponse } from '../models/ProductCatalogItemSearchListResponse';
+import { ProductCatalogItemUpdateRequest } from '../models/ProductCatalogItemUpdateRequest';
 import { ProductCatalogTypeEnum } from '../models/ProductCatalogTypeEnum';
 
 /**
@@ -29,7 +26,7 @@ export class ProductCatalogApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * Create a new catalog item.
      * Create Catalog Item
-     * @param productCatalogItemRequest 
+     * @param productCatalogItemRequest Catalog item to create: a regular item with its images, custom fields and price configuration, or a bundle that groups other items in &#x60;bundle_items&#x60;. 
      */
     public async createCatalogItem(productCatalogItemRequest: ProductCatalogItemRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -167,16 +164,16 @@ export class ProductCatalogApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
      * This method searches for items in your [product catalog](https://support.pandadoc.com/en/articles/9714691-product-catalog).  Use the `query` parameter to search in title, SKU, description, category name, custom fields name and value. You can also search for items by their type, billing type, and category id.  Order search results, in both ascending and descending order, by these item properties:  - SKU - Name - Price - Modification date  Use the `exclude_uuids` parameter to exclude particular uuids from the search request. 
-     * List Catalog Items Search
+     * Search Catalog Items
      * @param page Page number.
      * @param perPage Items per page.
      * @param query Search query. Searches the following fields: Title, SKU, description, category name, custom fields name and value. 
-     * @param orderBy Ordering principle for displaying search results.
+     * @param orderBy Ordering principle for displaying search results. 
      * @param types Filter by catalog item types.
      * @param billingTypes Filter by billing types.
      * @param excludeUuids A list of item uuids to be excluded from search.
      * @param categoryId Category id.
-     * @param noCategory 
+     * @param noCategory When &#x60;true&#x60;, return only items that have no category assigned.
      */
     public async searchCatalogItems(page?: number, perPage?: number, query?: string, orderBy?: 'sku' | '-sku' | 'title' | '-title' | 'price' | '-price' | 'date_modified' | '-date_modified', types?: Array<ProductCatalogTypeEnum>, billingTypes?: Array<'one_time' | 'recurring'>, excludeUuids?: Array<string>, categoryId?: string, noCategory?: boolean, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -276,9 +273,9 @@ export class ProductCatalogApiRequestFactory extends BaseAPIRequestFactory {
      * Update catalog item.
      * Update Catalog Item
      * @param itemUuid Catalog item UUID
-     * @param productCatalogItemPatchRequest 
+     * @param productCatalogItemUpdateRequest Partial update of the catalog item: only the fields you send are changed. Omitted fields keep their current values. 
      */
-    public async updateCatalogItem(itemUuid: string, productCatalogItemPatchRequest: ProductCatalogItemPatchRequest, _options?: Configuration): Promise<RequestContext> {
+    public async updateCatalogItem(itemUuid: string, productCatalogItemUpdateRequest: ProductCatalogItemUpdateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'itemUuid' is not null or undefined
@@ -287,9 +284,9 @@ export class ProductCatalogApiRequestFactory extends BaseAPIRequestFactory {
         }
 
 
-        // verify required parameter 'productCatalogItemPatchRequest' is not null or undefined
-        if (productCatalogItemPatchRequest === null || productCatalogItemPatchRequest === undefined) {
-            throw new RequiredError("ProductCatalogApi", "updateCatalogItem", "productCatalogItemPatchRequest");
+        // verify required parameter 'productCatalogItemUpdateRequest' is not null or undefined
+        if (productCatalogItemUpdateRequest === null || productCatalogItemUpdateRequest === undefined) {
+            throw new RequiredError("ProductCatalogApi", "updateCatalogItem", "productCatalogItemUpdateRequest");
         }
 
 
@@ -308,7 +305,7 @@ export class ProductCatalogApiRequestFactory extends BaseAPIRequestFactory {
         ]);
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(productCatalogItemPatchRequest, "ProductCatalogItemPatchRequest", ""),
+            ObjectSerializer.serialize(productCatalogItemUpdateRequest, "ProductCatalogItemUpdateRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -355,11 +352,11 @@ export class ProductCatalogApiResponseProcessor {
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListNotaries403Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListNotaries403Response", ""
-            ) as ListNotaries403Response;
-            throw new ApiException<ListNotaries403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -388,26 +385,30 @@ export class ProductCatalogApiResponseProcessor {
      * @params response Response returned by the server for a request to deleteCatalogItem
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async deleteCatalogItemWithHttpInfo(response: ResponseContext): Promise<HttpInfo<void >> {
+     public async deleteCatalogItemWithHttpInfo(response: ResponseContext): Promise<HttpInfo<any >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, undefined);
+            const body: any = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "any", ""
+            ) as any;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListNotaries403Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListNotaries403Response", ""
-            ) as ListNotaries403Response;
-            throw new ApiException<ListNotaries403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: void = ObjectSerializer.deserialize(
+            const body: any = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "void", ""
-            ) as void;
+                "any", ""
+            ) as any;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -439,11 +440,11 @@ export class ProductCatalogApiResponseProcessor {
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListNotaries403Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListNotaries403Response", ""
-            ) as ListNotaries403Response;
-            throw new ApiException<ListNotaries403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -472,54 +473,54 @@ export class ProductCatalogApiResponseProcessor {
      * @params response Response returned by the server for a request to searchCatalogItems
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async searchCatalogItemsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ListCatalogItemsSearchResponse >> {
+     public async searchCatalogItemsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ProductCatalogItemSearchListResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: ListCatalogItemsSearchResponse = ObjectSerializer.deserialize(
+            const body: ProductCatalogItemSearchListResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ListCatalogItemsSearchResponse", ""
-            ) as ListCatalogItemsSearchResponse;
+                "ProductCatalogItemSearchListResponse", ""
+            ) as ProductCatalogItemSearchListResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListLogsV2400Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListLogsV2400Response", ""
-            ) as ListLogsV2400Response;
-            throw new ApiException<ListLogsV2400Response>(response.httpStatusCode, "Bad Request error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Bad Request error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListLogsV2401Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListLogsV2401Response", ""
-            ) as ListLogsV2401Response;
-            throw new ApiException<ListLogsV2401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListNotaries403Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListNotaries403Response", ""
-            ) as ListNotaries403Response;
-            throw new ApiException<ListNotaries403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListLogsV2429Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListLogsV2429Response", ""
-            ) as ListLogsV2429Response;
-            throw new ApiException<ListLogsV2429Response>(response.httpStatusCode, "Too many requests error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Too many requests error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: ListCatalogItemsSearchResponse = ObjectSerializer.deserialize(
+            const body: ProductCatalogItemSearchListResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ListCatalogItemsSearchResponse", ""
-            ) as ListCatalogItemsSearchResponse;
+                "ProductCatalogItemSearchListResponse", ""
+            ) as ProductCatalogItemSearchListResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -551,11 +552,11 @@ export class ProductCatalogApiResponseProcessor {
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListNotaries403Response = ObjectSerializer.deserialize(
+            const body: ApiError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListNotaries403Response", ""
-            ) as ListNotaries403Response;
-            throw new ApiException<ListNotaries403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

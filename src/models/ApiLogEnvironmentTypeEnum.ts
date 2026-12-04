@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Environment in which a logged API request was made.
+*/
 export enum ApiLogEnvironmentTypeEnum {
     Production = 'PRODUCTION',
     Sandbox = 'SANDBOX'

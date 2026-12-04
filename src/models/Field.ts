@@ -7,19 +7,22 @@
  * Do not edit the class manually.
  */
 
-import { BaseFieldAssignedTo } from '../models/BaseFieldAssignedTo';
-import { Checkbox } from '../models/Checkbox';
-import { CollectFile } from '../models/CollectFile';
-import { Dropdown } from '../models/Dropdown';
-import { Initials } from '../models/Initials';
-import { ModelDate } from '../models/ModelDate';
-import { Payment } from '../models/Payment';
-import { RadioButtons } from '../models/RadioButtons';
-import { Signature } from '../models/Signature';
-import { Stamp } from '../models/Stamp';
-import { Text } from '../models/Text';
+import { FieldBaseAssignedTo } from '../models/FieldBaseAssignedTo';
+import { FieldCheckbox } from '../models/FieldCheckbox';
+import { FieldCollectFile } from '../models/FieldCollectFile';
+import { FieldDate } from '../models/FieldDate';
+import { FieldDropdown } from '../models/FieldDropdown';
+import { FieldInitials } from '../models/FieldInitials';
+import { FieldPayment } from '../models/FieldPayment';
+import { FieldRadioButtons } from '../models/FieldRadioButtons';
+import { FieldSignature } from '../models/FieldSignature';
+import { FieldStamp } from '../models/FieldStamp';
+import { FieldText } from '../models/FieldText';
 import { HttpFile } from '../http/http';
 
+/**
+* A document field. The concrete shape is selected by the `type` discriminator (checkbox, text, signature, and so on).
+*/
 export class Field {
     'uuid'?: string;
     /**
@@ -31,9 +34,13 @@ export class Field {
     * Placeholder of a field
     */
     'placeholder'?: string;
-    'assignedTo'?: BaseFieldAssignedTo;
+    'assignedTo'?: FieldBaseAssignedTo;
     'fieldId'?: string;
-    'type'?: FieldTypeEnum;
+    /**
+    * Whether the field has a completed value according to its type. 
+    */
+    'isFilled'?: boolean;
+    'type': FieldTypeEnum;
     /**
     * Value of the Text field.
     */
@@ -43,16 +50,16 @@ export class Field {
     static readonly discriminator: string | undefined = "type";
 
     static readonly mapping: {[index: string]: string} | undefined = {
-        "checkbox": "Checkbox",
-        "collect_file": "CollectFile",
-        "date": "ModelDate",
-        "dropdown": "Dropdown",
-        "initials": "Initials",
-        "payment": "Payment",
-        "radio_buttons": "RadioButtons",
-        "signature": "Signature",
-        "stamp": "Stamp",
-        "text": "Text",
+        "checkbox": "FieldCheckbox",
+        "collect_file": "FieldCollectFile",
+        "date": "FieldDate",
+        "dropdown": "FieldDropdown",
+        "initials": "FieldInitials",
+        "payment_details": "FieldPayment",
+        "radio_buttons": "FieldRadioButtons",
+        "signature": "FieldSignature",
+        "stamp": "FieldStamp",
+        "text": "FieldText",
     };
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
@@ -83,13 +90,19 @@ export class Field {
         {
             "name": "assignedTo",
             "baseName": "assigned_to",
-            "type": "BaseFieldAssignedTo",
+            "type": "FieldBaseAssignedTo",
             "format": ""
         },
         {
             "name": "fieldId",
             "baseName": "field_id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "isFilled",
+            "baseName": "is_filled",
+            "type": "boolean",
             "format": ""
         },
         {
@@ -116,7 +129,6 @@ export class Field {
     }
 
     public constructor() {
-        this.type = "Field" as any;
     }
 }
 

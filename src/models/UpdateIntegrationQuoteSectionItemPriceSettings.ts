@@ -7,7 +7,7 @@
  * Do not edit the class manually.
  */
 
-import { UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner } from '../models/UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner';
+import { QuoteUpdateRequestPriceTier } from '../models/QuoteUpdateRequestPriceTier';
 import { HttpFile } from '../http/http';
 
 /**
@@ -18,7 +18,7 @@ export class UpdateIntegrationQuoteSectionItemPriceSettings {
     * Base value for volume discount pricing. If set, tiers are treated like percentage of discount on this value. If not set, tiers are treated like a flat value discount of chosen currency.
     */
     'baseValue': number | null;
-    'tiers': Array<UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner>;
+    'tiers': Array<QuoteUpdateRequestPriceTier>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -34,7 +34,7 @@ export class UpdateIntegrationQuoteSectionItemPriceSettings {
         {
             "name": "tiers",
             "baseName": "tiers",
-            "type": "Array<UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner>",
+            "type": "Array<QuoteUpdateRequestPriceTier>",
             "format": ""
         }    ];
 

@@ -10,6 +10,9 @@
 import { TemplateCreateResponse } from '../models/TemplateCreateResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* Paginated list of templates.
+*/
 export class TemplateListResponse {
     'results'?: Array<TemplateCreateResponse>;
 

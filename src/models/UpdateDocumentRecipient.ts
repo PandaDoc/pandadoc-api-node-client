@@ -11,15 +11,10 @@ import { RecipientDeliveryMethods } from '../models/RecipientDeliveryMethods';
 import { RecipientRedirect } from '../models/RecipientRedirect';
 import { HttpFile } from '../http/http';
 
+/**
+* A single recipient to create or update on an existing document.
+*/
 export class UpdateDocumentRecipient {
-    /**
-    * A recipient\'s role in the document from the template. A recipient will be added in CC if a role parameter is not provided.
-    */
-    'role'?: string;
-    /**
-    * Set a signing order for a recipient. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
-    */
-    'signingOrder'?: number;
     /**
     * A recipient\'s email address.
     */
@@ -31,33 +26,28 @@ export class UpdateDocumentRecipient {
     /**
     * A recipient\'s first name. We automatically take the first name from contact data if this field is missed.
     */
-    'firstName'?: string;
+    'firstName'?: string | null;
     /**
     * A recipient\'s last name. We automatically take the last name from contact data if this field is missed.
     */
-    'lastName'?: string;
+    'lastName'?: string | null;
     'id'?: string;
     'deliveryMethods'?: RecipientDeliveryMethods | null;
     'redirect'?: RecipientRedirect;
+    /**
+    * Recipient type. Optional in requests — omitted values default to \"recipient\". 
+    */
     'type'?: UpdateDocumentRecipientTypeEnum;
+    /**
+    * Set a signing order for a recipient. Pass `null` for all recipients to disable the signing order. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
+    */
+    'signingOrder'?: number | null;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
-        {
-            "name": "role",
-            "baseName": "role",
-            "type": "string",
-            "format": ""
-        },
-        {
-            "name": "signingOrder",
-            "baseName": "signing_order",
-            "type": "number",
-            "format": ""
-        },
         {
             "name": "email",
             "baseName": "email",
@@ -104,6 +94,12 @@ export class UpdateDocumentRecipient {
             "name": "type",
             "baseName": "type",
             "type": "UpdateDocumentRecipientTypeEnum",
+            "format": ""
+        },
+        {
+            "name": "signingOrder",
+            "baseName": "signing_order",
+            "type": "number",
             "format": ""
         }    ];
 

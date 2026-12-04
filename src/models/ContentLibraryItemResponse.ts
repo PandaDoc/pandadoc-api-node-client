@@ -8,16 +8,20 @@
  */
 
 import { ContentLibraryItemResponseCreatedBy } from '../models/ContentLibraryItemResponseCreatedBy';
-import { DocumentDetailsResponseTablesInner } from '../models/DocumentDetailsResponseTablesInner';
 import { PricingResponse } from '../models/PricingResponse';
+import { TableBlockSummary } from '../models/TableBlockSummary';
 import { HttpFile } from '../http/http';
 
+/**
+* Content library item details, including its tokens, fields, roles and pricing.
+*/
 export class ContentLibraryItemResponse {
     'id'?: string;
     'name'?: string;
     'dateCreated'?: string;
     'dateModified'?: string;
     'contentDateModified'?: string;
+    'folderUuid'?: string | null;
     'createdBy'?: ContentLibraryItemResponseCreatedBy;
     'metadata'?: any;
     'tokens'?: Array<any>;
@@ -30,8 +34,9 @@ export class ContentLibraryItemResponse {
     /**
     * Document tables.
     */
-    'tables'?: Array<DocumentDetailsResponseTablesInner>;
+    'tables'?: Array<TableBlockSummary>;
     'images'?: Array<any>;
+    'lock'?: any | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -65,6 +70,12 @@ export class ContentLibraryItemResponse {
         {
             "name": "contentDateModified",
             "baseName": "content_date_modified",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "folderUuid",
+            "baseName": "folder_uuid",
             "type": "string",
             "format": ""
         },
@@ -125,13 +136,19 @@ export class ContentLibraryItemResponse {
         {
             "name": "tables",
             "baseName": "tables",
-            "type": "Array<DocumentDetailsResponseTablesInner>",
+            "type": "Array<TableBlockSummary>",
             "format": ""
         },
         {
             "name": "images",
             "baseName": "images",
             "type": "Array<any>",
+            "format": ""
+        },
+        {
+            "name": "lock",
+            "baseName": "lock",
+            "type": "any",
             "format": ""
         }    ];
 

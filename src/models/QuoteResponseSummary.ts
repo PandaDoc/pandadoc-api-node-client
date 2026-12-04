@@ -7,17 +7,17 @@
  * Do not edit the class manually.
  */
 
-import { QuoteResponseSummaryDiscountsValue } from '../models/QuoteResponseSummaryDiscountsValue';
-import { QuoteResponseSummaryRecurringSubtotalInner } from '../models/QuoteResponseSummaryRecurringSubtotalInner';
+import { QuoteResponseRecurringSubtotal } from '../models/QuoteResponseRecurringSubtotal';
+import { QuoteResponseSectionItemDiscountsValue } from '../models/QuoteResponseSectionItemDiscountsValue';
 import { HttpFile } from '../http/http';
 
 export class QuoteResponseSummary {
     'total'?: string;
     'subtotal'?: string | null;
     'oneTimeSubtotal'?: string | null;
-    'recurringSubtotal'?: Array<QuoteResponseSummaryRecurringSubtotalInner> | null;
+    'recurringSubtotal'?: Array<QuoteResponseRecurringSubtotal> | null;
     'totalQty'?: string | null;
-    'discounts'?: { [key: string]: QuoteResponseSummaryDiscountsValue; } | null;
+    'discounts'?: { [key: string]: QuoteResponseSectionItemDiscountsValue; } | null;
     'taxes'?: any | null;
     'fees'?: any | null;
     'customFields'?: { [key: string]: string; } | null;
@@ -53,7 +53,7 @@ export class QuoteResponseSummary {
         {
             "name": "recurringSubtotal",
             "baseName": "recurring_subtotal",
-            "type": "Array<QuoteResponseSummaryRecurringSubtotalInner>",
+            "type": "Array<QuoteResponseRecurringSubtotal>",
             "format": ""
         },
         {
@@ -65,7 +65,7 @@ export class QuoteResponseSummary {
         {
             "name": "discounts",
             "baseName": "discounts",
-            "type": "{ [key: string]: QuoteResponseSummaryDiscountsValue; }",
+            "type": "{ [key: string]: QuoteResponseSectionItemDiscountsValue; }",
             "format": ""
         },
         {

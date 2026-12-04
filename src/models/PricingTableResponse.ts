@@ -7,17 +7,20 @@
  * Do not edit the class manually.
  */
 
-import { PricingTableResponseItemsInner } from '../models/PricingTableResponseItemsInner';
+import { PricingTableResponseItem } from '../models/PricingTableResponseItem';
 import { PricingTableResponseSummary } from '../models/PricingTableResponseSummary';
 import { HttpFile } from '../http/http';
 
+/**
+* A pricing table as stored in the document: its rows, the totals calculated for it, and the currency all amounts are expressed in.
+*/
 export class PricingTableResponse {
     'name'?: string;
     'id'?: string;
     'total'?: string;
     'isIncludedInTotal'?: boolean;
     'summary'?: PricingTableResponseSummary | null;
-    'items'?: Array<PricingTableResponseItemsInner>;
+    'items'?: Array<PricingTableResponseItem>;
     'currency'?: string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -58,7 +61,7 @@ export class PricingTableResponse {
         {
             "name": "items",
             "baseName": "items",
-            "type": "Array<PricingTableResponseItemsInner>",
+            "type": "Array<PricingTableResponseItem>",
             "format": ""
         },
         {

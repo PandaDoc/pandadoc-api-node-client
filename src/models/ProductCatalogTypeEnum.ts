@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Kind of catalog item: `regular` items are priced and sold on their own, `bundle` items group other catalog items. 
+*/
 export enum ProductCatalogTypeEnum {
     Regular = 'regular',
     Bundle = 'bundle'

@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { FormListResponseResultsInner } from '../models/FormListResponseResultsInner';
+import { FormListItem } from '../models/FormListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Paginated list of forms.
+*/
 export class FormListResponse {
-    'results'?: Array<FormListResponseResultsInner>;
+    'results'?: Array<FormListItem>;
     'hasNextPage'?: boolean;
 
     static readonly discriminator: string | undefined = undefined;
@@ -22,7 +25,7 @@ export class FormListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<FormListResponseResultsInner>",
+            "type": "Array<FormListItem>",
             "format": ""
         },
         {

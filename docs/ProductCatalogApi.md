@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**createCatalogItem**](ProductCatalogApi.md#createCatalogItem) | **POST** /public/v2/product-catalog/items | Create Catalog Item
 [**deleteCatalogItem**](ProductCatalogApi.md#deleteCatalogItem) | **DELETE** /public/v2/product-catalog/items/{item_uuid} | Delete Catalog Item
 [**getCatalogItem**](ProductCatalogApi.md#getCatalogItem) | **GET** /public/v2/product-catalog/items/{item_uuid} | Catalog Item Details
-[**searchCatalogItems**](ProductCatalogApi.md#searchCatalogItems) | **GET** /public/v2/product-catalog/items/search | List Catalog Items Search
+[**searchCatalogItems**](ProductCatalogApi.md#searchCatalogItems) | **GET** /public/v2/product-catalog/items/search | Search Catalog Items
 [**updateCatalogItem**](ProductCatalogApi.md#updateCatalogItem) | **PATCH** /public/v2/product-catalog/items/{item_uuid} | Update Catalog Item
 
 
@@ -30,7 +30,7 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ProductCatalogApi(configuration);
 
 const body:pd_api.ProductCatalogApiCreateCatalogItemRequest = {
-  // ProductCatalogItemRequest
+  // ProductCatalogItemRequest | Catalog item to create: a regular item with its images, custom fields and price configuration, or a bundle that groups other items in `bundle_items`. 
   productCatalogItemRequest: {
     title: "title_example",
     categoryId: "categoryId_example",
@@ -83,7 +83,7 @@ apiInstance.createCatalogItem(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **productCatalogItemRequest** | **ProductCatalogItemRequest**|  |
+ **productCatalogItemRequest** | **ProductCatalogItemRequest**| Catalog item to create: a regular item with its images, custom fields and price configuration, or a bundle that groups other items in &#x60;bundle_items&#x60;.  |
 
 
 ### Return type
@@ -109,7 +109,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteCatalogItem**
-> void deleteCatalogItem()
+> any deleteCatalogItem()
 
 Delete catalog item.
 
@@ -146,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**void**
+**any**
 
 ### Authorization
 
@@ -161,7 +161,7 @@ Name | Type | Description  | Notes
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | No content |  -  |
+**200** | OK |  -  |
 **403** | Permission error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -225,7 +225,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **searchCatalogItems**
-> ListCatalogItemsSearchResponse searchCatalogItems()
+> ProductCatalogItemSearchListResponse searchCatalogItems()
 
 This method searches for items in your [product catalog](https://support.pandadoc.com/en/articles/9714691-product-catalog).  Use the `query` parameter to search in title, SKU, description, category name, custom fields name and value. You can also search for items by their type, billing type, and category id.  Order search results, in both ascending and descending order, by these item properties:  - SKU - Name - Price - Modification date  Use the `exclude_uuids` parameter to exclude particular uuids from the search request. 
 
@@ -249,7 +249,7 @@ const body:pd_api.ProductCatalogApiSearchCatalogItemsRequest = {
   perPage: 10,
   // string | Search query. Searches the following fields: Title, SKU, description, category name, custom fields name and value.  (optional)
   query: "coffee",
-  // 'sku' | '-sku' | 'title' | '-title' | 'price' | '-price' | 'date_modified' | '-date_modified' | Ordering principle for displaying search results. (optional)
+  // 'sku' | '-sku' | 'title' | '-title' | 'price' | '-price' | 'date_modified' | '-date_modified' | Ordering principle for displaying search results.  (optional)
   orderBy: "-date_modified",
   // Array<ProductCatalogTypeEnum> | Filter by catalog item types. (optional)
   types: [
@@ -261,7 +261,7 @@ const body:pd_api.ProductCatalogApiSearchCatalogItemsRequest = {
   excludeUuids: ["1725f759-3a1c-64e3-2daa-f67eafa589d7","06cb0ce9-094b-1f38-2fe6-0a9d226cd22c"],
   // string | Category id. (optional)
   categoryId: "06cb0ce9-094b-1f38-2fe6-0a9d226cd22c",
-  // boolean (optional)
+  // boolean | When `true`, return only items that have no category assigned. (optional)
   noCategory: true,
 };
 
@@ -278,17 +278,17 @@ Name | Type | Description  | Notes
  **page** | [**number**] | Page number. | (optional) defaults to undefined
  **perPage** | [**number**] | Items per page. | (optional) defaults to undefined
  **query** | [**string**] | Search query. Searches the following fields: Title, SKU, description, category name, custom fields name and value.  | (optional) defaults to undefined
- **orderBy** | [**&#39;sku&#39; | &#39;-sku&#39; | &#39;title&#39; | &#39;-title&#39; | &#39;price&#39; | &#39;-price&#39; | &#39;date_modified&#39; | &#39;-date_modified&#39;**]**Array<&#39;sku&#39; &#124; &#39;-sku&#39; &#124; &#39;title&#39; &#124; &#39;-title&#39; &#124; &#39;price&#39; &#124; &#39;-price&#39; &#124; &#39;date_modified&#39; &#124; &#39;-date_modified&#39;>** | Ordering principle for displaying search results. | (optional) defaults to undefined
+ **orderBy** | [**&#39;sku&#39; | &#39;-sku&#39; | &#39;title&#39; | &#39;-title&#39; | &#39;price&#39; | &#39;-price&#39; | &#39;date_modified&#39; | &#39;-date_modified&#39;**]**Array<&#39;sku&#39; &#124; &#39;-sku&#39; &#124; &#39;title&#39; &#124; &#39;-title&#39; &#124; &#39;price&#39; &#124; &#39;-price&#39; &#124; &#39;date_modified&#39; &#124; &#39;-date_modified&#39;>** | Ordering principle for displaying search results.  | (optional) defaults to undefined
  **types** | **Array&lt;ProductCatalogTypeEnum&gt;** | Filter by catalog item types. | (optional) defaults to undefined
  **billingTypes** | **Array<&#39;one_time&#39; &#124; &#39;recurring&#39;>** | Filter by billing types. | (optional) defaults to undefined
  **excludeUuids** | **Array&lt;string&gt;** | A list of item uuids to be excluded from search. | (optional) defaults to undefined
  **categoryId** | [**string**] | Category id. | (optional) defaults to undefined
- **noCategory** | [**boolean**] |  | (optional) defaults to undefined
+ **noCategory** | [**boolean**] | When &#x60;true&#x60;, return only items that have no category assigned. | (optional) defaults to undefined
 
 
 ### Return type
 
-**ListCatalogItemsSearchResponse**
+**ProductCatalogItemSearchListResponse**
 
 ### Authorization
 
@@ -312,7 +312,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateCatalogItem**
-> ProductCatalogItemResponse updateCatalogItem(productCatalogItemPatchRequest)
+> ProductCatalogItemResponse updateCatalogItem(productCatalogItemUpdateRequest)
 
 Update catalog item.
 
@@ -332,8 +332,8 @@ const apiInstance = new pd_api.ProductCatalogApi(configuration);
 const body:pd_api.ProductCatalogApiUpdateCatalogItemRequest = {
   // string | Catalog item UUID
   itemUuid: "2e39c7e0-acb0-4ff2-b4cd-ea3141f95db8",
-  // ProductCatalogItemPatchRequest
-  productCatalogItemPatchRequest: {
+  // ProductCatalogItemUpdateRequest | Partial update of the catalog item: only the fields you send are changed. Omitted fields keep their current values. 
+  productCatalogItemUpdateRequest: {
     title: "title_example",
     categoryId: "categoryId_example",
     type: "regular",
@@ -387,7 +387,7 @@ apiInstance.updateCatalogItem(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **productCatalogItemPatchRequest** | **ProductCatalogItemPatchRequest**|  |
+ **productCatalogItemUpdateRequest** | **ProductCatalogItemUpdateRequest**| Partial update of the catalog item: only the fields you send are changed. Omitted fields keep their current values.  |
  **itemUuid** | [**string**] | Catalog item UUID | defaults to undefined
 
 

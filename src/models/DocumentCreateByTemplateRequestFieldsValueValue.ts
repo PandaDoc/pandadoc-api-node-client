@@ -28,6 +28,13 @@ export class DocumentCreateByTemplateRequestFieldsValueValueClass {
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
+
+    static readonly oneOfTypes: Array<string> = [
+        "boolean",
+        "number",
+        "string",
+    ];
 }
+
 
 

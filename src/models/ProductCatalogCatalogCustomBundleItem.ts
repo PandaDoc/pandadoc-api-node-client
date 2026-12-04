@@ -7,16 +7,19 @@
  * Do not edit the class manually.
  */
 
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { ProductCatalogItemPriceConfiguration } from '../models/ProductCatalogItemPriceConfiguration';
-import { ProductCatalogSearchCatalogItemResponseImagesInner } from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
 import { HttpFile } from '../http/http';
 
+/**
+* A custom line item of a bundle: a catalog entry that is not tied to a product, with its own title, images and price configuration. 
+*/
 export class ProductCatalogCatalogCustomBundleItem {
     'uuid'?: string;
     'title'?: string;
     'description'?: string | null;
     'imageUrl'?: string | null;
-    'images'?: Array<ProductCatalogSearchCatalogItemResponseImagesInner> | null;
+    'images'?: Array<ProductCatalogItemImage> | null;
     'priceConfiguration'?: ProductCatalogItemPriceConfiguration;
 
     static readonly discriminator: string | undefined = undefined;
@@ -51,7 +54,7 @@ export class ProductCatalogCatalogCustomBundleItem {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<ProductCatalogSearchCatalogItemResponseImagesInner>",
+            "type": "Array<ProductCatalogItemImage>",
             "format": ""
         },
         {

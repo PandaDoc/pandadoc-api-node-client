@@ -7,13 +7,20 @@
  * Do not edit the class manually.
  */
 
+import { QuoteColumnOption } from '../models/QuoteColumnOption';
 import { HttpFile } from '../http/http';
 
 export class QuoteResponseSectionColumn {
     'header'?: string | null;
     'name'?: string;
     'mergeName'?: string | null;
-    'hidden'?: string;
+    'hidden'?: boolean;
+    'formulaExpression'?: string | null;
+    'formulaErrorCode'?: string | null;
+    /**
+    * Dropdown choices of the column. Null when the column is not a dropdown. Item values of the column are one of them.
+    */
+    'options'?: Array<QuoteColumnOption> | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -41,7 +48,25 @@ export class QuoteResponseSectionColumn {
         {
             "name": "hidden",
             "baseName": "hidden",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "formulaExpression",
+            "baseName": "formula_expression",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "formulaErrorCode",
+            "baseName": "formula_error_code",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "options",
+            "baseName": "options",
+            "type": "Array<QuoteColumnOption>",
             "format": ""
         }    ];
 

@@ -7,7 +7,7 @@
  * Do not edit the class manually.
  */
 
-import { RecipientsGroupAssignedToAllOfMembers } from '../models/RecipientsGroupAssignedToAllOfMembers';
+import { RecipientsGroupAssignedToMember } from '../models/RecipientsGroupAssignedToMember';
 import { HttpFile } from '../http/http';
 
 /**
@@ -18,10 +18,10 @@ export class RecipientsGroupAssignedTo {
     'email'?: string;
     'recipientType'?: string;
     'roles'?: Array<string>;
-    'signingOrder'?: number;
+    'signingOrder'?: number | null;
     'hasCompleted'?: boolean;
     'name'?: string;
-    'members'?: Array<RecipientsGroupAssignedToAllOfMembers>;
+    'members'?: Array<RecipientsGroupAssignedToMember>;
     'type'?: RecipientsGroupAssignedToTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
@@ -74,7 +74,7 @@ export class RecipientsGroupAssignedTo {
         {
             "name": "members",
             "baseName": "members",
-            "type": "Array<RecipientsGroupAssignedToAllOfMembers>",
+            "type": "Array<RecipientsGroupAssignedToMember>",
             "format": ""
         },
         {

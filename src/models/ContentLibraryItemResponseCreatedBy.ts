@@ -15,6 +15,7 @@ export class ContentLibraryItemResponseCreatedBy {
     'firstName'?: string;
     'lastName'?: string;
     'avatar'?: string | null;
+    'membershipId'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -48,6 +49,12 @@ export class ContentLibraryItemResponseCreatedBy {
         {
             "name": "avatar",
             "baseName": "avatar",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "membershipId",
+            "baseName": "membership_id",
             "type": "string",
             "format": ""
         }    ];
