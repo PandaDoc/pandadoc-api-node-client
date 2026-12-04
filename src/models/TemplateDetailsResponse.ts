@@ -7,15 +7,19 @@
  * Do not edit the class manually.
  */
 
-import { ContentLibraryItemResponseCreatedBy } from '../models/ContentLibraryItemResponseCreatedBy';
-import { DocumentDetailsResponseTablesInner } from '../models/DocumentDetailsResponseTablesInner';
+import { Field } from '../models/Field';
 import { PricingResponse } from '../models/PricingResponse';
-import { TemplateDetailsResponseContentPlaceholdersInner } from '../models/TemplateDetailsResponseContentPlaceholdersInner';
-import { TemplateDetailsResponseImagesInner } from '../models/TemplateDetailsResponseImagesInner';
-import { TemplateDetailsResponseRolesInner } from '../models/TemplateDetailsResponseRolesInner';
-import { TemplateDetailsResponseTokensInner } from '../models/TemplateDetailsResponseTokensInner';
+import { TableBlockSummary } from '../models/TableBlockSummary';
+import { TemplateDetailsContentPlaceholder } from '../models/TemplateDetailsContentPlaceholder';
+import { TemplateDetailsImage } from '../models/TemplateDetailsImage';
+import { TemplateDetailsResponseCreatedBy } from '../models/TemplateDetailsResponseCreatedBy';
+import { TemplateDetailsRole } from '../models/TemplateDetailsRole';
+import { Token } from '../models/Token';
 import { HttpFile } from '../http/http';
 
+/**
+* Full template details, including its tokens, fields, roles, tags and content placeholders.
+*/
 export class TemplateDetailsResponse {
     'id'?: string;
     'name'?: string;
@@ -23,20 +27,26 @@ export class TemplateDetailsResponse {
     'dateCreated'?: string;
     'dateModified'?: string;
     'contentDateModified'?: string;
-    'createdBy'?: ContentLibraryItemResponseCreatedBy;
+    'createdBy'?: TemplateDetailsResponseCreatedBy;
     'metadata'?: any;
-    'tokens'?: Array<TemplateDetailsResponseTokensInner>;
-    'fields'?: Array<any>;
+    /**
+    * Template tokens.
+    */
+    'tokens'?: Array<Token>;
+    /**
+    * Template fields.
+    */
+    'fields'?: Array<Field>;
     'pricing'?: PricingResponse;
     'tags'?: Array<string>;
-    'roles'?: Array<TemplateDetailsResponseRolesInner>;
+    'roles'?: Array<TemplateDetailsRole>;
     'version'?: string;
-    'contentPlaceholders'?: Array<TemplateDetailsResponseContentPlaceholdersInner>;
+    'contentPlaceholders'?: Array<TemplateDetailsContentPlaceholder>;
     /**
     * Document tables.
     */
-    'tables'?: Array<DocumentDetailsResponseTablesInner>;
-    'images'?: Array<TemplateDetailsResponseImagesInner>;
+    'tables'?: Array<TableBlockSummary>;
+    'images'?: Array<TemplateDetailsImage>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -82,7 +92,7 @@ export class TemplateDetailsResponse {
         {
             "name": "createdBy",
             "baseName": "created_by",
-            "type": "ContentLibraryItemResponseCreatedBy",
+            "type": "TemplateDetailsResponseCreatedBy",
             "format": ""
         },
         {
@@ -94,13 +104,13 @@ export class TemplateDetailsResponse {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<TemplateDetailsResponseTokensInner>",
+            "type": "Array<Token>",
             "format": ""
         },
         {
             "name": "fields",
             "baseName": "fields",
-            "type": "Array<any>",
+            "type": "Array<Field>",
             "format": ""
         },
         {
@@ -118,7 +128,7 @@ export class TemplateDetailsResponse {
         {
             "name": "roles",
             "baseName": "roles",
-            "type": "Array<TemplateDetailsResponseRolesInner>",
+            "type": "Array<TemplateDetailsRole>",
             "format": ""
         },
         {
@@ -130,19 +140,19 @@ export class TemplateDetailsResponse {
         {
             "name": "contentPlaceholders",
             "baseName": "content_placeholders",
-            "type": "Array<TemplateDetailsResponseContentPlaceholdersInner>",
+            "type": "Array<TemplateDetailsContentPlaceholder>",
             "format": ""
         },
         {
             "name": "tables",
             "baseName": "tables",
-            "type": "Array<DocumentDetailsResponseTablesInner>",
+            "type": "Array<TableBlockSummary>",
             "format": ""
         },
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<TemplateDetailsResponseImagesInner>",
+            "type": "Array<TemplateDetailsImage>",
             "format": ""
         }    ];
 

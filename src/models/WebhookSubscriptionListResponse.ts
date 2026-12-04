@@ -10,6 +10,9 @@
 import { WebhookSubscriptionItemResponse } from '../models/WebhookSubscriptionItemResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* A list of the webhook subscriptions configured for the workspace.
+*/
 export class WebhookSubscriptionListResponse {
     'items'?: Array<WebhookSubscriptionItemResponse>;
 

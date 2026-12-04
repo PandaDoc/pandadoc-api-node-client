@@ -10,6 +10,9 @@
 import { MemberDetailsResponse } from '../models/MemberDetailsResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* A list of members of the workspace.
+*/
 export class MemberListResponse {
     'results'?: Array<MemberDetailsResponse>;
 

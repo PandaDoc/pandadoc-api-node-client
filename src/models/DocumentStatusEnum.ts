@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Current status of a document.
+*/
 export enum DocumentStatusEnum {
     DocumentDraft = 'document.draft',
     DocumentSent = 'document.sent',
@@ -23,5 +26,6 @@ export enum DocumentStatusEnum {
     DocumentPaid = 'document.paid',
     DocumentVoided = 'document.voided',
     DocumentDeclined = 'document.declined',
-    DocumentExternalReview = 'document.external_review'
+    DocumentExternalReview = 'document.external_review',
+    DocumentScheduled = 'document.scheduled'
 }

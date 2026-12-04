@@ -9,11 +9,18 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for generating a shared session link for a document recipient. Pass exactly one of `recipient` or `recipient_id`. Passing both, or neither, returns a 400 error.
+*/
 export class DocumentCreateLinkRequest {
     /**
-    * Email address of the person who will receive access to the document.
+    * Email address of the person who will receive access to the document. Required unless `recipient_id` is passed.
     */
-    'recipient': string;
+    'recipient'?: string;
+    /**
+    * Recipient ID from the `recipients[].id` field of [Document Details](https://developers.pandadoc.com/reference/details-document). Required unless `recipient` is passed. Use it for recipients created without an email address. Recipient groups are not supported. 
+    */
+    'recipientId'?: string;
     /**
     * The duration in seconds for which the document link will remain valid. The link will expire and become inaccessible after this time period. For security, we recommend setting the lifetime to less than one year (e.g., `\"lifetime\": 31535999`). If not specified, the default value is 1 hour (3600 seconds). 
     */
@@ -27,6 +34,12 @@ export class DocumentCreateLinkRequest {
         {
             "name": "recipient",
             "baseName": "recipient",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "recipientId",
+            "baseName": "recipient_id",
             "type": "string",
             "format": ""
         },

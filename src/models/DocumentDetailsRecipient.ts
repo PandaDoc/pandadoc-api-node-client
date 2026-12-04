@@ -9,13 +9,17 @@
 
 import { RecipientDeliveryMethods } from '../models/RecipientDeliveryMethods';
 import { RecipientRedirect } from '../models/RecipientRedirect';
-import { RecipientVerificationSettings } from '../models/RecipientVerificationSettings';
+import { RecipientTypeEnum } from '../models/RecipientTypeEnum';
+import { RecipientVerificationSettingsResponse } from '../models/RecipientVerificationSettingsResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* An individual recipient of a document, with their delivery and completion details.
+*/
 export class DocumentDetailsRecipient {
     'id'?: string;
-    'recipientType'?: string;
-    'role'?: string;
+    'recipientType'?: RecipientTypeEnum;
+    'role'?: string | null;
     'roles'?: Array<string>;
     'signingOrder'?: number | null;
     'email'?: string | null;
@@ -26,11 +30,19 @@ export class DocumentDetailsRecipient {
     'phone'?: string | null;
     'deliveryMethods'?: RecipientDeliveryMethods | null;
     'sharedLink'?: string;
+    /**
+    * Deprecated — use `date_current_revision_signed` instead. Latest signature by this recipient\'s user on any version of the document. It is matched by user, so it also appears on other recipients and group memberships of the same person, and it keeps its value after the document is moved back to draft.
+    * @deprecated
+    */
     'signatureDate'?: string | null;
-    'verificationSettings'?: RecipientVerificationSettings | null;
+    /**
+    * When this recipient signed the current version of the document. `null` until the recipient completes the current version, including after the document is moved back to draft and sent again.
+    */
+    'dateCurrentRevisionSigned'?: string | null;
+    'verificationSettings'?: RecipientVerificationSettingsResponse | null;
     'redirect'?: RecipientRedirect;
     'avatar'?: string | null;
-    'type'?: DocumentDetailsRecipientTypeEnum;
+    'type': DocumentDetailsRecipientTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -46,7 +58,7 @@ export class DocumentDetailsRecipient {
         {
             "name": "recipientType",
             "baseName": "recipient_type",
-            "type": "string",
+            "type": "RecipientTypeEnum",
             "format": ""
         },
         {
@@ -122,9 +134,15 @@ export class DocumentDetailsRecipient {
             "format": ""
         },
         {
+            "name": "dateCurrentRevisionSigned",
+            "baseName": "date_current_revision_signed",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "verificationSettings",
             "baseName": "verification_settings",
-            "type": "RecipientVerificationSettings",
+            "type": "RecipientVerificationSettingsResponse",
             "format": ""
         },
         {

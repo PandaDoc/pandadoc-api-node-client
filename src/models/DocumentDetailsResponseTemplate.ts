@@ -10,7 +10,7 @@
 import { HttpFile } from '../http/http';
 
 /**
-* Document template details.
+* Source template of the document. `null` for documents created from multiple templates (bundles) because only a single parent template is stored.
 */
 export class DocumentDetailsResponseTemplate {
     /**

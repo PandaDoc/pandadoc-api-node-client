@@ -4,11 +4,11 @@ All URIs are relative to *https://api.pandadoc.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**listRecentSmsOptOuts**](CommunicationPreferencesApi.md#listRecentSmsOptOuts) | **GET** /public/v1/sms-opt-outs | Recent SMS Opt-out
+[**listRecentSmsOptOuts**](CommunicationPreferencesApi.md#listRecentSmsOptOuts) | **GET** /public/v1/sms-opt-outs | List Recent SMS Opt-Outs
 
 
 # **listRecentSmsOptOuts**
-> ListSmsOptOutChangelogResponse listRecentSmsOptOuts()
+> SmsOptOutChangelogListResponse listRecentSmsOptOuts()
 
 Retrieves a list of the most recent SMS opt-out changes for each phone numbers used in your workspace.  > 📘 You can filter results by time range using `timestamp_from` and `timestamp_to`. 
 
@@ -48,7 +48,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**ListSmsOptOutChangelogResponse**
+**SmsOptOutChangelogListResponse**
 
 ### Authorization
 

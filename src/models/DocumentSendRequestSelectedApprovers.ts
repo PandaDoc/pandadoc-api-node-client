@@ -7,7 +7,7 @@
  * Do not edit the class manually.
  */
 
-import { DocumentSendRequestSelectedApproversStepsInner } from '../models/DocumentSendRequestSelectedApproversStepsInner';
+import { DocumentSendSelectedApproverStep } from '../models/DocumentSendSelectedApproverStep';
 import { HttpFile } from '../http/http';
 
 /**
@@ -17,7 +17,7 @@ export class DocumentSendRequestSelectedApprovers {
     /**
     * Approval steps.
     */
-    'steps'?: Array<DocumentSendRequestSelectedApproversStepsInner>;
+    'steps'?: Array<DocumentSendSelectedApproverStep>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -27,7 +27,7 @@ export class DocumentSendRequestSelectedApprovers {
         {
             "name": "steps",
             "baseName": "steps",
-            "type": "Array<DocumentSendRequestSelectedApproversStepsInner>",
+            "type": "Array<DocumentSendSelectedApproverStep>",
             "format": ""
         }    ];
 

@@ -9,9 +9,12 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Post-completion redirect settings for the recipient a field is assigned to.
+*/
 export class RecipientRedirectSettings {
     'isEnabled'?: boolean;
-    'url'?: string;
+    'url'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 

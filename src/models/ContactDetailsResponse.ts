@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* A contact stored in the organization with their personal, company and address details.
+*/
 export class ContactDetailsResponse {
     /**
     * A unique identifier of the contact

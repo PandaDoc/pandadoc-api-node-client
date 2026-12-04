@@ -11,6 +11,9 @@ import { PricingTableResponse } from '../models/PricingTableResponse';
 import { QuoteResponse } from '../models/QuoteResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* Pricing data of the document: every pricing table and quote it contains, plus the overall document total across them.
+*/
 export class PricingResponse {
     'tables'?: Array<PricingTableResponse>;
     'quotes'?: Array<QuoteResponse>;

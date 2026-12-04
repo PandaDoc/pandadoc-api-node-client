@@ -31,6 +31,14 @@ export class UpdateIntegrationQuoteSectionItem {
     */
     'description'?: string;
     /**
+    * Item image URLs. Omitted leaves the images unchanged, an empty list removes them. Images not hosted by PandaDoc are downloaded and stored in PandaDoc, and the item gets the stored URLs. Images must be JPEG, PNG, GIF or WebP, at most 10 MB each, and at most 10 new images can be uploaded per request.
+    */
+    'images'?: Array<string>;
+    /**
+    * Item thumbnail URL. Omitted leaves the thumbnail unchanged, null removes it. Stored the same way as `images`.
+    */
+    'thumbnail'?: string | null;
+    /**
     * Item QTY. If you create an item without providing a value, it will have the default value.
     */
     'qty'?: number;
@@ -101,6 +109,18 @@ export class UpdateIntegrationQuoteSectionItem {
             "baseName": "description",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "images",
+            "baseName": "images",
+            "type": "Array<string>",
+            "format": "uri"
+        },
+        {
+            "name": "thumbnail",
+            "baseName": "thumbnail",
+            "type": "string",
+            "format": "uri"
         },
         {
             "name": "qty",

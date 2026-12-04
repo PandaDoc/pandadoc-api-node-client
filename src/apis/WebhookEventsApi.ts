@@ -11,8 +11,8 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
+import { AuthenticationError } from '../models/AuthenticationError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
 import { WebhookEventDetailsResponse } from '../models/WebhookEventDetailsResponse';
 import { WebhookEventErrorEnum } from '../models/WebhookEventErrorEnum';
 import { WebhookEventHttpStatusCodeGroupEnum } from '../models/WebhookEventHttpStatusCodeGroupEnum';
@@ -27,20 +27,20 @@ export class WebhookEventsApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * This operation fetches detailed information about a specific webhook event using its unique identifier.
      * Webhook Event Details
-     * @param id Webhook event uuid.
+     * @param webhookEventId Webhook event uuid. 
      */
-    public async detailsWebhookEvent(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async detailsWebhookEvent(webhookEventId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("WebhookEventsApi", "detailsWebhookEvent", "id");
+        // verify required parameter 'webhookEventId' is not null or undefined
+        if (webhookEventId === null || webhookEventId === undefined) {
+            throw new RequiredError("WebhookEventsApi", "detailsWebhookEvent", "webhookEventId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/webhook-events/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/webhook-events/{webhook_event_id}'
+            .replace('{' + 'webhook_event_id' + '}', encodeURIComponent(String(webhookEventId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -70,26 +70,26 @@ export class WebhookEventsApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * This operation retrieves a paginated list of all webhook events.
      * List Webhook Events
-     * @param count Specify how many event results to return.
-     * @param page Specify which page of the dataset to return.
+     * @param count Specify how many event results to return. 
+     * @param page Specify which page of the dataset to return. 
      * @param since Return results where the event creation time is greater than or equal to this value.
      * @param to Return results where the event creation time is less than this value.
      * @param type Returns results by the specified event types.
      * @param httpStatusCode Returns results with the specified HTTP status codes.
      * @param error Returns results with the following errors.
      */
-    public async listWebhookEvent(count: number, page: number, since?: Date, to?: Date, type?: Array<WebhookEventTriggerEnum>, httpStatusCode?: Array<WebhookEventHttpStatusCodeGroupEnum>, error?: Array<WebhookEventErrorEnum>, _options?: Configuration): Promise<RequestContext> {
+    public async listWebhookEvents(count: number, page: number, since?: Date, to?: Date, type?: Array<WebhookEventTriggerEnum>, httpStatusCode?: Array<WebhookEventHttpStatusCodeGroupEnum>, error?: Array<WebhookEventErrorEnum>, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'count' is not null or undefined
         if (count === null || count === undefined) {
-            throw new RequiredError("WebhookEventsApi", "listWebhookEvent", "count");
+            throw new RequiredError("WebhookEventsApi", "listWebhookEvents", "count");
         }
 
 
         // verify required parameter 'page' is not null or undefined
         if (page === null || page === undefined) {
-            throw new RequiredError("WebhookEventsApi", "listWebhookEvent", "page");
+            throw new RequiredError("WebhookEventsApi", "listWebhookEvents", "page");
         }
 
 
@@ -192,19 +192,19 @@ export class WebhookEventsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -230,10 +230,10 @@ export class WebhookEventsApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to listWebhookEvent
+     * @params response Response returned by the server for a request to listWebhookEvents
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async listWebhookEventWithHttpInfo(response: ResponseContext): Promise<HttpInfo<WebhookEventPageResponse >> {
+     public async listWebhookEventsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<WebhookEventPageResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: WebhookEventPageResponse = ObjectSerializer.deserialize(
@@ -244,19 +244,19 @@ export class WebhookEventsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

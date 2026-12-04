@@ -10,6 +10,9 @@
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* A DOCX export task created for a document.
+*/
 export class DocumentDocxExport {
     /**
     * Export task id.

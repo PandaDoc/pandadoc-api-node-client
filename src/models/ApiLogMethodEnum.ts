@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* HTTP method of a logged API request.
+*/
 export enum ApiLogMethodEnum {
     Get = 'GET',
     Post = 'POST',

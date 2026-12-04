@@ -10,6 +10,9 @@
 import { LinkedObjectChild } from '../models/LinkedObjectChild';
 import { HttpFile } from '../http/http';
 
+/**
+* A link between the document and one CRM record, as stored by the link service, including any parent objects returned in `children`.
+*/
 export class LinkedObjectCreateResponse {
     /**
     * Linked object identifier (link_id).

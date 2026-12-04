@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* One volume tier of a tiered price: the per-unit value applies from `min_qty` upwards until the next tier starts. 
+*/
 export class ProductCatalogItemPriceTier {
     'value': number;
     'minQty': number;

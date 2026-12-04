@@ -4,14 +4,14 @@ All URIs are relative to *https://api.pandadoc.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**documentSettingsGet**](DocumentSettingsApi.md#documentSettingsGet) | **GET** /public/v2/documents/{document_id}/settings | Get document settings
-[**documentSettingsUpdate**](DocumentSettingsApi.md#documentSettingsUpdate) | **PATCH** /public/v2/documents/{document_id}/settings | Update document settings
+[**getDocumentSettings**](DocumentSettingsApi.md#getDocumentSettings) | **GET** /public/v2/documents/{document_id}/settings | Get Document Settings
+[**updateDocumentSettings**](DocumentSettingsApi.md#updateDocumentSettings) | **PATCH** /public/v2/documents/{document_id}/settings | Update Document Settings
 
 
-# **documentSettingsGet**
-> DocumentSettingsResponse documentSettingsGet()
+# **getDocumentSettings**
+> DocumentSettingsResponse getDocumentSettings()
 
-Retrieves the settings for a specified document. Supported fields: language, qualified_electronic_signature, expires_in (in days). 
+Retrieves the settings for a specified document. 
 
 ### Example
 
@@ -26,12 +26,12 @@ const configuration = pd_api.createConfiguration(
 );
 const apiInstance = new pd_api.DocumentSettingsApi(configuration);
 
-const body:pd_api.DocumentSettingsApiDocumentSettingsGetRequest = {
-  // string | Unique identifier of the document to retrieve settings for.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
+const body:pd_api.DocumentSettingsApiGetDocumentSettingsRequest = {
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
 };
 
-apiInstance.documentSettingsGet(body).then((data) => {
+apiInstance.getDocumentSettings(body).then((data) => {
   console.log('API called successfully. Returned data: %o', data);
 }).catch((error) => console.error(error));
 ```
@@ -41,7 +41,7 @@ apiInstance.documentSettingsGet(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentId** | [**string**] | Unique identifier of the document to retrieve settings for. | defaults to undefined
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
@@ -62,13 +62,17 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successfully retrieved document settings. |  -  |
+**401** | Authentication error |  -  |
+**403** | Permission error |  -  |
+**404** | Not found error |  -  |
+**429** | Too many requests error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **documentSettingsUpdate**
-> DocumentSettingsResponse documentSettingsUpdate(updateDocumentSettingsRequest)
+# **updateDocumentSettings**
+> DocumentSettingsResponse updateDocumentSettings(documentSettingsUpdateRequest)
 
-Updates the settings for a specified document. Supported fields: language, qualified_electronic_signature, expires_in (in days). 
+Updates the settings for a specified document. 
 
 ### Example
 
@@ -83,18 +87,19 @@ const configuration = pd_api.createConfiguration(
 );
 const apiInstance = new pd_api.DocumentSettingsApi(configuration);
 
-const body:pd_api.DocumentSettingsApiDocumentSettingsUpdateRequest = {
-  // string | Unique identifier of the document to update settings for.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // UpdateDocumentSettingsRequest
-  updateDocumentSettingsRequest: {
+const body:pd_api.DocumentSettingsApiUpdateDocumentSettingsRequest = {
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
+  // DocumentSettingsUpdateRequest | Settings to change on the document. Only the properties you send are applied — for example, `language`, `qualified_electronic_signature`, `expires_in`, and `suggest_edits`. 
+  documentSettingsUpdateRequest: {
     language: "en-US",
     qualifiedElectronicSignature: true,
     expiresIn: 1,
+    suggestEdits: true,
   },
 };
 
-apiInstance.documentSettingsUpdate(body).then((data) => {
+apiInstance.updateDocumentSettings(body).then((data) => {
   console.log('API called successfully. Returned data: %o', data);
 }).catch((error) => console.error(error));
 ```
@@ -104,8 +109,8 @@ apiInstance.documentSettingsUpdate(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateDocumentSettingsRequest** | **UpdateDocumentSettingsRequest**|  |
- **documentId** | [**string**] | Unique identifier of the document to update settings for. | defaults to undefined
+ **documentSettingsUpdateRequest** | **DocumentSettingsUpdateRequest**| Settings to change on the document. Only the properties you send are applied — for example, &#x60;language&#x60;, &#x60;qualified_electronic_signature&#x60;, &#x60;expires_in&#x60;, and &#x60;suggest_edits&#x60;.  |
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
@@ -126,6 +131,11 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successfully updated document settings. |  -  |
+**400** | Bad Request error |  -  |
+**401** | Authentication error |  -  |
+**403** | Permission error |  -  |
+**404** | Not found error |  -  |
+**429** | Too many requests error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

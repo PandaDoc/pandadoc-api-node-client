@@ -7,9 +7,12 @@
  * Do not edit the class manually.
  */
 
-import { PricingTableRequestSectionsInner } from '../models/PricingTableRequestSectionsInner';
+import { PricingTableRequestSection } from '../models/PricingTableRequestSection';
 import { HttpFile } from '../http/http';
 
+/**
+* Instructions for building a pricing table while the document is created: the table is matched by `name` and its sections and rows are sent with the payload. Product catalogs are not used to populate rows.
+*/
 export class PricingTableRequest {
     'name': string;
     /**
@@ -17,7 +20,7 @@ export class PricingTableRequest {
     */
     'dataMerge'?: boolean;
     'options'?: any;
-    'sections'?: Array<PricingTableRequestSectionsInner>;
+    'sections': Array<PricingTableRequestSection>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -45,7 +48,7 @@ export class PricingTableRequest {
         {
             "name": "sections",
             "baseName": "sections",
-            "type": "Array<PricingTableRequestSectionsInner>",
+            "type": "Array<PricingTableRequestSection>",
             "format": ""
         }    ];
 

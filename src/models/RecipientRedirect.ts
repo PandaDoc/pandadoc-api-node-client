@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Where to send the recipient after they finish signing, and whether the redirect is active for this recipient.
+*/
 export class RecipientRedirect {
     'isEnabled': boolean;
     /**

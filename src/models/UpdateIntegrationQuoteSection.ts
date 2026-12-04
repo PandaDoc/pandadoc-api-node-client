@@ -8,6 +8,7 @@
  */
 
 import { QuoteUpdateRequestSummary } from '../models/QuoteUpdateRequestSummary';
+import { UpdateIntegrationQuoteSectionColumn } from '../models/UpdateIntegrationQuoteSectionColumn';
 import { UpdateIntegrationQuoteSectionItem } from '../models/UpdateIntegrationQuoteSectionItem';
 import { UpdateIntegrationQuoteSectionSettings } from '../models/UpdateIntegrationQuoteSectionSettings';
 import { HttpFile } from '../http/http';
@@ -22,6 +23,10 @@ export class UpdateIntegrationQuoteSection {
     */
     'name'?: string | null;
     'summary'?: QuoteUpdateRequestSummary;
+    /**
+    * Omitted, null, or an empty list leaves the columns unchanged. A non-empty list replaces the full set, so columns not in the list are removed.
+    */
+    'columns'?: Array<UpdateIntegrationQuoteSectionColumn> | null;
     /**
     * Section items - this property overrides the existing items in the order specified. If you want to change only one item, you must still pass other items IDs. Otherwise these items will be removed.
     */
@@ -49,6 +54,12 @@ export class UpdateIntegrationQuoteSection {
             "name": "summary",
             "baseName": "summary",
             "type": "QuoteUpdateRequestSummary",
+            "format": ""
+        },
+        {
+            "name": "columns",
+            "baseName": "columns",
+            "type": "Array<UpdateIntegrationQuoteSectionColumn>",
             "format": ""
         },
         {

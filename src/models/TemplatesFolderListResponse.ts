@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { TemplatesFolderListResponseResultsInner } from '../models/TemplatesFolderListResponseResultsInner';
+import { TemplatesFolderListItem } from '../models/TemplatesFolderListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* List of template folders contained in the requested parent folder.
+*/
 export class TemplatesFolderListResponse {
-    'results'?: Array<TemplatesFolderListResponseResultsInner>;
+    'results'?: Array<TemplatesFolderListItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +24,7 @@ export class TemplatesFolderListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<TemplatesFolderListResponseResultsInner>",
+            "type": "Array<TemplatesFolderListItem>",
             "format": ""
         }    ];
 

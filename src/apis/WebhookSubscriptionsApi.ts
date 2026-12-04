@@ -11,16 +11,16 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { StatusDocument404Response } from '../models/StatusDocument404Response';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
+import { AuthenticationError } from '../models/AuthenticationError';
+import { NotFoundError } from '../models/NotFoundError';
+import { PermissionError } from '../models/PermissionError';
+import { RequestError } from '../models/RequestError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
 import { WebhookSubscriptionCreateRequest } from '../models/WebhookSubscriptionCreateRequest';
 import { WebhookSubscriptionItemResponse } from '../models/WebhookSubscriptionItemResponse';
 import { WebhookSubscriptionListResponse } from '../models/WebhookSubscriptionListResponse';
-import { WebhookSubscriptionPatchRequest } from '../models/WebhookSubscriptionPatchRequest';
 import { WebhookSubscriptionSharedKeyResponse } from '../models/WebhookSubscriptionSharedKeyResponse';
+import { WebhookSubscriptionUpdateRequest } from '../models/WebhookSubscriptionUpdateRequest';
 
 /**
  * no description
@@ -30,7 +30,7 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
     /**
      * This operation creates a new webhook subscription by specifying its details.
      * Create Webhook Subscription
-     * @param webhookSubscriptionCreateRequest 
+     * @param webhookSubscriptionCreateRequest The webhook subscription to create, including the destination URL, payload fields and triggers.
      */
     public async createWebhookSubscription(webhookSubscriptionCreateRequest: WebhookSubscriptionCreateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -83,20 +83,20 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
     /**
      * This operation deletes a specific webhook subscription identified by its UUID.
      * Delete Webhook Subscription
-     * @param id Webhook subscription uuid.
+     * @param webhookSubscriptionId Webhook subscription uuid 
      */
-    public async deleteWebhookSubscription(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async deleteWebhookSubscription(webhookSubscriptionId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("WebhookSubscriptionsApi", "deleteWebhookSubscription", "id");
+        // verify required parameter 'webhookSubscriptionId' is not null or undefined
+        if (webhookSubscriptionId === null || webhookSubscriptionId === undefined) {
+            throw new RequiredError("WebhookSubscriptionsApi", "deleteWebhookSubscription", "webhookSubscriptionId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/webhook-subscriptions/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/webhook-subscriptions/{webhook_subscription_id}'
+            .replace('{' + 'webhook_subscription_id' + '}', encodeURIComponent(String(webhookSubscriptionId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
@@ -125,21 +125,21 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
 
     /**
      * Get webhook subscription by uuid 
-     * Webhook Subscription Details
-     * @param id Webhook subscription uuid
+     * Get Webhook Subscription Details
+     * @param webhookSubscriptionId Webhook subscription uuid
      */
-    public async detailsWebhookSubscription(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async detailsWebhookSubscription(webhookSubscriptionId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("WebhookSubscriptionsApi", "detailsWebhookSubscription", "id");
+        // verify required parameter 'webhookSubscriptionId' is not null or undefined
+        if (webhookSubscriptionId === null || webhookSubscriptionId === undefined) {
+            throw new RequiredError("WebhookSubscriptionsApi", "detailsWebhookSubscription", "webhookSubscriptionId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/webhook-subscriptions/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/webhook-subscriptions/{webhook_subscription_id}'
+            .replace('{' + 'webhook_subscription_id' + '}', encodeURIComponent(String(webhookSubscriptionId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -204,27 +204,27 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
     /**
      * This operation updates the details of a webhook subscription.
      * Update Webhook Subscription
-     * @param id Webhook subscription uuid
-     * @param webhookSubscriptionPatchRequest 
+     * @param webhookSubscriptionId Webhook subscription uuid
+     * @param webhookSubscriptionUpdateRequest The webhook subscription fields to update.
      */
-    public async updateWebhookSubscription(id: string, webhookSubscriptionPatchRequest: WebhookSubscriptionPatchRequest, _options?: Configuration): Promise<RequestContext> {
+    public async updateWebhookSubscription(webhookSubscriptionId: string, webhookSubscriptionUpdateRequest: WebhookSubscriptionUpdateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscription", "id");
+        // verify required parameter 'webhookSubscriptionId' is not null or undefined
+        if (webhookSubscriptionId === null || webhookSubscriptionId === undefined) {
+            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscription", "webhookSubscriptionId");
         }
 
 
-        // verify required parameter 'webhookSubscriptionPatchRequest' is not null or undefined
-        if (webhookSubscriptionPatchRequest === null || webhookSubscriptionPatchRequest === undefined) {
-            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscription", "webhookSubscriptionPatchRequest");
+        // verify required parameter 'webhookSubscriptionUpdateRequest' is not null or undefined
+        if (webhookSubscriptionUpdateRequest === null || webhookSubscriptionUpdateRequest === undefined) {
+            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscription", "webhookSubscriptionUpdateRequest");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/webhook-subscriptions/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/webhook-subscriptions/{webhook_subscription_id}'
+            .replace('{' + 'webhook_subscription_id' + '}', encodeURIComponent(String(webhookSubscriptionId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
@@ -237,7 +237,7 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
         ]);
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(webhookSubscriptionPatchRequest, "WebhookSubscriptionPatchRequest", ""),
+            ObjectSerializer.serialize(webhookSubscriptionUpdateRequest, "WebhookSubscriptionUpdateRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -265,20 +265,20 @@ export class WebhookSubscriptionsApiRequestFactory extends BaseAPIRequestFactory
     /**
      * This operation regenerates the shared key for a specific webhook subscription identified by its UUID.
      * Update Webhook Subscription Shared Key
-     * @param id Webhook subscription uuid
+     * @param webhookSubscriptionId Webhook subscription uuid
      */
-    public async updateWebhookSubscriptionSharedKey(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async updateWebhookSubscriptionSharedKey(webhookSubscriptionId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscriptionSharedKey", "id");
+        // verify required parameter 'webhookSubscriptionId' is not null or undefined
+        if (webhookSubscriptionId === null || webhookSubscriptionId === undefined) {
+            throw new RequiredError("WebhookSubscriptionsApi", "updateWebhookSubscriptionSharedKey", "webhookSubscriptionId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/webhook-subscriptions/{id}/shared-key'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/webhook-subscriptions/{webhook_subscription_id}/shared-key'
+            .replace('{' + 'webhook_subscription_id' + '}', encodeURIComponent(String(webhookSubscriptionId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
@@ -327,35 +327,35 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -391,35 +391,35 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -459,35 +459,35 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -527,19 +527,19 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -579,43 +579,43 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -655,35 +655,35 @@ export class WebhookSubscriptionsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

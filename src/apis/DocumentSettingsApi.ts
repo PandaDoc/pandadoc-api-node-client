@@ -11,8 +11,9 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { ApiError } from '../models/ApiError';
 import { DocumentSettingsResponse } from '../models/DocumentSettingsResponse';
-import { UpdateDocumentSettingsRequest } from '../models/UpdateDocumentSettingsRequest';
+import { DocumentSettingsUpdateRequest } from '../models/DocumentSettingsUpdateRequest';
 
 /**
  * no description
@@ -20,16 +21,16 @@ import { UpdateDocumentSettingsRequest } from '../models/UpdateDocumentSettingsR
 export class DocumentSettingsApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
-     * Retrieves the settings for a specified document. Supported fields: language, qualified_electronic_signature, expires_in (in days). 
-     * Get document settings
-     * @param documentId Unique identifier of the document to retrieve settings for.
+     * Retrieves the settings for a specified document. 
+     * Get Document Settings
+     * @param documentId The unique identifier of the document. 
      */
-    public async documentSettingsGet(documentId: string, _options?: Configuration): Promise<RequestContext> {
+    public async getDocumentSettings(documentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'documentId' is not null or undefined
         if (documentId === null || documentId === undefined) {
-            throw new RequiredError("DocumentSettingsApi", "documentSettingsGet", "documentId");
+            throw new RequiredError("DocumentSettingsApi", "getDocumentSettings", "documentId");
         }
 
 
@@ -63,23 +64,23 @@ export class DocumentSettingsApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Updates the settings for a specified document. Supported fields: language, qualified_electronic_signature, expires_in (in days). 
-     * Update document settings
-     * @param documentId Unique identifier of the document to update settings for.
-     * @param updateDocumentSettingsRequest 
+     * Updates the settings for a specified document. 
+     * Update Document Settings
+     * @param documentId The unique identifier of the document. 
+     * @param documentSettingsUpdateRequest Settings to change on the document. Only the properties you send are applied — for example, &#x60;language&#x60;, &#x60;qualified_electronic_signature&#x60;, &#x60;expires_in&#x60;, and &#x60;suggest_edits&#x60;. 
      */
-    public async documentSettingsUpdate(documentId: string, updateDocumentSettingsRequest: UpdateDocumentSettingsRequest, _options?: Configuration): Promise<RequestContext> {
+    public async updateDocumentSettings(documentId: string, documentSettingsUpdateRequest: DocumentSettingsUpdateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'documentId' is not null or undefined
         if (documentId === null || documentId === undefined) {
-            throw new RequiredError("DocumentSettingsApi", "documentSettingsUpdate", "documentId");
+            throw new RequiredError("DocumentSettingsApi", "updateDocumentSettings", "documentId");
         }
 
 
-        // verify required parameter 'updateDocumentSettingsRequest' is not null or undefined
-        if (updateDocumentSettingsRequest === null || updateDocumentSettingsRequest === undefined) {
-            throw new RequiredError("DocumentSettingsApi", "documentSettingsUpdate", "updateDocumentSettingsRequest");
+        // verify required parameter 'documentSettingsUpdateRequest' is not null or undefined
+        if (documentSettingsUpdateRequest === null || documentSettingsUpdateRequest === undefined) {
+            throw new RequiredError("DocumentSettingsApi", "updateDocumentSettings", "documentSettingsUpdateRequest");
         }
 
 
@@ -98,7 +99,7 @@ export class DocumentSettingsApiRequestFactory extends BaseAPIRequestFactory {
         ]);
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(updateDocumentSettingsRequest, "UpdateDocumentSettingsRequest", ""),
+            ObjectSerializer.serialize(documentSettingsUpdateRequest, "DocumentSettingsUpdateRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -131,10 +132,10 @@ export class DocumentSettingsApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to documentSettingsGet
+     * @params response Response returned by the server for a request to getDocumentSettings
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async documentSettingsGetWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSettingsResponse >> {
+     public async getDocumentSettingsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSettingsResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: DocumentSettingsResponse = ObjectSerializer.deserialize(
@@ -142,6 +143,38 @@ export class DocumentSettingsApiResponseProcessor {
                 "DocumentSettingsResponse", ""
             ) as DocumentSettingsResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Not found error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Too many requests error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -167,10 +200,10 @@ export class DocumentSettingsApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to documentSettingsUpdate
+     * @params response Response returned by the server for a request to updateDocumentSettings
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async documentSettingsUpdateWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSettingsResponse >> {
+     public async updateDocumentSettingsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSettingsResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: DocumentSettingsResponse = ObjectSerializer.deserialize(
@@ -178,6 +211,46 @@ export class DocumentSettingsApiResponseProcessor {
                 "DocumentSettingsResponse", ""
             ) as DocumentSettingsResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Bad Request error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Not found error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Too many requests error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

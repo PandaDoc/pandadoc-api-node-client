@@ -10,6 +10,9 @@
 import { DocumentDeliveryMethodEnum } from '../models/DocumentDeliveryMethodEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Auto-reminder schedule currently stored on a document.
+*/
 export class AutoReminders {
     /**
     * Toggles auto-reminders for the document.  If `true`, reminders are scheduled based on the configuration. 

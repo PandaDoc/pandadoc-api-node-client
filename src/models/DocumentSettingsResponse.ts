@@ -23,6 +23,10 @@ export class DocumentSettingsResponse {
     * Document expiration in days. If not explicitly set, defaults to the system default expiration. 
     */
     'expiresIn': number;
+    /**
+    * Indicates whether Suggest Edits (redlining) is enabled for the document. When `true`, recipients can suggest edits to the document content during the signing process. 
+    */
+    'suggestEdits': boolean;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -46,6 +50,12 @@ export class DocumentSettingsResponse {
             "baseName": "expires_in",
             "type": "number",
             "format": "int32"
+        },
+        {
+            "name": "suggestEdits",
+            "baseName": "suggest_edits",
+            "type": "boolean",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

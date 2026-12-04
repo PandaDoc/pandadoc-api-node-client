@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Payload for creating a new contact in the organization.
+*/
 export class ContactCreateRequest {
     /**
     * An email address of the contact

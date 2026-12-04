@@ -10,6 +10,9 @@
 import { TableRequestData } from '../models/TableRequestData';
 import { HttpFile } from '../http/http';
 
+/**
+* A plain (non-pricing) table to create in the document: a name plus a data section holding the header row and the body rows of cells.
+*/
 export class TableRequest {
     /**
     * Name of the table.

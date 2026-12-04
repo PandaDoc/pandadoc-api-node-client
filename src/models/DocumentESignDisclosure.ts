@@ -10,6 +10,9 @@
 import { DocumentESignDisclosureResult } from '../models/DocumentESignDisclosureResult';
 import { HttpFile } from '../http/http';
 
+/**
+* E-Sign disclosure settings configured for a document.
+*/
 export class DocumentESignDisclosure {
     'result'?: DocumentESignDisclosureResult;
 

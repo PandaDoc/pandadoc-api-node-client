@@ -7,19 +7,22 @@
  * Do not edit the class manually.
  */
 
-import { QuoteResponseMergeRulesInner } from '../models/QuoteResponseMergeRulesInner';
-import { QuoteResponseSectionsInner } from '../models/QuoteResponseSectionsInner';
+import { QuoteResponseMergeRule } from '../models/QuoteResponseMergeRule';
+import { QuoteResponseSection } from '../models/QuoteResponseSection';
 import { QuoteResponseSettings } from '../models/QuoteResponseSettings';
 import { QuoteResponseSummary } from '../models/QuoteResponseSummary';
 import { HttpFile } from '../http/http';
 
+/**
+* A quote as stored in a document: its currency and totals, the summary adjustments, the ordered sections with their columns and items, merge rules, and the quote-level selection settings. 
+*/
 export class QuoteResponse {
     'id'?: string;
     'currency'?: string;
     'total'?: string;
     'summary'?: QuoteResponseSummary;
-    'sections'?: Array<QuoteResponseSectionsInner>;
-    'mergeRules'?: Array<QuoteResponseMergeRulesInner>;
+    'sections'?: Array<QuoteResponseSection>;
+    'mergeRules'?: Array<QuoteResponseMergeRule>;
     'settings'?: QuoteResponseSettings;
 
     static readonly discriminator: string | undefined = undefined;
@@ -54,13 +57,13 @@ export class QuoteResponse {
         {
             "name": "sections",
             "baseName": "sections",
-            "type": "Array<QuoteResponseSectionsInner>",
+            "type": "Array<QuoteResponseSection>",
             "format": ""
         },
         {
             "name": "mergeRules",
             "baseName": "merge_rules",
-            "type": "Array<QuoteResponseMergeRulesInner>",
+            "type": "Array<QuoteResponseMergeRule>",
             "format": ""
         },
         {

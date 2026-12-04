@@ -7,14 +7,17 @@
  * Do not edit the class manually.
  */
 
-import { DocumentSendManualReminderRequestRemindersInner } from '../models/DocumentSendManualReminderRequestRemindersInner';
+import { DocumentManualReminderItem } from '../models/DocumentManualReminderItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Recipients that should receive a reminder, with the delivery methods to use for each of them and optional email subject/body overrides.
+*/
 export class DocumentSendManualReminderRequest {
     /**
     * A list of reminders to be sent to specified recipients. Use this field to specify which recipients should receive a reminder and through which delivery methods.  Each email reminder contains document sender in the From field,  ensuring the recipient always sees consistent sender details and branding. 
     */
-    'reminders'?: Array<DocumentSendManualReminderRequestRemindersInner>;
+    'reminders'?: Array<DocumentManualReminderItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -24,7 +27,7 @@ export class DocumentSendManualReminderRequest {
         {
             "name": "reminders",
             "baseName": "reminders",
-            "type": "Array<DocumentSendManualReminderRequestRemindersInner>",
+            "type": "Array<DocumentManualReminderItem>",
             "format": ""
         }    ];
 

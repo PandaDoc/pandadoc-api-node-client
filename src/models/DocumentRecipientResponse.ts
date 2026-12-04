@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Identifier assigned to the recipient that was just added to the document.
+*/
 export class DocumentRecipientResponse {
     'recipientId'?: string;
 

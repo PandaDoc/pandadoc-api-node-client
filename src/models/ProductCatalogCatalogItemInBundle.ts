@@ -7,16 +7,19 @@
  * Do not edit the class manually.
  */
 
-import { ProductCatalogSearchCatalogItemResponseImagesInner } from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { HttpFile } from '../http/http';
 
+/**
+* A catalog item referenced from a bundle, with its catalog identity (uuid, SKU) and the price used inside that bundle. 
+*/
 export class ProductCatalogCatalogItemInBundle {
     'uuid'?: string;
     'title'?: string;
     'sku'?: string | null;
     'description'?: string | null;
     'imageUrl'?: string | null;
-    'images'?: Array<ProductCatalogSearchCatalogItemResponseImagesInner> | null;
+    'images'?: Array<ProductCatalogItemImage> | null;
     'price'?: number | null;
     'currency'?: string;
 
@@ -58,7 +61,7 @@ export class ProductCatalogCatalogItemInBundle {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<ProductCatalogSearchCatalogItemResponseImagesInner>",
+            "type": "Array<ProductCatalogItemImage>",
             "format": ""
         },
         {

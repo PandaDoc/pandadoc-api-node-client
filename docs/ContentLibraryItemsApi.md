@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createContentLibraryItem**](ContentLibraryItemsApi.md#createContentLibraryItem) | **POST** /public/v1/content-library-items | Create Content Library Item
 [**createContentLibraryItemFromUpload**](ContentLibraryItemsApi.md#createContentLibraryItemFromUpload) | **POST** /public/v1/content-library-items?upload | Create Content Library Item from File Upload
-[**detailsContentLibraryItem**](ContentLibraryItemsApi.md#detailsContentLibraryItem) | **GET** /public/v1/content-library-items/{id}/details | Content Library Item Details
+[**detailsContentLibraryItem**](ContentLibraryItemsApi.md#detailsContentLibraryItem) | **GET** /public/v1/content-library-items/{content_library_item_id}/details | Get Content Library Item Details
 [**listContentLibraryItems**](ContentLibraryItemsApi.md#listContentLibraryItems) | **GET** /public/v1/content-library-items | List Content Library Item
-[**statusContentLibraryItem**](ContentLibraryItemsApi.md#statusContentLibraryItem) | **GET** /public/v1/content-library-items/{id} | Content Library Item Status
+[**statusContentLibraryItem**](ContentLibraryItemsApi.md#statusContentLibraryItem) | **GET** /public/v1/content-library-items/{content_library_item_id} | Content Library Item Status
 
 
 # **createContentLibraryItem**
@@ -30,7 +30,7 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContentLibraryItemsApi(configuration);
 
 const body:pd_api.ContentLibraryItemsApiCreateContentLibraryItemRequest = {
-  // ContentLibraryItemCreateFromUrlRequest
+  // ContentLibraryItemCreateFromUrlRequest | Content library item creation request. Provide at least the item name; the item is created empty.
   contentLibraryItemCreateFromUrlRequest: null,
 };
 
@@ -44,7 +44,7 @@ apiInstance.createContentLibraryItem(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contentLibraryItemCreateFromUrlRequest** | **ContentLibraryItemCreateFromUrlRequest**|  |
+ **contentLibraryItemCreateFromUrlRequest** | **ContentLibraryItemCreateFromUrlRequest**| Content library item creation request. Provide at least the item name; the item is created empty. |
 
 
 ### Return type
@@ -155,8 +155,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContentLibraryItemsApi(configuration);
 
 const body:pd_api.ContentLibraryItemsApiDetailsContentLibraryItemRequest = {
-  // string | Content Library Item ID
-  id: "UXdP7Lnbvvr4WEb2wzM2hc",
+  // string | Content Library Item ID 
+  contentLibraryItemId: "EE8yUNg5HztqVAuH85He8V",
 };
 
 apiInstance.detailsContentLibraryItem(body).then((data) => {
@@ -169,7 +169,7 @@ apiInstance.detailsContentLibraryItem(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Content Library Item ID | defaults to undefined
+ **contentLibraryItemId** | [**string**] | Content Library Item ID  | defaults to undefined
 
 
 ### Return type
@@ -216,8 +216,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContentLibraryItemsApi(configuration);
 
 const body:pd_api.ContentLibraryItemsApiListContentLibraryItemsRequest = {
-  // string | Search query. Filter by content library item name. (optional)
-  q: "Sample Pricing Table",
+  // string | Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level).  (optional)
+  q: "Sample Document",
   // string | Specify content library item ID. (optional)
   id: "UXdP7Lnbvvr4WEb2wzM2hc",
   // boolean | Returns only the deleted content library items. (optional)
@@ -226,7 +226,7 @@ const body:pd_api.ContentLibraryItemsApiListContentLibraryItemsRequest = {
   folderUuid: "S6xX7saJfA44mtJxGWd95L",
   // number | Specify how many content library items to return. Default is 50 content library items, maximum is 100 content library items. (optional)
   count: 10,
-  // number | Specify which page of the dataset to return. (optional)
+  // number | Specify which page of the dataset to return.  (optional)
   page: 1,
   // string | Search tag. Filter by content library item tag. (optional)
   tag: "pricing_tables",
@@ -242,12 +242,12 @@ apiInstance.listContentLibraryItems(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **q** | [**string**] | Search query. Filter by content library item name. | (optional) defaults to undefined
+ **q** | [**string**] | Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level).  | (optional) defaults to undefined
  **id** | [**string**] | Specify content library item ID. | (optional) defaults to undefined
  **deleted** | [**boolean**] | Returns only the deleted content library items. | (optional) defaults to undefined
  **folderUuid** | [**string**] | The UUID of the folder where the content library items are stored. | (optional) defaults to undefined
  **count** | [**number**] | Specify how many content library items to return. Default is 50 content library items, maximum is 100 content library items. | (optional) defaults to undefined
- **page** | [**number**] | Specify which page of the dataset to return. | (optional) defaults to undefined
+ **page** | [**number**] | Specify which page of the dataset to return.  | (optional) defaults to undefined
  **tag** | [**string**] | Search tag. Filter by content library item tag. | (optional) defaults to undefined
 
 
@@ -294,8 +294,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.ContentLibraryItemsApi(configuration);
 
 const body:pd_api.ContentLibraryItemsApiStatusContentLibraryItemRequest = {
-  // string | Content Library Item ID
-  id: "EE8yUNg5HztqVAuH85He8V",
+  // string | Content Library Item ID 
+  contentLibraryItemId: "EE8yUNg5HztqVAuH85He8V",
 };
 
 apiInstance.statusContentLibraryItem(body).then((data) => {
@@ -308,7 +308,7 @@ apiInstance.statusContentLibraryItem(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Content Library Item ID | defaults to undefined
+ **contentLibraryItemId** | [**string**] | Content Library Item ID  | defaults to undefined
 
 
 ### Return type

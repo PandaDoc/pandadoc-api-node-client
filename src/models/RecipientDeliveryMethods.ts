@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Channels used to deliver the document (or a reminder) to the recipient, one flag per channel that can be switched on or off.
+*/
 export class RecipientDeliveryMethods {
     'email'?: boolean;
     'sms'?: boolean;

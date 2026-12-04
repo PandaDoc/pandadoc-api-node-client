@@ -11,6 +11,7 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { ApiError } from '../models/ApiError';
 import { DocumentAuditTrailResponse } from '../models/DocumentAuditTrailResponse';
 
 /**
@@ -21,7 +22,7 @@ export class DocumentAuditTrailApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * Retrieves the full audit trail for a specified document. The audit trail includes detailed user actions such as sending, viewing, signing, and editing, along with metadata like timestamps, IP addresses, and user identity. This endpoint is accessible to authorized workspace administrators only. 
      * List Document Audit Trail
-     * @param documentId Unique identifier of the document to retrieve the audit trail for.
+     * @param documentId The unique identifier of the document. 
      * @param limit Maximum number of items to return.
      * @param offset Number of items to skip before starting to collect the result set.
      */
@@ -94,6 +95,38 @@ export class DocumentAuditTrailApiResponseProcessor {
                 "DocumentAuditTrailResponse", ""
             ) as DocumentAuditTrailResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Not found error", body, response.headers, rawBody, rawBodyParsed);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Too many requests error", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

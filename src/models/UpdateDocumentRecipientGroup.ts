@@ -7,40 +7,27 @@
  * Do not edit the class manually.
  */
 
-import { BaseIdentity } from '../models/BaseIdentity';
+import { IdentityBase } from '../models/IdentityBase';
 import { HttpFile } from '../http/http';
 
+/**
+* A named group of recipients acting as one signing party on a document.
+*/
 export class UpdateDocumentRecipientGroup {
-    /**
-    * A recipient\'s role in the document from the template. A recipient will be added in CC if a role parameter is not provided.
-    */
-    'role'?: string;
-    /**
-    * Set a signing order for a recipient. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
-    */
-    'signingOrder'?: number;
     'id'?: string;
     'name': string;
-    'type'?: UpdateDocumentRecipientGroupTypeEnum;
-    'members'?: Array<BaseIdentity>;
+    'type': UpdateDocumentRecipientGroupTypeEnum;
+    'members'?: Array<IdentityBase>;
+    /**
+    * Set a signing order for a recipient group. Pass `null` for all recipients to disable the signing order. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
+    */
+    'signingOrder'?: number | null;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
-        {
-            "name": "role",
-            "baseName": "role",
-            "type": "string",
-            "format": ""
-        },
-        {
-            "name": "signingOrder",
-            "baseName": "signing_order",
-            "type": "number",
-            "format": ""
-        },
         {
             "name": "id",
             "baseName": "id",
@@ -62,7 +49,13 @@ export class UpdateDocumentRecipientGroup {
         {
             "name": "members",
             "baseName": "members",
-            "type": "Array<BaseIdentity>",
+            "type": "Array<IdentityBase>",
+            "format": ""
+        },
+        {
+            "name": "signingOrder",
+            "baseName": "signing_order",
+            "type": "number",
             "format": ""
         }    ];
 

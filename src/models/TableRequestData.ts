@@ -7,11 +7,11 @@
  * Do not edit the class manually.
  */
 
-import { TableRequestDataSectionsInner } from '../models/TableRequestDataSectionsInner';
+import { TableRequestSection } from '../models/TableRequestSection';
 import { HttpFile } from '../http/http';
 
 export class TableRequestData {
-    'sections': Array<TableRequestDataSectionsInner>;
+    'sections': Array<TableRequestSection>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +21,7 @@ export class TableRequestData {
         {
             "name": "sections",
             "baseName": "sections",
-            "type": "Array<TableRequestDataSectionsInner>",
+            "type": "Array<TableRequestSection>",
             "format": ""
         }    ];
 

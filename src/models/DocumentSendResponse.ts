@@ -7,9 +7,12 @@
  * Do not edit the class manually.
  */
 
-import { DocumentSendResponseRecipientsInner } from '../models/DocumentSendResponseRecipientsInner';
+import { DocumentSendRecipient } from '../models/DocumentSendRecipient';
 import { HttpFile } from '../http/http';
 
+/**
+* The document immediately after being sent to its recipients.
+*/
 export class DocumentSendResponse {
     'id'?: string;
     'name'?: string;
@@ -23,7 +26,7 @@ export class DocumentSendResponse {
     'expirationDate'?: string;
     'version'?: string;
     'uuid'?: string;
-    'recipients'?: Array<DocumentSendResponseRecipientsInner>;
+    'recipients'?: Array<DocumentSendRecipient>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -87,7 +90,7 @@ export class DocumentSendResponse {
         {
             "name": "recipients",
             "baseName": "recipients",
-            "type": "Array<DocumentSendResponseRecipientsInner>",
+            "type": "Array<DocumentSendRecipient>",
             "format": ""
         }    ];
 

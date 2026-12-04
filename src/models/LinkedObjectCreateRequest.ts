@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* The CRM record to link the document to, identified by its integration provider, entity type and entity ID.
+*/
 export class LinkedObjectCreateRequest {
     /**
     * CRM name (lowercase).  See the list of available providers: https://developers.pandadoc.com/reference/link-service#examples-of-the-most-popular-crms 

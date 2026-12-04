@@ -7,22 +7,25 @@
  * Do not edit the class manually.
  */
 
+import { ProductCatalogItemCustomField } from '../models/ProductCatalogItemCustomField';
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { ProductCatalogItemPriceConfiguration } from '../models/ProductCatalogItemPriceConfiguration';
-import { ProductCatalogItemRequestBundleItemsInner } from '../models/ProductCatalogItemRequestBundleItemsInner';
-import { ProductCatalogItemRequestCustomFieldsInner } from '../models/ProductCatalogItemRequestCustomFieldsInner';
-import { ProductCatalogItemRequestImagesInner } from '../models/ProductCatalogItemRequestImagesInner';
+import { ProductCatalogItemRequestBundleItem } from '../models/ProductCatalogItemRequestBundleItem';
 import { ProductCatalogTypeEnum } from '../models/ProductCatalogTypeEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Catalog item to create: a regular item with its images, custom fields and price configuration, or a bundle that groups other items in `bundle_items`. 
+*/
 export class ProductCatalogItemRequest {
     'title': string;
     'categoryId'?: string | null;
     'sku'?: string | null;
     'description'?: string | null;
     'type'?: ProductCatalogTypeEnum;
-    'bundleItems'?: Array<ProductCatalogItemRequestBundleItemsInner> | null;
-    'images'?: Array<ProductCatalogItemRequestImagesInner> | null;
-    'customFields'?: Array<ProductCatalogItemRequestCustomFieldsInner> | null;
+    'bundleItems'?: Array<ProductCatalogItemRequestBundleItem> | null;
+    'images'?: Array<ProductCatalogItemImage> | null;
+    'customFields'?: Array<ProductCatalogItemCustomField> | null;
     'priceConfiguration': ProductCatalogItemPriceConfiguration;
 
     static readonly discriminator: string | undefined = undefined;
@@ -63,19 +66,19 @@ export class ProductCatalogItemRequest {
         {
             "name": "bundleItems",
             "baseName": "bundle_items",
-            "type": "Array<ProductCatalogItemRequestBundleItemsInner>",
+            "type": "Array<ProductCatalogItemRequestBundleItem>",
             "format": ""
         },
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<ProductCatalogItemRequestImagesInner>",
+            "type": "Array<ProductCatalogItemImage>",
             "format": ""
         },
         {
             "name": "customFields",
             "baseName": "custom_fields",
-            "type": "Array<ProductCatalogItemRequestCustomFieldsInner>",
+            "type": "Array<ProductCatalogItemCustomField>",
             "format": ""
         },
         {

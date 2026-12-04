@@ -10,6 +10,9 @@
 import { LinkedObjectCreateResponse } from '../models/LinkedObjectCreateResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* CRM records the document is linked to, one entry per link, in the order they were created.
+*/
 export class LinkedObjectListResponse {
     'linkedObjects'?: Array<LinkedObjectCreateResponse>;
 

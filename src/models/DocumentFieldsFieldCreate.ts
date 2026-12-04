@@ -7,10 +7,14 @@
  * Do not edit the class manually.
  */
 
+import { DocumentFieldSettingsCreate } from '../models/DocumentFieldSettingsCreate';
 import { DocumentFieldTypeEnum } from '../models/DocumentFieldTypeEnum';
 import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
 import { HttpFile } from '../http/http';
 
+/**
+* A field to place on a document when creating fields via the API.
+*/
 export class DocumentFieldsFieldCreate {
     /**
     * Optional unique identifier.
@@ -21,11 +25,11 @@ export class DocumentFieldsFieldCreate {
     */
     'mergeField'?: string;
     'type': DocumentFieldTypeEnum;
-    'placeholder'?: string;
     /**
     * Optional uuid of a recipient.
     */
     'assignedTo'?: string;
+    'settings'?: DocumentFieldSettingsCreate;
     'layout': DocumentFieldsLayout;
 
     static readonly discriminator: string | undefined = undefined;
@@ -52,15 +56,15 @@ export class DocumentFieldsFieldCreate {
             "format": ""
         },
         {
-            "name": "placeholder",
-            "baseName": "placeholder",
+            "name": "assignedTo",
+            "baseName": "assigned_to",
             "type": "string",
             "format": ""
         },
         {
-            "name": "assignedTo",
-            "baseName": "assigned_to",
-            "type": "string",
+            "name": "settings",
+            "baseName": "settings",
+            "type": "DocumentFieldSettingsCreate",
             "format": ""
         },
         {

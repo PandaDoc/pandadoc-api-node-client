@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* License assigned to a user in the organization, which determines the features they can use.
+*/
 export enum UserLicenseEnum {
     Full = 'Full',
     ESign = 'eSign',

@@ -7,21 +7,24 @@
  * Do not edit the class manually.
  */
 
-import { BaseIdentity } from '../models/BaseIdentity';
+import { IdentityBase } from '../models/IdentityBase';
 import { HttpFile } from '../http/http';
 
+/**
+* A named group of recipients that fields and signing actions can be routed to as a single unit.
+*/
 export class CreateDocumentRecipientGroup {
     /**
     * A recipient\'s role in the document from the template. A recipient will be added in CC if a role parameter is not provided.
     */
-    'role'?: string;
+    'role'?: string | null;
     /**
     * Set a signing order for a recipient. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
     */
-    'signingOrder'?: number;
+    'signingOrder'?: number | null;
     'name': string;
     'type': CreateDocumentRecipientGroupTypeEnum;
-    'members'?: Array<BaseIdentity>;
+    'members'?: Array<IdentityBase>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -55,7 +58,7 @@ export class CreateDocumentRecipientGroup {
         {
             "name": "members",
             "baseName": "members",
-            "type": "Array<BaseIdentity>",
+            "type": "Array<IdentityBase>",
             "format": ""
         }    ];
 

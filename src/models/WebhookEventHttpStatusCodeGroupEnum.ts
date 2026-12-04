@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* HTTP status code group of the response returned by the webhook receiver.
+*/
 export enum WebhookEventHttpStatusCodeGroupEnum {
     NUMBER_100 = 100,
     NUMBER_200 = 200,

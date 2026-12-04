@@ -5,13 +5,13 @@ All URIs are relative to *https://api.pandadoc.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createManualReminder**](DocumentRemindersApi.md#createManualReminder) | **POST** /public/v1/documents/{document_id}/send-reminder | Send Manual Reminder
-[**getDocumentAutoReminderSettings**](DocumentRemindersApi.md#getDocumentAutoReminderSettings) | **GET** /public/v1/documents/{document_id}/auto-reminders | Document Auto Reminder Settings
+[**getDocumentAutoReminderSettings**](DocumentRemindersApi.md#getDocumentAutoReminderSettings) | **GET** /public/v1/documents/{document_id}/auto-reminders | Get Document Auto Reminder Settings
 [**statusDocumentAutoReminder**](DocumentRemindersApi.md#statusDocumentAutoReminder) | **GET** /public/v1/documents/{document_id}/auto-reminders/status | Document Auto Reminder Status
 [**updateDocumentAutoReminderSettings**](DocumentRemindersApi.md#updateDocumentAutoReminderSettings) | **PATCH** /public/v1/documents/{document_id}/auto-reminders | Update Document Auto Reminder Settings
 
 
 # **createManualReminder**
-> DocumentSendManualReminder200Response createManualReminder(documentSendManualReminderRequest)
+> DocumentSendManualReminderResponse createManualReminder(documentSendManualReminderRequest)
 
 Sends manual reminders to one or more recipients of a specified document. 
 
@@ -29,9 +29,9 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentRemindersApi(configuration);
 
 const body:pd_api.DocumentRemindersApiCreateManualReminderRequest = {
-  // string | The UUID of the document.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // DocumentSendManualReminderRequest
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
+  // DocumentSendManualReminderRequest | The recipients to remind and how to reach them. Pass one entry per recipient, each with its `recipient_id` and the `delivery_methods` (email and/or SMS) to use. 
   documentSendManualReminderRequest: {
     reminders: [
       {
@@ -63,13 +63,13 @@ apiInstance.createManualReminder(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentSendManualReminderRequest** | **DocumentSendManualReminderRequest**|  |
- **documentId** | [**string**] | The UUID of the document. | defaults to undefined
+ **documentSendManualReminderRequest** | **DocumentSendManualReminderRequest**| The recipients to remind and how to reach them. Pass one entry per recipient, each with its &#x60;recipient_id&#x60; and the &#x60;delivery_methods&#x60; (email and/or SMS) to use.  |
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
 
-**DocumentSendManualReminder200Response**
+**DocumentSendManualReminderResponse**
 
 ### Authorization
 
@@ -112,8 +112,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentRemindersApi(configuration);
 
 const body:pd_api.DocumentRemindersApiGetDocumentAutoReminderSettingsRequest = {
-  // string | The UUID of the document.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
 };
 
 apiInstance.getDocumentAutoReminderSettings(body).then((data) => {
@@ -126,7 +126,7 @@ apiInstance.getDocumentAutoReminderSettings(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentId** | [**string**] | The UUID of the document. | defaults to undefined
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
@@ -174,8 +174,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentRemindersApi(configuration);
 
 const body:pd_api.DocumentRemindersApiStatusDocumentAutoReminderRequest = {
-  // string | The UUID of the document.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
 };
 
 apiInstance.statusDocumentAutoReminder(body).then((data) => {
@@ -188,7 +188,7 @@ apiInstance.statusDocumentAutoReminder(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentId** | [**string**] | The UUID of the document. | defaults to undefined
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
@@ -218,7 +218,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateDocumentAutoReminderSettings**
-> UpdateDocumentAutoRemindersResponse updateDocumentAutoReminderSettings(updateDocumentAutoRemindersRequest)
+> DocumentAutoRemindersUpdateResponse updateDocumentAutoReminderSettings(documentAutoRemindersUpdateRequest)
 
 Configures automatic reminders for document recipients.  These reminders are sent after the document\'s initial dispatch.  Settings include enabling reminders, delivery method (email/SMS), initial delay,  and recurrence frequency. 
 
@@ -236,10 +236,10 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentRemindersApi(configuration);
 
 const body:pd_api.DocumentRemindersApiUpdateDocumentAutoReminderSettingsRequest = {
-  // string | The UUID of the document.
-  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // UpdateDocumentAutoRemindersRequest
-  updateDocumentAutoRemindersRequest: {
+  // string | The unique identifier of the document. 
+  documentId: "D3okRfgHRX7NEhavcACReB",
+  // DocumentAutoRemindersUpdateRequest | Auto reminder settings to apply. Set `enabled` to `false` to turn reminders off; to enable them, also provide the delivery method, the initial delay, and (for recurring reminders) the recurrence frequency. 
+  documentAutoRemindersUpdateRequest: {
     enabled: true,
     deliveryMethod: "email",
     initialDelayDays: 1,
@@ -258,13 +258,13 @@ apiInstance.updateDocumentAutoReminderSettings(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateDocumentAutoRemindersRequest** | **UpdateDocumentAutoRemindersRequest**|  |
- **documentId** | [**string**] | The UUID of the document. | defaults to undefined
+ **documentAutoRemindersUpdateRequest** | **DocumentAutoRemindersUpdateRequest**| Auto reminder settings to apply. Set &#x60;enabled&#x60; to &#x60;false&#x60; to turn reminders off; to enable them, also provide the delivery method, the initial delay, and (for recurring reminders) the recurrence frequency.  |
+ **documentId** | [**string**] | The unique identifier of the document.  | defaults to undefined
 
 
 ### Return type
 
-**UpdateDocumentAutoRemindersResponse**
+**DocumentAutoRemindersUpdateResponse**
 
 ### Authorization
 

@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* The folder created in the documents folder tree.
+*/
 export class DocumentsFolderCreateResponse {
     'uuid'?: string;
     'name'?: string;

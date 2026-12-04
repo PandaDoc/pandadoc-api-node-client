@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Type of a document field; the field\'s `value` shape depends on it.
+*/
 export enum DocumentFieldTypeEnum {
     Checkbox = 'checkbox',
     CollectFile = 'collect_file',

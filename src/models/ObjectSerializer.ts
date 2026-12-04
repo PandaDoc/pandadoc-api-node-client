@@ -1,111 +1,106 @@
-export * from '../models/APILogDetailsResponse';
-export * from '../models/APILogListResponse';
-export * from '../models/APILogListResponseResultsInner';
-export * from '../models/AccessToken400Response';
-export * from '../models/AddDsvNamedItemsRequest';
-export * from '../models/AddDsvNamedItemsRequestItemsInner';
-export * from '../models/AddDsvNamedItemsResponse';
-export * from '../models/AddDsvNamedItemsResponseResultsInner';
-export * from '../models/AddMember400Response';
-export * from '../models/AddMemberRequest';
-export * from '../models/AddMemberResponse';
+export * from '../models/AIExtractionNotStartedResponse';
+export * from '../models/AIExtractionPendingResponse';
+export * from '../models/AIMetadataAcceptanceStatusEnum';
+export * from '../models/AIMetadataField';
+export * from '../models/AIMetadataFieldTypeEnum';
+export * from '../models/AIMetadataResponse';
+export * from '../models/AIMetadataValue';
+export * from '../models/ActorBase';
+export * from '../models/ApiError';
+export * from '../models/ApiErrorDetail';
+export * from '../models/ApiKeyCreateRequest';
+export * from '../models/ApiKeyCreateResponse';
 export * from '../models/ApiKeyTypeEnum';
+export * from '../models/ApiLogDetailsResponse';
 export * from '../models/ApiLogEnvironmentTypeEnum';
+export * from '../models/ApiLogListItem';
+export * from '../models/ApiLogListResponse';
 export * from '../models/ApiLogMethodEnum';
 export * from '../models/ApiLogStatusEnum';
-export * from '../models/AppendCLIDataRequest';
-export * from '../models/AppendCLIDataRequestCli';
-export * from '../models/AppendCLIDataRequestCliPagesInner';
-export * from '../models/AppendCLIDataResponse';
-export * from '../models/AppendCLIDataResponseBlockMapping';
-export * from '../models/AppendCLIDataResponseBlockMappingImagesInner';
-export * from '../models/AppendCLIDataResponseBlockMappingPricingTablesInner';
-export * from '../models/AppendCLIDataResponseBlockMappingTablesInner';
-export * from '../models/AppendCLIDataResponseBlockMappingTextsInner';
-export * from '../models/AppendCLIDataResponseCli';
-export * from '../models/AppendCLIDataResponseCliPagesInner';
+export * from '../models/ApprovalWorkflowAssigneeByEmail';
+export * from '../models/ApprovalWorkflowAssigneeByMembership';
+export * from '../models/ApprovalWorkflowAssigneeDocumentSender';
+export * from '../models/ApprovalWorkflowAssigneeRequest';
+export * from '../models/ApprovalWorkflowAssigneeResponse';
+export * from '../models/ApprovalWorkflowGroupRequest';
+export * from '../models/ApprovalWorkflowGroupResponse';
+export * from '../models/ApprovalWorkflowGroupTypeEnum';
+export * from '../models/ApprovalWorkflowRequest';
+export * from '../models/ApprovalWorkflowResponse';
+export * from '../models/ApprovalWorkflowStepRequest';
+export * from '../models/ApprovalWorkflowStepResponse';
+export * from '../models/ApprovalWorkflowUser';
 export * from '../models/AssignedToRecipientDeliveryMethods';
+export * from '../models/AuthenticationError';
 export * from '../models/AutoReminders';
-export * from '../models/BaseActor';
-export * from '../models/BaseEditingSessionResponse';
-export * from '../models/BaseField';
-export * from '../models/BaseFieldAssignedTo';
-export * from '../models/BaseIdentity';
-export * from '../models/ChangeDocumentStatus409Response';
-export * from '../models/Checkbox';
-export * from '../models/CollectFile';
-export * from '../models/CollectFileAllOfValue';
+export * from '../models/BatchAIMetadataRequest';
+export * from '../models/BatchAIMetadataResponse';
+export * from '../models/BatchAIMetadataResult';
+export * from '../models/BatchAIMetadataResultAccessDenied';
+export * from '../models/BatchAIMetadataResultBase';
+export * from '../models/BatchAIMetadataResultExtractionFailed';
+export * from '../models/BatchAIMetadataResultExtractionNotStarted';
+export * from '../models/BatchAIMetadataResultExtractionPending';
+export * from '../models/BatchAIMetadataResultInternalError';
+export * from '../models/BatchAIMetadataResultItemStatusEnum';
+export * from '../models/BatchAIMetadataResultNotFound';
+export * from '../models/BatchAIMetadataResultOk';
+export * from '../models/ConflictError';
 export * from '../models/ContactCreateRequest';
 export * from '../models/ContactDetailsResponse';
 export * from '../models/ContactListResponse';
 export * from '../models/ContactUpdateRequest';
 export * from '../models/ContentLibraryItemCreateFromUrlRequest';
 export * from '../models/ContentLibraryItemCreateRequest';
+export * from '../models/ContentLibraryItemListItem';
 export * from '../models/ContentLibraryItemListResponse';
-export * from '../models/ContentLibraryItemListResponseResultsInner';
 export * from '../models/ContentLibraryItemResponse';
 export * from '../models/ContentLibraryItemResponseCreatedBy';
 export * from '../models/ContentLibraryResponse';
-export * from '../models/CreateApiKeyRequest';
-export * from '../models/CreateApiKeyResponse';
-export * from '../models/CreateDocument400Response';
+export * from '../models/ContentPlaceholderRecipient';
 export * from '../models/CreateDocumentActor';
-export * from '../models/CreateDocumentEditingSession201Response';
-export * from '../models/CreateDocumentFieldsRequest';
-export * from '../models/CreateDocumentFieldsResponse';
 export * from '../models/CreateDocumentRecipient';
 export * from '../models/CreateDocumentRecipientGroup';
-export * from '../models/CreateMemberTokenRequest';
-export * from '../models/CreateMemberTokenResponse';
-export * from '../models/CreateNotarizationRequest';
-export * from '../models/CreateNotarizationRequestInvitation';
-export * from '../models/CreateNotarizationRequestInvitationInviteesInner';
-export * from '../models/CreateNotarizationRequestNotary';
-export * from '../models/CreateNotarizationResponse';
-export * from '../models/CreateNotarizationResponseCreatedBy';
-export * from '../models/CreateNotarizationResponseInviteesInner';
-export * from '../models/CreateTemplateEditingSession201Response';
-export * from '../models/CreateTemplateFromUrlRequest';
-export * from '../models/CreateTemplateRequest';
-export * from '../models/CreateTemplateRequestOwner';
-export * from '../models/CreateUser400Response';
-export * from '../models/CreateUserRequest';
-export * from '../models/CreateUserRequestUser';
-export * from '../models/CreateUserRequestWorkspacesInner';
-export * from '../models/CreateUserResponse';
-export * from '../models/CreateUserResponseWorkspacesInner';
-export * from '../models/CreateWorkspaceRequest';
-export * from '../models/CreateWorkspaceResponse';
-export * from '../models/DetailsLogV2404Response';
+export * from '../models/DocumentAppendCLIDataBlockMappingItem';
+export * from '../models/DocumentAppendCLIDataPage';
+export * from '../models/DocumentAppendCLIDataRequest';
+export * from '../models/DocumentAppendCLIDataRequestCli';
+export * from '../models/DocumentAppendCLIDataResponse';
+export * from '../models/DocumentAppendCLIDataResponseBlockMapping';
+export * from '../models/DocumentAppendCLIDataResponseCli';
 export * from '../models/DocumentAttachmentMetadata';
 export * from '../models/DocumentAttachmentRequest';
 export * from '../models/DocumentAttachmentResponse';
 export * from '../models/DocumentAttachmentResponseCreatedBy';
+export * from '../models/DocumentAttachmentTypeEnum';
+export * from '../models/DocumentAuditTrailEntry';
+export * from '../models/DocumentAuditTrailEntryUser';
 export * from '../models/DocumentAuditTrailResponse';
-export * from '../models/DocumentAuditTrailResponseResultsInner';
-export * from '../models/DocumentAuditTrailResponseResultsInnerUser';
+export * from '../models/DocumentAutoReminderItem';
+export * from '../models/DocumentAutoRemindersRequestError';
 export * from '../models/DocumentAutoRemindersResponse';
-export * from '../models/DocumentAutoRemindersResponse400';
-export * from '../models/DocumentAutoRemindersResponseResultInner';
+export * from '../models/DocumentAutoRemindersUpdateRequest';
+export * from '../models/DocumentAutoRemindersUpdateResponse';
+export * from '../models/DocumentContentError';
+export * from '../models/DocumentContentFormatEnum';
+export * from '../models/DocumentContentPlaceholder';
+export * from '../models/DocumentContentPlaceholderItem';
+export * from '../models/DocumentContentResponse';
+export * from '../models/DocumentCreateByMarkdownRequest';
 export * from '../models/DocumentCreateByPdfRequest';
+export * from '../models/DocumentCreateByPdfUrlRequest';
 export * from '../models/DocumentCreateByTemplateRequest';
-export * from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInner';
-export * from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInner';
-export * from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInnerRecipientsInner';
 export * from '../models/DocumentCreateByTemplateRequestFieldsValue';
 export * from '../models/DocumentCreateByTemplateRequestFieldsValueValue';
-export * from '../models/DocumentCreateByTemplateRequestImagesInner';
 export * from '../models/DocumentCreateByTemplateRequestOwner';
-export * from '../models/DocumentCreateByTemplateRequestTextsInner';
-export * from '../models/DocumentCreateByTemplateRequestTokensInner';
 export * from '../models/DocumentCreateLinkRequest';
 export * from '../models/DocumentCreateLinkResponse';
 export * from '../models/DocumentCreateRequest';
-export * from '../models/DocumentCreateRequestOneOf';
-export * from '../models/DocumentCreateRequestOneOf1';
 export * from '../models/DocumentCreateResponse';
-export * from '../models/DocumentCreateResponseLinksInner';
 export * from '../models/DocumentDeliveryMethodEnum';
+export * from '../models/DocumentDetailsActor';
+export * from '../models/DocumentDetailsImage';
+export * from '../models/DocumentDetailsLinkedObject';
 export * from '../models/DocumentDetailsRecipient';
 export * from '../models/DocumentDetailsRecipientGroup';
 export * from '../models/DocumentDetailsRecipientGroupMember';
@@ -113,173 +108,251 @@ export * from '../models/DocumentDetailsResponse';
 export * from '../models/DocumentDetailsResponseApprovalExecution';
 export * from '../models/DocumentDetailsResponseCreatedBy';
 export * from '../models/DocumentDetailsResponseGrandTotal';
-export * from '../models/DocumentDetailsResponseImagesInner';
-export * from '../models/DocumentDetailsResponseLinkedObjectsInner';
-export * from '../models/DocumentDetailsResponseLinkedObjectsInnerChildrenInner';
-export * from '../models/DocumentDetailsResponseRecipientsInner';
-export * from '../models/DocumentDetailsResponseTablesInner';
+export * from '../models/DocumentDetailsResponseSentBy';
 export * from '../models/DocumentDetailsResponseTemplate';
-export * from '../models/DocumentDetailsResponseTextsInner';
+export * from '../models/DocumentDetailsText';
 export * from '../models/DocumentDocxExport';
 export * from '../models/DocumentDocxExportStatusEnum';
 export * from '../models/DocumentESignDisclosure';
 export * from '../models/DocumentESignDisclosureResult';
+export * from '../models/DocumentEditingSessionCreateResponse';
 export * from '../models/DocumentFieldAnchorPointEnum';
+export * from '../models/DocumentFieldAssignmentItem';
+export * from '../models/DocumentFieldOption';
+export * from '../models/DocumentFieldOptionCreate';
+export * from '../models/DocumentFieldOptionCreatePosition';
+export * from '../models/DocumentFieldOptionPosition';
+export * from '../models/DocumentFieldPlacementEnum';
+export * from '../models/DocumentFieldSettings';
+export * from '../models/DocumentFieldSettingsCreate';
 export * from '../models/DocumentFieldTypeEnum';
+export * from '../models/DocumentFieldsAssignmentUpdateRequest';
+export * from '../models/DocumentFieldsCreateRequest';
+export * from '../models/DocumentFieldsCreateResponse';
 export * from '../models/DocumentFieldsField';
 export * from '../models/DocumentFieldsFieldAssignedTo';
 export * from '../models/DocumentFieldsFieldCreate';
 export * from '../models/DocumentFieldsLayout';
 export * from '../models/DocumentFieldsLayoutPosition';
 export * from '../models/DocumentFieldsLayoutStyle';
+export * from '../models/DocumentFieldsListResponse';
+export * from '../models/DocumentFieldsPlacementFilterEnum';
+export * from '../models/DocumentImageBlock';
 export * from '../models/DocumentLanguageEnum';
+export * from '../models/DocumentListItem';
 export * from '../models/DocumentListResponse';
-export * from '../models/DocumentListResponseResultsInner';
+export * from '../models/DocumentLockInfo';
+export * from '../models/DocumentLockedResponse';
+export * from '../models/DocumentManualReminderItem';
+export * from '../models/DocumentManualReminderItemEmailCustomization';
+export * from '../models/DocumentManualReminderResult';
+export * from '../models/DocumentManualReminderResultEmail';
+export * from '../models/DocumentManualReminderResultEmailCustomization';
+export * from '../models/DocumentManualReminderResultSms';
 export * from '../models/DocumentOrderingFieldsEnum';
+export * from '../models/DocumentQESStatusEnum';
 export * from '../models/DocumentRecipientCreateRequest';
 export * from '../models/DocumentRecipientEditRequest';
+export * from '../models/DocumentRecipientGroupEditMember';
+export * from '../models/DocumentRecipientGroupEditRequest';
 export * from '../models/DocumentRecipientResponse';
+export * from '../models/DocumentRecipientUpdateRequest';
 export * from '../models/DocumentRevertToDraftResponse';
-export * from '../models/DocumentSendManualReminder200Response';
-export * from '../models/DocumentSendManualReminder200ResponseResultInner';
-export * from '../models/DocumentSendManualReminder200ResponseResultInnerEmail';
-export * from '../models/DocumentSendManualReminder200ResponseResultInnerEmailCustomization';
-export * from '../models/DocumentSendManualReminder200ResponseResultInnerSms';
-export * from '../models/DocumentSendManualReminder409Response';
+export * from '../models/DocumentSearchAIError';
+export * from '../models/DocumentSearchAppliedFilter';
+export * from '../models/DocumentSearchClmMetadata';
+export * from '../models/DocumentSearchDocumentType';
+export * from '../models/DocumentSearchEffectivePermissions';
+export * from '../models/DocumentSearchExtraFields';
+export * from '../models/DocumentSearchGrandTotal';
+export * from '../models/DocumentSearchParentTemplate';
+export * from '../models/DocumentSearchPathEntry';
+export * from '../models/DocumentSearchRecipient';
+export * from '../models/DocumentSearchResponse';
+export * from '../models/DocumentSearchResult';
+export * from '../models/DocumentSearchResultFolder';
+export * from '../models/DocumentSearchResultOwner';
+export * from '../models/DocumentSearchSuggestion';
+export * from '../models/DocumentSendManualReminderConflict';
 export * from '../models/DocumentSendManualReminderRequest';
-export * from '../models/DocumentSendManualReminderRequestRemindersInner';
-export * from '../models/DocumentSendManualReminderRequestRemindersInnerEmailCustomization';
+export * from '../models/DocumentSendManualReminderResponse';
+export * from '../models/DocumentSendRecipient';
 export * from '../models/DocumentSendRequest';
 export * from '../models/DocumentSendRequestForwardingSettings';
 export * from '../models/DocumentSendRequestSelectedApprovers';
-export * from '../models/DocumentSendRequestSelectedApproversStepsInner';
-export * from '../models/DocumentSendRequestSelectedApproversStepsInnerGroup';
-export * from '../models/DocumentSendRequestSelectedApproversStepsInnerGroupAssigneesInner';
 export * from '../models/DocumentSendRequestSender';
 export * from '../models/DocumentSendResponse';
-export * from '../models/DocumentSendResponseRecipientsInner';
+export * from '../models/DocumentSendSelectedApproverAssignee';
+export * from '../models/DocumentSendSelectedApproverStep';
+export * from '../models/DocumentSendSelectedApproverStepGroup';
 export * from '../models/DocumentSettingsResponse';
-export * from '../models/DocumentStatusChangeRequest';
-export * from '../models/DocumentStatusChangeRequestStatusEnum';
+export * from '../models/DocumentSettingsUpdateRequest';
 export * from '../models/DocumentStatusEnum';
 export * from '../models/DocumentStatusRequestEnum';
 export * from '../models/DocumentStatusResponse';
+export * from '../models/DocumentStatusUpdateRequest';
+export * from '../models/DocumentStatusUpdateRequestStatusEnum';
+export * from '../models/DocumentSummaryResponse';
+export * from '../models/DocumentSummaryTypeEnum';
+export * from '../models/DocumentTextBlock';
 export * from '../models/DocumentTransferAllOwnershipRequest';
 export * from '../models/DocumentTransferOwnershipRequest';
 export * from '../models/DocumentUpdateRequest';
 export * from '../models/DocumentUpdateRequestFieldValue';
-export * from '../models/DocumentUpdateRequestImagesInner';
-export * from '../models/DocumentUpdateRequestTextsInner';
-export * from '../models/DocumentUpdateRequestTokensInner';
+export * from '../models/DocumentsBulkDeleteRequestItem';
+export * from '../models/DocumentsBulkDeleteResponse';
 export * from '../models/DocumentsFolderCreateRequest';
 export * from '../models/DocumentsFolderCreateResponse';
+export * from '../models/DocumentsFolderListItem';
 export * from '../models/DocumentsFolderListResponse';
-export * from '../models/DocumentsFolderListResponseResultsInner';
-export * from '../models/DocumentsFolderRenameRequest';
-export * from '../models/DocumentsFolderRenameResponse';
+export * from '../models/DocumentsFolderUpdateRequest';
+export * from '../models/DocumentsFolderUpdateResponse';
 export * from '../models/DocxExportTaskResponse';
-export * from '../models/DocxExportTaskResponseAllOfDocxItems';
-export * from '../models/Dropdown';
+export * from '../models/DocxExportTaskResponseDocxItem';
+export * from '../models/DsvNamedItem';
+export * from '../models/DsvNamedItemCreate';
+export * from '../models/DsvNamedItemsCreateRequest';
+export * from '../models/DsvNamedItemsCreateResponse';
 export * from '../models/EditingSessionRequest';
+export * from '../models/EditingSessionResponseBase';
+export * from '../models/ErrorDetail';
 export * from '../models/Field';
+export * from '../models/FieldBase';
+export * from '../models/FieldBaseAssignedTo';
+export * from '../models/FieldCheckbox';
+export * from '../models/FieldCollectFile';
+export * from '../models/FieldCollectFileValue';
+export * from '../models/FieldDate';
+export * from '../models/FieldDropdown';
+export * from '../models/FieldInitials';
+export * from '../models/FieldPayment';
+export * from '../models/FieldRadioButtons';
+export * from '../models/FieldSignature';
+export * from '../models/FieldStamp';
+export * from '../models/FieldText';
+export * from '../models/FormListItem';
 export * from '../models/FormListResponse';
-export * from '../models/FormListResponseResultsInner';
-export * from '../models/Initials';
+export * from '../models/GeneralDocumentTypeEnum';
+export * from '../models/HighLevelDocumentTypeEnum';
+export * from '../models/IdentityBase';
 export * from '../models/LinkedObjectChild';
 export * from '../models/LinkedObjectCreateRequest';
 export * from '../models/LinkedObjectCreateResponse';
+export * from '../models/LinkedObjectDocumentItem';
 export * from '../models/LinkedObjectListResponse';
-export * from '../models/ListCatalogItemsSearchResponse';
-export * from '../models/ListDocumentFieldsResponse';
-export * from '../models/ListDocuments400Response';
-export * from '../models/ListDocuments401Response';
-export * from '../models/ListDocuments403Response';
-export * from '../models/ListDocuments403ResponseLinksInner';
-export * from '../models/ListDocuments429Response';
-export * from '../models/ListDocumentsByLinkedObjectsResponseInner';
-export * from '../models/ListLogsV2400Response';
-export * from '../models/ListLogsV2400ResponseDetailsInner';
-export * from '../models/ListLogsV2401Response';
-export * from '../models/ListLogsV2429Response';
-export * from '../models/ListNotaries403Response';
-export * from '../models/ListNotariesResponse';
-export * from '../models/ListNotariesResponseResultsInner';
-export * from '../models/ListSmsOptOutChangelogResponse';
-export * from '../models/ListSmsOptOutChangelogResponseResultsInner';
-export * from '../models/ListUsersResponse';
-export * from '../models/ListUsersResponseResultsInner';
-export * from '../models/ListUsersResponseResultsInnerWorkspacesInner';
-export * from '../models/ListWorkspacesResponse';
-export * from '../models/ListWorkspacesResponseResultsInner';
+export * from '../models/LinkedObjectRefreshError';
+export * from '../models/LinkedObjectRefreshIntegrationError';
+export * from '../models/LinkedObjectRefreshIntegrationErrorItem';
+export * from '../models/LinkedObjectRefreshRequestError';
+export * from '../models/LinkedObjectRefreshRequestErrorDetail';
+export * from '../models/MemberCreateRequest';
+export * from '../models/MemberCreateResponse';
 export * from '../models/MemberDetailsResponse';
 export * from '../models/MemberListResponse';
-export * from '../models/ModelDate';
+export * from '../models/MemberNotFoundError';
+export * from '../models/MemberRemoveError';
+export * from '../models/MemberRequestError';
+export * from '../models/MemberRoleUpdateError';
+export * from '../models/MemberRoleUpdateErrorDetail';
+export * from '../models/MemberRoleUpdateRequest';
+export * from '../models/MemberRoleUpdateResponse';
+export * from '../models/MemberTokenCreateRequest';
+export * from '../models/MemberTokenCreateResponse';
+export * from '../models/NotFoundError';
+export * from '../models/NotarizationCreateInvitee';
+export * from '../models/NotarizationCreateRequest';
+export * from '../models/NotarizationCreateRequestInvitation';
+export * from '../models/NotarizationCreateRequestNotary';
+export * from '../models/NotarizationCreateResponse';
+export * from '../models/NotarizationCreateResponseCreatedBy';
+export * from '../models/NotarizationCreateResponseInvitee';
 export * from '../models/NotarizationRequestDetailsResponse';
 export * from '../models/NotarizationRequestDetailsResponseCreatedBy';
-export * from '../models/NotarizationRequestDetailsResponseInviteesInner';
 export * from '../models/NotarizationRequestDetailsResponseRecording';
-export * from '../models/NotarizationRequestDetailsResponseSignedDocumentsInner';
+export * from '../models/NotarizationRequestInvitee';
+export * from '../models/NotarizationRequestListItem';
+export * from '../models/NotarizationRequestListResponse';
+export * from '../models/NotarizationSignedDocument';
+export * from '../models/NotaryListItem';
+export * from '../models/NotaryListResponse';
+export * from '../models/OAuth2AccessTokenError';
 export * from '../models/OAuth2AccessTokenResponse';
-export * from '../models/Payment';
+export * from '../models/PermissionError';
+export * from '../models/PermissionErrorDetail';
 export * from '../models/PricingResponse';
 export * from '../models/PricingTableRequest';
+export * from '../models/PricingTableRequestRow';
+export * from '../models/PricingTableRequestRowData';
+export * from '../models/PricingTableRequestRowImage';
 export * from '../models/PricingTableRequestRowOptions';
-export * from '../models/PricingTableRequestSectionsInner';
-export * from '../models/PricingTableRequestSectionsInnerRowsInner';
+export * from '../models/PricingTableRequestRowTier';
+export * from '../models/PricingTableRequestSection';
 export * from '../models/PricingTableResponse';
-export * from '../models/PricingTableResponseItemsInner';
-export * from '../models/PricingTableResponseItemsInnerDiscount';
-export * from '../models/PricingTableResponseItemsInnerOptions';
+export * from '../models/PricingTableResponseItem';
+export * from '../models/PricingTableResponseItemDiscount';
+export * from '../models/PricingTableResponseItemOptions';
 export * from '../models/PricingTableResponseSummary';
+export * from '../models/PrivacySettings';
+export * from '../models/PrivacySettingsUpdateRequest';
 export * from '../models/ProductCatalogCatalogCustomBundleItem';
 export * from '../models/ProductCatalogCatalogItemInBundle';
 export * from '../models/ProductCatalogCustomBundleItemNoId';
 export * from '../models/ProductCatalogCustomCatalogItemInBundle';
-export * from '../models/ProductCatalogItemPatchRequest';
-export * from '../models/ProductCatalogItemPatchRequestBundleItemsInner';
-export * from '../models/ProductCatalogItemPatchRequestBundleItemsInnerItemOrUuid';
-export * from '../models/ProductCatalogItemPatchRequestProductVariant';
+export * from '../models/ProductCatalogItemCustomField';
+export * from '../models/ProductCatalogItemImage';
 export * from '../models/ProductCatalogItemPriceConfiguration';
+export * from '../models/ProductCatalogItemPriceConfigurationResponse';
 export * from '../models/ProductCatalogItemPriceTier';
 export * from '../models/ProductCatalogItemRequest';
-export * from '../models/ProductCatalogItemRequestBundleItemsInner';
-export * from '../models/ProductCatalogItemRequestBundleItemsInnerItemOrUuid';
-export * from '../models/ProductCatalogItemRequestCustomFieldsInner';
-export * from '../models/ProductCatalogItemRequestImagesInner';
+export * from '../models/ProductCatalogItemRequestBundleItem';
+export * from '../models/ProductCatalogItemRequestBundleItemItemOrUuid';
 export * from '../models/ProductCatalogItemResponse';
-export * from '../models/ProductCatalogItemResponseBundleItemsInner';
-export * from '../models/ProductCatalogItemResponseBundleItemsInnerItem';
-export * from '../models/ProductCatalogItemResponseDefaultPriceConfiguration';
-export * from '../models/ProductCatalogItemResponseVariantsInner';
+export * from '../models/ProductCatalogItemResponseBundleItem';
+export * from '../models/ProductCatalogItemResponseBundleItemItem';
+export * from '../models/ProductCatalogItemSearchListItem';
+export * from '../models/ProductCatalogItemSearchListResponse';
+export * from '../models/ProductCatalogItemUpdateBundleItem';
+export * from '../models/ProductCatalogItemUpdateBundleItemItemOrUuid';
+export * from '../models/ProductCatalogItemUpdateRequest';
+export * from '../models/ProductCatalogItemUpdateRequestProductVariant';
+export * from '../models/ProductCatalogItemVariant';
 export * from '../models/ProductCatalogPricingMethodEnum';
-export * from '../models/ProductCatalogSearchCatalogItemResponse';
-export * from '../models/ProductCatalogSearchCatalogItemResponseCustomFieldsInner';
-export * from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
-export * from '../models/ProductCatalogSearchCatalogItemResponseTiersInner';
 export * from '../models/ProductCatalogTypeEnum';
+export * from '../models/QuoteColumnOption';
 export * from '../models/QuoteResponse';
-export * from '../models/QuoteResponseMergeRulesInner';
-export * from '../models/QuoteResponseMergeRulesInnerAction';
-export * from '../models/QuoteResponseMergeRulesInnerCondition';
-export * from '../models/QuoteResponseMergeRulesInnerConditionComparisonInner';
+export * from '../models/QuoteResponseMergeRule';
+export * from '../models/QuoteResponseMergeRuleAction';
+export * from '../models/QuoteResponseMergeRuleComparison';
+export * from '../models/QuoteResponseMergeRuleCondition';
+export * from '../models/QuoteResponseRecurringSubtotal';
+export * from '../models/QuoteResponseSection';
 export * from '../models/QuoteResponseSectionColumn';
 export * from '../models/QuoteResponseSectionItem';
+export * from '../models/QuoteResponseSectionItemDiscountsValue';
 export * from '../models/QuoteResponseSectionItemOptions';
 export * from '../models/QuoteResponseSectionSummary';
-export * from '../models/QuoteResponseSectionsInner';
 export * from '../models/QuoteResponseSettings';
 export * from '../models/QuoteResponseSummary';
-export * from '../models/QuoteResponseSummaryDiscountsValue';
-export * from '../models/QuoteResponseSummaryRecurringSubtotalInner';
 export * from '../models/QuoteSectionSettings';
 export * from '../models/QuoteUpdateRequest';
 export * from '../models/QuoteUpdateRequestBillingFrequencyEnum';
 export * from '../models/QuoteUpdateRequestDiscountTypeEnum';
+export * from '../models/QuoteUpdateRequestPriceTier';
 export * from '../models/QuoteUpdateRequestSettings';
 export * from '../models/QuoteUpdateRequestSettingsSelectionTypeTypeEnum';
 export * from '../models/QuoteUpdateRequestSummary';
 export * from '../models/QuoteUpdateRequestSummaryDiscountsValue';
-export * from '../models/RadioButtons';
+export * from '../models/QuotesBatchUpdateItem';
+export * from '../models/QuotesBatchUpdateRequest';
+export * from '../models/QuotesBatchUpdateResponse';
+export * from '../models/QuotesBatchUpdateResult';
+export * from '../models/QuotesBatchUpdateResultBase';
+export * from '../models/QuotesBatchUpdateResultInternalError';
+export * from '../models/QuotesBatchUpdateResultItemStatusEnum';
+export * from '../models/QuotesBatchUpdateResultNotFound';
+export * from '../models/QuotesBatchUpdateResultNotInDocument';
+export * from '../models/QuotesBatchUpdateResultOk';
+export * from '../models/QuotesBatchUpdateResultValidationError';
 export * from '../models/RecipientAssignedTo';
 export * from '../models/RecipientAssignmentDetails';
 export * from '../models/RecipientDeliveryMethods';
@@ -287,70 +360,95 @@ export * from '../models/RecipientKindEnum';
 export * from '../models/RecipientPersonalDetails';
 export * from '../models/RecipientRedirect';
 export * from '../models/RecipientRedirectSettings';
+export * from '../models/RecipientTypeEnum';
 export * from '../models/RecipientVerificationPlaceEnum';
 export * from '../models/RecipientVerificationSettings';
+export * from '../models/RecipientVerificationSettingsEmailOtpVerification';
 export * from '../models/RecipientVerificationSettingsIdVerification';
 export * from '../models/RecipientVerificationSettingsKbaVerification';
 export * from '../models/RecipientVerificationSettingsPasscodeVerification';
 export * from '../models/RecipientVerificationSettingsPhoneVerification';
+export * from '../models/RecipientVerificationSettingsResponse';
 export * from '../models/RecipientsGroupAssignedTo';
-export * from '../models/RecipientsGroupAssignedToAllOfMembers';
-export * from '../models/RemoveMember400Response';
-export * from '../models/RemoveMember404Response';
+export * from '../models/RecipientsGroupAssignedToMember';
+export * from '../models/RequestError';
+export * from '../models/RequestTooLargeError';
+export * from '../models/ResourceLink';
 export * from '../models/SectionInfoResponse';
-export * from '../models/Signature';
-export * from '../models/Stamp';
-export * from '../models/StatusDocument404Response';
-export * from '../models/StatusDocumentAutoReminder400Response';
+export * from '../models/SmsOptOutChangelogListItem';
+export * from '../models/SmsOptOutChangelogListResponse';
+export * from '../models/SourceFileUrl';
+export * from '../models/TableBlockSummary';
 export * from '../models/TableCell';
 export * from '../models/TableRequest';
 export * from '../models/TableRequestData';
-export * from '../models/TableRequestDataSectionsInner';
+export * from '../models/TableRequestSection';
+export * from '../models/TemplateCreateFromUrlRequest';
+export * from '../models/TemplateCreateRequest';
+export * from '../models/TemplateCreateRequestOwner';
 export * from '../models/TemplateCreateResponse';
+export * from '../models/TemplateDetailsContentPlaceholder';
+export * from '../models/TemplateDetailsImage';
+export * from '../models/TemplateDetailsPreassignedMember';
 export * from '../models/TemplateDetailsResponse';
-export * from '../models/TemplateDetailsResponseContentPlaceholdersInner';
-export * from '../models/TemplateDetailsResponseImagesInner';
-export * from '../models/TemplateDetailsResponseRolesInner';
-export * from '../models/TemplateDetailsResponseRolesInnerPreassignedPerson';
-export * from '../models/TemplateDetailsResponseRolesInnerPreassignedPersonMembersInner';
-export * from '../models/TemplateDetailsResponseTokensInner';
+export * from '../models/TemplateDetailsResponseCreatedBy';
+export * from '../models/TemplateDetailsRole';
+export * from '../models/TemplateDetailsRolePreassignedPerson';
+export * from '../models/TemplateDuplicateRequest';
+export * from '../models/TemplateDuplicateResponse';
+export * from '../models/TemplateDuplicateResponseMeta';
+export * from '../models/TemplateEditingSessionCreateResponse';
 export * from '../models/TemplateListResponse';
+export * from '../models/TemplateRoleUpdateItem';
 export * from '../models/TemplateSettingsResponse';
+export * from '../models/TemplateSettingsUpdateRequest';
+export * from '../models/TemplateSharesRequest';
+export * from '../models/TemplateSharesResponse';
 export * from '../models/TemplateStatusResponse';
 export * from '../models/TemplateUpdateRequest';
 export * from '../models/TemplatesFolderCreateRequest';
 export * from '../models/TemplatesFolderCreateResponse';
+export * from '../models/TemplatesFolderListItem';
 export * from '../models/TemplatesFolderListResponse';
-export * from '../models/TemplatesFolderListResponseResultsInner';
-export * from '../models/TemplatesFolderRenameRequest';
-export * from '../models/TemplatesFolderRenameResponse';
-export * from '../models/Text';
-export * from '../models/UpdateDocument400Response';
+export * from '../models/TemplatesFolderUpdateRequest';
+export * from '../models/TemplatesFolderUpdateResponse';
+export * from '../models/Token';
+export * from '../models/TokenValue';
+export * from '../models/TooManyRequestsError';
 export * from '../models/UpdateDocumentActor';
-export * from '../models/UpdateDocumentAutoRemindersRequest';
-export * from '../models/UpdateDocumentAutoRemindersResponse';
 export * from '../models/UpdateDocumentRecipient';
 export * from '../models/UpdateDocumentRecipientGroup';
-export * from '../models/UpdateDocumentSettingsRequest';
 export * from '../models/UpdateIntegrationQuoteSection';
+export * from '../models/UpdateIntegrationQuoteSectionColumn';
 export * from '../models/UpdateIntegrationQuoteSectionItem';
 export * from '../models/UpdateIntegrationQuoteSectionItemOptions';
 export * from '../models/UpdateIntegrationQuoteSectionItemPriceSettings';
-export * from '../models/UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner';
 export * from '../models/UpdateIntegrationQuoteSectionSettings';
-export * from '../models/UpdateTemplateSettingsRequest';
 export * from '../models/UploadSectionBase';
+export * from '../models/UploadSectionByFileBase';
+export * from '../models/UploadSectionByFileRequest';
 export * from '../models/UploadSectionByTemplateRequest';
-export * from '../models/UploadSectionByTemplateRequestAllOfContentLibraryItems';
-export * from '../models/UploadSectionByTemplateRequestAllOfContentPlaceholders';
+export * from '../models/UploadSectionContentLibraryItem';
+export * from '../models/UploadSectionContentPlaceholder';
+export * from '../models/UploadSectionListItem';
 export * from '../models/UploadSectionListResponse';
-export * from '../models/UploadSectionListResponseResultsInner';
 export * from '../models/UploadSectionRequest';
-export * from '../models/UploadSectionRequestOneOf';
 export * from '../models/UploadSectionResponse';
 export * from '../models/UploadSectionStatusEnum';
 export * from '../models/UploadSectionStatusResponse';
+export * from '../models/UserCreateRequest';
+export * from '../models/UserCreateRequestUser';
+export * from '../models/UserCreateResponse';
+export * from '../models/UserCreateResponseWorkspace';
+export * from '../models/UserCreateWorkspace';
+export * from '../models/UserDetailsResponse';
 export * from '../models/UserLicenseEnum';
+export * from '../models/UserListItem';
+export * from '../models/UserListItemWorkspace';
+export * from '../models/UserListResponse';
+export * from '../models/UserRequestError';
+export * from '../models/UserWorkspaceMembership';
+export * from '../models/ValidationError';
 export * from '../models/WebhookEventDetailsResponse';
 export * from '../models/WebhookEventErrorEnum';
 export * from '../models/WebhookEventHttpStatusCodeGroupEnum';
@@ -360,366 +458,472 @@ export * from '../models/WebhookEventTriggerEnum';
 export * from '../models/WebhookSubscriptionCreateRequest';
 export * from '../models/WebhookSubscriptionItemResponse';
 export * from '../models/WebhookSubscriptionListResponse';
-export * from '../models/WebhookSubscriptionPatchRequest';
 export * from '../models/WebhookSubscriptionPayloadEnum';
 export * from '../models/WebhookSubscriptionSharedKeyResponse';
 export * from '../models/WebhookSubscriptionStatusEnum';
 export * from '../models/WebhookSubscriptionTriggerEnum';
+export * from '../models/WebhookSubscriptionUpdateRequest';
+export * from '../models/WorkspaceBranding';
+export * from '../models/WorkspaceCreateRequest';
+export * from '../models/WorkspaceCreateRequestSettings';
+export * from '../models/WorkspaceCreateResponse';
+export * from '../models/WorkspaceListItem';
+export * from '../models/WorkspaceListResponse';
 export * from '../models/WorkspaceMemberRoleEnum';
+export * from '../models/WorkspaceUpdateRequest';
+export * from '../models/WorkspaceUpdateResponse';
 
-import { APILogDetailsResponse } from '../models/APILogDetailsResponse';
-import { APILogListResponse } from '../models/APILogListResponse';
-import { APILogListResponseResultsInner } from '../models/APILogListResponseResultsInner';
-import { AccessToken400Response } from '../models/AccessToken400Response';
-import { AddDsvNamedItemsRequest } from '../models/AddDsvNamedItemsRequest';
-import { AddDsvNamedItemsRequestItemsInner } from '../models/AddDsvNamedItemsRequestItemsInner';
-import { AddDsvNamedItemsResponse } from '../models/AddDsvNamedItemsResponse';
-import { AddDsvNamedItemsResponseResultsInner } from '../models/AddDsvNamedItemsResponseResultsInner';
-import { AddMember400Response } from '../models/AddMember400Response';
-import { AddMemberRequest   } from '../models/AddMemberRequest';
-import { AddMemberResponse       } from '../models/AddMemberResponse';
+import { AIExtractionNotStartedResponse, AIExtractionNotStartedResponseCodeEnum    } from '../models/AIExtractionNotStartedResponse';
+import { AIExtractionPendingResponse, AIExtractionPendingResponseCodeEnum    } from '../models/AIExtractionPendingResponse';
+import { AIMetadataAcceptanceStatusEnum } from '../models/AIMetadataAcceptanceStatusEnum';
+import { AIMetadataField      } from '../models/AIMetadataField';
+import { AIMetadataFieldTypeEnum } from '../models/AIMetadataFieldTypeEnum';
+import { AIMetadataResponse } from '../models/AIMetadataResponse';
+import { AIMetadataValue   } from '../models/AIMetadataValue';
+import { ActorBase } from '../models/ActorBase';
+import { ApiError } from '../models/ApiError';
+import { ApiErrorDetail } from '../models/ApiErrorDetail';
+import { ApiKeyCreateRequest   } from '../models/ApiKeyCreateRequest';
+import { ApiKeyCreateResponse     } from '../models/ApiKeyCreateResponse';
 import { ApiKeyTypeEnum } from '../models/ApiKeyTypeEnum';
+import { ApiLogDetailsResponse } from '../models/ApiLogDetailsResponse';
 import { ApiLogEnvironmentTypeEnum } from '../models/ApiLogEnvironmentTypeEnum';
+import { ApiLogListItem } from '../models/ApiLogListItem';
+import { ApiLogListResponse } from '../models/ApiLogListResponse';
 import { ApiLogMethodEnum } from '../models/ApiLogMethodEnum';
 import { ApiLogStatusEnum } from '../models/ApiLogStatusEnum';
-import { AppendCLIDataRequest } from '../models/AppendCLIDataRequest';
-import { AppendCLIDataRequestCli } from '../models/AppendCLIDataRequestCli';
-import { AppendCLIDataRequestCliPagesInner } from '../models/AppendCLIDataRequestCliPagesInner';
-import { AppendCLIDataResponse } from '../models/AppendCLIDataResponse';
-import { AppendCLIDataResponseBlockMapping } from '../models/AppendCLIDataResponseBlockMapping';
-import { AppendCLIDataResponseBlockMappingImagesInner } from '../models/AppendCLIDataResponseBlockMappingImagesInner';
-import { AppendCLIDataResponseBlockMappingPricingTablesInner } from '../models/AppendCLIDataResponseBlockMappingPricingTablesInner';
-import { AppendCLIDataResponseBlockMappingTablesInner } from '../models/AppendCLIDataResponseBlockMappingTablesInner';
-import { AppendCLIDataResponseBlockMappingTextsInner } from '../models/AppendCLIDataResponseBlockMappingTextsInner';
-import { AppendCLIDataResponseCli } from '../models/AppendCLIDataResponseCli';
-import { AppendCLIDataResponseCliPagesInner } from '../models/AppendCLIDataResponseCliPagesInner';
+import { ApprovalWorkflowAssigneeByEmail } from '../models/ApprovalWorkflowAssigneeByEmail';
+import { ApprovalWorkflowAssigneeByMembership } from '../models/ApprovalWorkflowAssigneeByMembership';
+import { ApprovalWorkflowAssigneeDocumentSender } from '../models/ApprovalWorkflowAssigneeDocumentSender';
+import { ApprovalWorkflowAssigneeRequestClass } from '../models/ApprovalWorkflowAssigneeRequest';
+import { ApprovalWorkflowAssigneeResponse } from '../models/ApprovalWorkflowAssigneeResponse';
+import { ApprovalWorkflowGroupRequest    } from '../models/ApprovalWorkflowGroupRequest';
+import { ApprovalWorkflowGroupResponse     } from '../models/ApprovalWorkflowGroupResponse';
+import { ApprovalWorkflowGroupTypeEnum } from '../models/ApprovalWorkflowGroupTypeEnum';
+import { ApprovalWorkflowRequest } from '../models/ApprovalWorkflowRequest';
+import { ApprovalWorkflowResponse } from '../models/ApprovalWorkflowResponse';
+import { ApprovalWorkflowStepRequest } from '../models/ApprovalWorkflowStepRequest';
+import { ApprovalWorkflowStepResponse } from '../models/ApprovalWorkflowStepResponse';
+import { ApprovalWorkflowUser } from '../models/ApprovalWorkflowUser';
 import { AssignedToRecipientDeliveryMethods } from '../models/AssignedToRecipientDeliveryMethods';
+import { AuthenticationError } from '../models/AuthenticationError';
 import { AutoReminders      } from '../models/AutoReminders';
-import { BaseActor } from '../models/BaseActor';
-import { BaseEditingSessionResponse } from '../models/BaseEditingSessionResponse';
-import { BaseField        } from '../models/BaseField';
-import { BaseFieldAssignedTo            , BaseFieldAssignedToTypeEnum     } from '../models/BaseFieldAssignedTo';
-import { BaseIdentity } from '../models/BaseIdentity';
-import { ChangeDocumentStatus409Response } from '../models/ChangeDocumentStatus409Response';
-import { Checkbox      , CheckboxTypeEnum     } from '../models/Checkbox';
-import { CollectFile      , CollectFileTypeEnum    } from '../models/CollectFile';
-import { CollectFileAllOfValue } from '../models/CollectFileAllOfValue';
+import { BatchAIMetadataRequest } from '../models/BatchAIMetadataRequest';
+import { BatchAIMetadataResponse } from '../models/BatchAIMetadataResponse';
+import { BatchAIMetadataResultClass } from '../models/BatchAIMetadataResult';
+import { BatchAIMetadataResultAccessDenied , BatchAIMetadataResultAccessDeniedStatusEnum    } from '../models/BatchAIMetadataResultAccessDenied';
+import { BatchAIMetadataResultBase   } from '../models/BatchAIMetadataResultBase';
+import { BatchAIMetadataResultExtractionFailed , BatchAIMetadataResultExtractionFailedStatusEnum    } from '../models/BatchAIMetadataResultExtractionFailed';
+import { BatchAIMetadataResultExtractionNotStarted , BatchAIMetadataResultExtractionNotStartedStatusEnum    } from '../models/BatchAIMetadataResultExtractionNotStarted';
+import { BatchAIMetadataResultExtractionPending , BatchAIMetadataResultExtractionPendingStatusEnum     } from '../models/BatchAIMetadataResultExtractionPending';
+import { BatchAIMetadataResultInternalError , BatchAIMetadataResultInternalErrorStatusEnum    } from '../models/BatchAIMetadataResultInternalError';
+import { BatchAIMetadataResultItemStatusEnum } from '../models/BatchAIMetadataResultItemStatusEnum';
+import { BatchAIMetadataResultNotFound , BatchAIMetadataResultNotFoundStatusEnum    } from '../models/BatchAIMetadataResultNotFound';
+import { BatchAIMetadataResultOk , BatchAIMetadataResultOkStatusEnum    } from '../models/BatchAIMetadataResultOk';
+import { ConflictError } from '../models/ConflictError';
 import { ContactCreateRequest } from '../models/ContactCreateRequest';
 import { ContactDetailsResponse } from '../models/ContactDetailsResponse';
 import { ContactListResponse } from '../models/ContactListResponse';
 import { ContactUpdateRequest } from '../models/ContactUpdateRequest';
 import { ContentLibraryItemCreateFromUrlRequest } from '../models/ContentLibraryItemCreateFromUrlRequest';
 import { ContentLibraryItemCreateRequest } from '../models/ContentLibraryItemCreateRequest';
+import { ContentLibraryItemListItem } from '../models/ContentLibraryItemListItem';
 import { ContentLibraryItemListResponse } from '../models/ContentLibraryItemListResponse';
-import { ContentLibraryItemListResponseResultsInner } from '../models/ContentLibraryItemListResponseResultsInner';
 import { ContentLibraryItemResponse } from '../models/ContentLibraryItemResponse';
 import { ContentLibraryItemResponseCreatedBy } from '../models/ContentLibraryItemResponseCreatedBy';
 import { ContentLibraryResponse     , ContentLibraryResponseStatusEnum   } from '../models/ContentLibraryResponse';
-import { CreateApiKeyRequest   } from '../models/CreateApiKeyRequest';
-import { CreateApiKeyResponse     } from '../models/CreateApiKeyResponse';
-import { CreateDocument400Response } from '../models/CreateDocument400Response';
-import { CreateDocumentActor        , CreateDocumentActorTypeEnum      } from '../models/CreateDocumentActor';
-import { CreateDocumentEditingSession201Response } from '../models/CreateDocumentEditingSession201Response';
-import { CreateDocumentFieldsRequest } from '../models/CreateDocumentFieldsRequest';
-import { CreateDocumentFieldsResponse } from '../models/CreateDocumentFieldsResponse';
+import { ContentPlaceholderRecipient } from '../models/ContentPlaceholderRecipient';
+import { CreateDocumentActorClass } from '../models/CreateDocumentActor';
 import { CreateDocumentRecipient        , CreateDocumentRecipientTypeEnum    } from '../models/CreateDocumentRecipient';
 import { CreateDocumentRecipientGroup   , CreateDocumentRecipientGroupTypeEnum    } from '../models/CreateDocumentRecipientGroup';
-import { CreateMemberTokenRequest } from '../models/CreateMemberTokenRequest';
-import { CreateMemberTokenResponse } from '../models/CreateMemberTokenResponse';
-import { CreateNotarizationRequest } from '../models/CreateNotarizationRequest';
-import { CreateNotarizationRequestInvitation } from '../models/CreateNotarizationRequestInvitation';
-import { CreateNotarizationRequestInvitationInviteesInner } from '../models/CreateNotarizationRequestInvitationInviteesInner';
-import { CreateNotarizationRequestNotary } from '../models/CreateNotarizationRequestNotary';
-import { CreateNotarizationResponse  , CreateNotarizationResponseStatusEnum       } from '../models/CreateNotarizationResponse';
-import { CreateNotarizationResponseCreatedBy } from '../models/CreateNotarizationResponseCreatedBy';
-import { CreateNotarizationResponseInviteesInner } from '../models/CreateNotarizationResponseInviteesInner';
-import { CreateTemplateEditingSession201Response } from '../models/CreateTemplateEditingSession201Response';
-import { CreateTemplateFromUrlRequest } from '../models/CreateTemplateFromUrlRequest';
-import { CreateTemplateRequest } from '../models/CreateTemplateRequest';
-import { CreateTemplateRequestOwner } from '../models/CreateTemplateRequestOwner';
-import { CreateUser400Response } from '../models/CreateUser400Response';
-import { CreateUserRequest    } from '../models/CreateUserRequest';
-import { CreateUserRequestUser } from '../models/CreateUserRequestUser';
-import { CreateUserRequestWorkspacesInner   } from '../models/CreateUserRequestWorkspacesInner';
-import { CreateUserResponse } from '../models/CreateUserResponse';
-import { CreateUserResponseWorkspacesInner } from '../models/CreateUserResponseWorkspacesInner';
-import { CreateWorkspaceRequest } from '../models/CreateWorkspaceRequest';
-import { CreateWorkspaceResponse } from '../models/CreateWorkspaceResponse';
-import { DetailsLogV2404Response } from '../models/DetailsLogV2404Response';
+import { DocumentAppendCLIDataBlockMappingItem } from '../models/DocumentAppendCLIDataBlockMappingItem';
+import { DocumentAppendCLIDataPage } from '../models/DocumentAppendCLIDataPage';
+import { DocumentAppendCLIDataRequest } from '../models/DocumentAppendCLIDataRequest';
+import { DocumentAppendCLIDataRequestCli } from '../models/DocumentAppendCLIDataRequestCli';
+import { DocumentAppendCLIDataResponse } from '../models/DocumentAppendCLIDataResponse';
+import { DocumentAppendCLIDataResponseBlockMapping } from '../models/DocumentAppendCLIDataResponseBlockMapping';
+import { DocumentAppendCLIDataResponseCli } from '../models/DocumentAppendCLIDataResponseCli';
 import { DocumentAttachmentMetadata } from '../models/DocumentAttachmentMetadata';
 import { DocumentAttachmentRequest } from '../models/DocumentAttachmentRequest';
-import { DocumentAttachmentResponse } from '../models/DocumentAttachmentResponse';
+import { DocumentAttachmentResponse      } from '../models/DocumentAttachmentResponse';
 import { DocumentAttachmentResponseCreatedBy } from '../models/DocumentAttachmentResponseCreatedBy';
+import { DocumentAttachmentTypeEnum } from '../models/DocumentAttachmentTypeEnum';
+import { DocumentAuditTrailEntry } from '../models/DocumentAuditTrailEntry';
+import { DocumentAuditTrailEntryUser } from '../models/DocumentAuditTrailEntryUser';
 import { DocumentAuditTrailResponse } from '../models/DocumentAuditTrailResponse';
-import { DocumentAuditTrailResponseResultsInner } from '../models/DocumentAuditTrailResponseResultsInner';
-import { DocumentAuditTrailResponseResultsInnerUser } from '../models/DocumentAuditTrailResponseResultsInnerUser';
+import { DocumentAutoReminderItem , DocumentAutoReminderItemStatusEnum   } from '../models/DocumentAutoReminderItem';
+import { DocumentAutoRemindersRequestError } from '../models/DocumentAutoRemindersRequestError';
 import { DocumentAutoRemindersResponse } from '../models/DocumentAutoRemindersResponse';
-import { DocumentAutoRemindersResponse400 } from '../models/DocumentAutoRemindersResponse400';
-import { DocumentAutoRemindersResponseResultInner , DocumentAutoRemindersResponseResultInnerStatusEnum   } from '../models/DocumentAutoRemindersResponseResultInner';
+import { DocumentAutoRemindersUpdateRequest      } from '../models/DocumentAutoRemindersUpdateRequest';
+import { DocumentAutoRemindersUpdateResponse      } from '../models/DocumentAutoRemindersUpdateResponse';
+import { DocumentContentError } from '../models/DocumentContentError';
+import { DocumentContentFormatEnum } from '../models/DocumentContentFormatEnum';
+import { DocumentContentPlaceholder } from '../models/DocumentContentPlaceholder';
+import { DocumentContentPlaceholderItem } from '../models/DocumentContentPlaceholderItem';
+import { DocumentContentResponse   } from '../models/DocumentContentResponse';
+import { DocumentCreateByMarkdownRequest } from '../models/DocumentCreateByMarkdownRequest';
 import { DocumentCreateByPdfRequest } from '../models/DocumentCreateByPdfRequest';
+import { DocumentCreateByPdfUrlRequest } from '../models/DocumentCreateByPdfUrlRequest';
 import { DocumentCreateByTemplateRequest } from '../models/DocumentCreateByTemplateRequest';
-import { DocumentCreateByTemplateRequestContentPlaceholdersInner } from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInner';
-import { DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInner } from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInner';
-import { DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInnerRecipientsInner } from '../models/DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInnerRecipientsInner';
 import { DocumentCreateByTemplateRequestFieldsValue } from '../models/DocumentCreateByTemplateRequestFieldsValue';
 import { DocumentCreateByTemplateRequestFieldsValueValueClass } from '../models/DocumentCreateByTemplateRequestFieldsValueValue';
-import { DocumentCreateByTemplateRequestImagesInner } from '../models/DocumentCreateByTemplateRequestImagesInner';
 import { DocumentCreateByTemplateRequestOwner } from '../models/DocumentCreateByTemplateRequestOwner';
-import { DocumentCreateByTemplateRequestTextsInner } from '../models/DocumentCreateByTemplateRequestTextsInner';
-import { DocumentCreateByTemplateRequestTokensInner } from '../models/DocumentCreateByTemplateRequestTokensInner';
 import { DocumentCreateLinkRequest } from '../models/DocumentCreateLinkRequest';
 import { DocumentCreateLinkResponse } from '../models/DocumentCreateLinkResponse';
 import { DocumentCreateRequestClass } from '../models/DocumentCreateRequest';
-import { DocumentCreateRequestOneOf } from '../models/DocumentCreateRequestOneOf';
-import { DocumentCreateRequestOneOf1 } from '../models/DocumentCreateRequestOneOf1';
 import { DocumentCreateResponse           } from '../models/DocumentCreateResponse';
-import { DocumentCreateResponseLinksInner } from '../models/DocumentCreateResponseLinksInner';
 import { DocumentDeliveryMethodEnum } from '../models/DocumentDeliveryMethodEnum';
-import { DocumentDetailsRecipient                 , DocumentDetailsRecipientTypeEnum   } from '../models/DocumentDetailsRecipient';
+import { DocumentDetailsActorClass } from '../models/DocumentDetailsActor';
+import { DocumentDetailsImage } from '../models/DocumentDetailsImage';
+import { DocumentDetailsLinkedObject } from '../models/DocumentDetailsLinkedObject';
+import { DocumentDetailsRecipient                  , DocumentDetailsRecipientTypeEnum   } from '../models/DocumentDetailsRecipient';
 import { DocumentDetailsRecipientGroup        , DocumentDetailsRecipientGroupTypeEnum    } from '../models/DocumentDetailsRecipientGroup';
 import { DocumentDetailsRecipientGroupMember } from '../models/DocumentDetailsRecipientGroupMember';
-import { DocumentDetailsResponse } from '../models/DocumentDetailsResponse';
+import { DocumentDetailsResponse                               } from '../models/DocumentDetailsResponse';
 import { DocumentDetailsResponseApprovalExecution } from '../models/DocumentDetailsResponseApprovalExecution';
 import { DocumentDetailsResponseCreatedBy } from '../models/DocumentDetailsResponseCreatedBy';
 import { DocumentDetailsResponseGrandTotal } from '../models/DocumentDetailsResponseGrandTotal';
-import { DocumentDetailsResponseImagesInner } from '../models/DocumentDetailsResponseImagesInner';
-import { DocumentDetailsResponseLinkedObjectsInner } from '../models/DocumentDetailsResponseLinkedObjectsInner';
-import { DocumentDetailsResponseLinkedObjectsInnerChildrenInner } from '../models/DocumentDetailsResponseLinkedObjectsInnerChildrenInner';
-import { DocumentDetailsResponseRecipientsInnerClass } from '../models/DocumentDetailsResponseRecipientsInner';
-import { DocumentDetailsResponseTablesInner } from '../models/DocumentDetailsResponseTablesInner';
+import { DocumentDetailsResponseSentBy } from '../models/DocumentDetailsResponseSentBy';
 import { DocumentDetailsResponseTemplate } from '../models/DocumentDetailsResponseTemplate';
-import { DocumentDetailsResponseTextsInner } from '../models/DocumentDetailsResponseTextsInner';
+import { DocumentDetailsText } from '../models/DocumentDetailsText';
 import { DocumentDocxExport    } from '../models/DocumentDocxExport';
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
 import { DocumentESignDisclosure } from '../models/DocumentESignDisclosure';
 import { DocumentESignDisclosureResult } from '../models/DocumentESignDisclosureResult';
+import { DocumentEditingSessionCreateResponse } from '../models/DocumentEditingSessionCreateResponse';
 import { DocumentFieldAnchorPointEnum } from '../models/DocumentFieldAnchorPointEnum';
+import { DocumentFieldAssignmentItem } from '../models/DocumentFieldAssignmentItem';
+import { DocumentFieldOption } from '../models/DocumentFieldOption';
+import { DocumentFieldOptionCreate } from '../models/DocumentFieldOptionCreate';
+import { DocumentFieldOptionCreatePosition } from '../models/DocumentFieldOptionCreatePosition';
+import { DocumentFieldOptionPosition } from '../models/DocumentFieldOptionPosition';
+import { DocumentFieldPlacementEnum } from '../models/DocumentFieldPlacementEnum';
+import { DocumentFieldSettings } from '../models/DocumentFieldSettings';
+import { DocumentFieldSettingsCreate } from '../models/DocumentFieldSettingsCreate';
 import { DocumentFieldTypeEnum } from '../models/DocumentFieldTypeEnum';
-import { DocumentFieldsField           } from '../models/DocumentFieldsField';
+import { DocumentFieldsAssignmentUpdateRequest } from '../models/DocumentFieldsAssignmentUpdateRequest';
+import { DocumentFieldsCreateRequest } from '../models/DocumentFieldsCreateRequest';
+import { DocumentFieldsCreateResponse } from '../models/DocumentFieldsCreateResponse';
+import { DocumentFieldsField               } from '../models/DocumentFieldsField';
 import { DocumentFieldsFieldAssignedTo } from '../models/DocumentFieldsFieldAssignedTo';
 import { DocumentFieldsFieldCreate       } from '../models/DocumentFieldsFieldCreate';
 import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
 import { DocumentFieldsLayoutPosition    } from '../models/DocumentFieldsLayoutPosition';
 import { DocumentFieldsLayoutStyle } from '../models/DocumentFieldsLayoutStyle';
+import { DocumentFieldsListResponse } from '../models/DocumentFieldsListResponse';
+import { DocumentFieldsPlacementFilterEnum } from '../models/DocumentFieldsPlacementFilterEnum';
+import { DocumentImageBlock } from '../models/DocumentImageBlock';
 import { DocumentLanguageEnum } from '../models/DocumentLanguageEnum';
+import { DocumentListItem } from '../models/DocumentListItem';
 import { DocumentListResponse } from '../models/DocumentListResponse';
-import { DocumentListResponseResultsInner } from '../models/DocumentListResponseResultsInner';
+import { DocumentLockInfo , DocumentLockInfoLockTypeEnum    } from '../models/DocumentLockInfo';
+import { DocumentLockedResponse , DocumentLockedResponseLockTypeEnum   , DocumentLockedResponseTypeEnum    } from '../models/DocumentLockedResponse';
+import { DocumentManualReminderItem } from '../models/DocumentManualReminderItem';
+import { DocumentManualReminderItemEmailCustomization } from '../models/DocumentManualReminderItemEmailCustomization';
+import { DocumentManualReminderResult } from '../models/DocumentManualReminderResult';
+import { DocumentManualReminderResultEmail, DocumentManualReminderResultEmailStatusEnum   , DocumentManualReminderResultEmailDetailEnum   } from '../models/DocumentManualReminderResultEmail';
+import { DocumentManualReminderResultEmailCustomization } from '../models/DocumentManualReminderResultEmailCustomization';
+import { DocumentManualReminderResultSms, DocumentManualReminderResultSmsStatusEnum   , DocumentManualReminderResultSmsDetailEnum   } from '../models/DocumentManualReminderResultSms';
 import { DocumentOrderingFieldsEnum } from '../models/DocumentOrderingFieldsEnum';
+import { DocumentQESStatusEnum } from '../models/DocumentQESStatusEnum';
 import { DocumentRecipientCreateRequest   } from '../models/DocumentRecipientCreateRequest';
 import { DocumentRecipientEditRequest } from '../models/DocumentRecipientEditRequest';
+import { DocumentRecipientGroupEditMember } from '../models/DocumentRecipientGroupEditMember';
+import { DocumentRecipientGroupEditRequest } from '../models/DocumentRecipientGroupEditRequest';
 import { DocumentRecipientResponse } from '../models/DocumentRecipientResponse';
+import { DocumentRecipientUpdateRequest } from '../models/DocumentRecipientUpdateRequest';
 import { DocumentRevertToDraftResponse } from '../models/DocumentRevertToDraftResponse';
-import { DocumentSendManualReminder200Response } from '../models/DocumentSendManualReminder200Response';
-import { DocumentSendManualReminder200ResponseResultInner } from '../models/DocumentSendManualReminder200ResponseResultInner';
-import { DocumentSendManualReminder200ResponseResultInnerEmail, DocumentSendManualReminder200ResponseResultInnerEmailStatusEnum   , DocumentSendManualReminder200ResponseResultInnerEmailDetailEnum   } from '../models/DocumentSendManualReminder200ResponseResultInnerEmail';
-import { DocumentSendManualReminder200ResponseResultInnerEmailCustomization } from '../models/DocumentSendManualReminder200ResponseResultInnerEmailCustomization';
-import { DocumentSendManualReminder200ResponseResultInnerSms, DocumentSendManualReminder200ResponseResultInnerSmsStatusEnum   , DocumentSendManualReminder200ResponseResultInnerSmsDetailEnum   } from '../models/DocumentSendManualReminder200ResponseResultInnerSms';
-import { DocumentSendManualReminder409Response } from '../models/DocumentSendManualReminder409Response';
+import { DocumentSearchAIError } from '../models/DocumentSearchAIError';
+import { DocumentSearchAppliedFilter } from '../models/DocumentSearchAppliedFilter';
+import { DocumentSearchClmMetadata } from '../models/DocumentSearchClmMetadata';
+import { DocumentSearchDocumentType    } from '../models/DocumentSearchDocumentType';
+import { DocumentSearchEffectivePermissions } from '../models/DocumentSearchEffectivePermissions';
+import { DocumentSearchExtraFields                            } from '../models/DocumentSearchExtraFields';
+import { DocumentSearchGrandTotal } from '../models/DocumentSearchGrandTotal';
+import { DocumentSearchParentTemplate } from '../models/DocumentSearchParentTemplate';
+import { DocumentSearchPathEntry } from '../models/DocumentSearchPathEntry';
+import { DocumentSearchRecipient                           } from '../models/DocumentSearchRecipient';
+import { DocumentSearchResponse } from '../models/DocumentSearchResponse';
+import { DocumentSearchResult        } from '../models/DocumentSearchResult';
+import { DocumentSearchResultFolder } from '../models/DocumentSearchResultFolder';
+import { DocumentSearchResultOwner } from '../models/DocumentSearchResultOwner';
+import { DocumentSearchSuggestion } from '../models/DocumentSearchSuggestion';
+import { DocumentSendManualReminderConflict } from '../models/DocumentSendManualReminderConflict';
 import { DocumentSendManualReminderRequest } from '../models/DocumentSendManualReminderRequest';
-import { DocumentSendManualReminderRequestRemindersInner } from '../models/DocumentSendManualReminderRequestRemindersInner';
-import { DocumentSendManualReminderRequestRemindersInnerEmailCustomization } from '../models/DocumentSendManualReminderRequestRemindersInnerEmailCustomization';
+import { DocumentSendManualReminderResponse } from '../models/DocumentSendManualReminderResponse';
+import { DocumentSendRecipient           } from '../models/DocumentSendRecipient';
 import { DocumentSendRequest } from '../models/DocumentSendRequest';
 import { DocumentSendRequestForwardingSettings } from '../models/DocumentSendRequestForwardingSettings';
 import { DocumentSendRequestSelectedApprovers } from '../models/DocumentSendRequestSelectedApprovers';
-import { DocumentSendRequestSelectedApproversStepsInner } from '../models/DocumentSendRequestSelectedApproversStepsInner';
-import { DocumentSendRequestSelectedApproversStepsInnerGroup } from '../models/DocumentSendRequestSelectedApproversStepsInnerGroup';
-import { DocumentSendRequestSelectedApproversStepsInnerGroupAssigneesInner } from '../models/DocumentSendRequestSelectedApproversStepsInnerGroupAssigneesInner';
 import { DocumentSendRequestSender } from '../models/DocumentSendRequestSender';
 import { DocumentSendResponse } from '../models/DocumentSendResponse';
-import { DocumentSendResponseRecipientsInner } from '../models/DocumentSendResponseRecipientsInner';
-import { DocumentSettingsResponse    } from '../models/DocumentSettingsResponse';
-import { DocumentStatusChangeRequest    } from '../models/DocumentStatusChangeRequest';
-import { DocumentStatusChangeRequestStatusEnum } from '../models/DocumentStatusChangeRequestStatusEnum';
+import { DocumentSendSelectedApproverAssignee } from '../models/DocumentSendSelectedApproverAssignee';
+import { DocumentSendSelectedApproverStep } from '../models/DocumentSendSelectedApproverStep';
+import { DocumentSendSelectedApproverStepGroup } from '../models/DocumentSendSelectedApproverStepGroup';
+import { DocumentSettingsResponse     } from '../models/DocumentSettingsResponse';
+import { DocumentSettingsUpdateRequest     } from '../models/DocumentSettingsUpdateRequest';
 import { DocumentStatusEnum } from '../models/DocumentStatusEnum';
 import { DocumentStatusRequestEnum } from '../models/DocumentStatusRequestEnum';
 import { DocumentStatusResponse } from '../models/DocumentStatusResponse';
+import { DocumentStatusUpdateRequest    } from '../models/DocumentStatusUpdateRequest';
+import { DocumentStatusUpdateRequestStatusEnum } from '../models/DocumentStatusUpdateRequestStatusEnum';
+import { DocumentSummaryResponse   } from '../models/DocumentSummaryResponse';
+import { DocumentSummaryTypeEnum } from '../models/DocumentSummaryTypeEnum';
+import { DocumentTextBlock } from '../models/DocumentTextBlock';
 import { DocumentTransferAllOwnershipRequest } from '../models/DocumentTransferAllOwnershipRequest';
 import { DocumentTransferOwnershipRequest } from '../models/DocumentTransferOwnershipRequest';
 import { DocumentUpdateRequest } from '../models/DocumentUpdateRequest';
 import { DocumentUpdateRequestFieldValue } from '../models/DocumentUpdateRequestFieldValue';
-import { DocumentUpdateRequestImagesInner } from '../models/DocumentUpdateRequestImagesInner';
-import { DocumentUpdateRequestTextsInner } from '../models/DocumentUpdateRequestTextsInner';
-import { DocumentUpdateRequestTokensInner } from '../models/DocumentUpdateRequestTokensInner';
+import { DocumentsBulkDeleteRequestItem } from '../models/DocumentsBulkDeleteRequestItem';
+import { DocumentsBulkDeleteResponse } from '../models/DocumentsBulkDeleteResponse';
 import { DocumentsFolderCreateRequest } from '../models/DocumentsFolderCreateRequest';
 import { DocumentsFolderCreateResponse } from '../models/DocumentsFolderCreateResponse';
+import { DocumentsFolderListItem } from '../models/DocumentsFolderListItem';
 import { DocumentsFolderListResponse } from '../models/DocumentsFolderListResponse';
-import { DocumentsFolderListResponseResultsInner } from '../models/DocumentsFolderListResponseResultsInner';
-import { DocumentsFolderRenameRequest } from '../models/DocumentsFolderRenameRequest';
-import { DocumentsFolderRenameResponse } from '../models/DocumentsFolderRenameResponse';
+import { DocumentsFolderUpdateRequest } from '../models/DocumentsFolderUpdateRequest';
+import { DocumentsFolderUpdateResponse } from '../models/DocumentsFolderUpdateResponse';
 import { DocxExportTaskResponse     } from '../models/DocxExportTaskResponse';
-import { DocxExportTaskResponseAllOfDocxItems } from '../models/DocxExportTaskResponseAllOfDocxItems';
-import { Dropdown      , DropdownTypeEnum     } from '../models/Dropdown';
+import { DocxExportTaskResponseDocxItem } from '../models/DocxExportTaskResponseDocxItem';
+import { DsvNamedItem } from '../models/DsvNamedItem';
+import { DsvNamedItemCreate } from '../models/DsvNamedItemCreate';
+import { DsvNamedItemsCreateRequest } from '../models/DsvNamedItemsCreateRequest';
+import { DsvNamedItemsCreateResponse } from '../models/DsvNamedItemsCreateResponse';
 import { EditingSessionRequest } from '../models/EditingSessionRequest';
-import { Field      , FieldTypeEnum     } from '../models/Field';
+import { EditingSessionResponseBase } from '../models/EditingSessionResponseBase';
+import { ErrorDetail } from '../models/ErrorDetail';
+import { Field       , FieldTypeEnum     } from '../models/Field';
+import { FieldBase         } from '../models/FieldBase';
+import { FieldBaseAssignedTo            , FieldBaseAssignedToTypeEnum     } from '../models/FieldBaseAssignedTo';
+import { FieldCheckbox       , FieldCheckboxTypeEnum     } from '../models/FieldCheckbox';
+import { FieldCollectFile       , FieldCollectFileTypeEnum    } from '../models/FieldCollectFile';
+import { FieldCollectFileValue } from '../models/FieldCollectFileValue';
+import { FieldDate       , FieldDateTypeEnum     } from '../models/FieldDate';
+import { FieldDropdown       , FieldDropdownTypeEnum     } from '../models/FieldDropdown';
+import { FieldInitials       , FieldInitialsTypeEnum    } from '../models/FieldInitials';
+import { FieldPayment       , FieldPaymentTypeEnum    } from '../models/FieldPayment';
+import { FieldRadioButtons       , FieldRadioButtonsTypeEnum     } from '../models/FieldRadioButtons';
+import { FieldSignature       , FieldSignatureTypeEnum    } from '../models/FieldSignature';
+import { FieldStamp       , FieldStampTypeEnum    } from '../models/FieldStamp';
+import { FieldText       , FieldTextTypeEnum     } from '../models/FieldText';
+import { FormListItem } from '../models/FormListItem';
 import { FormListResponse } from '../models/FormListResponse';
-import { FormListResponseResultsInner } from '../models/FormListResponseResultsInner';
-import { Initials      , InitialsTypeEnum    } from '../models/Initials';
+import { GeneralDocumentTypeEnum } from '../models/GeneralDocumentTypeEnum';
+import { HighLevelDocumentTypeEnum } from '../models/HighLevelDocumentTypeEnum';
+import { IdentityBase } from '../models/IdentityBase';
 import { LinkedObjectChild } from '../models/LinkedObjectChild';
 import { LinkedObjectCreateRequest } from '../models/LinkedObjectCreateRequest';
 import { LinkedObjectCreateResponse } from '../models/LinkedObjectCreateResponse';
+import { LinkedObjectDocumentItem } from '../models/LinkedObjectDocumentItem';
 import { LinkedObjectListResponse } from '../models/LinkedObjectListResponse';
-import { ListCatalogItemsSearchResponse } from '../models/ListCatalogItemsSearchResponse';
-import { ListDocumentFieldsResponse } from '../models/ListDocumentFieldsResponse';
-import { ListDocuments400Response } from '../models/ListDocuments400Response';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments403ResponseLinksInner } from '../models/ListDocuments403ResponseLinksInner';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { ListDocumentsByLinkedObjectsResponseInner } from '../models/ListDocumentsByLinkedObjectsResponseInner';
-import { ListLogsV2400Response } from '../models/ListLogsV2400Response';
-import { ListLogsV2400ResponseDetailsInner } from '../models/ListLogsV2400ResponseDetailsInner';
-import { ListLogsV2401Response } from '../models/ListLogsV2401Response';
-import { ListLogsV2429Response } from '../models/ListLogsV2429Response';
-import { ListNotaries403Response } from '../models/ListNotaries403Response';
-import { ListNotariesResponse } from '../models/ListNotariesResponse';
-import { ListNotariesResponseResultsInner   , ListNotariesResponseResultsInnerStatusEnum    } from '../models/ListNotariesResponseResultsInner';
-import { ListSmsOptOutChangelogResponse } from '../models/ListSmsOptOutChangelogResponse';
-import { ListSmsOptOutChangelogResponseResultsInner , ListSmsOptOutChangelogResponseResultsInnerStatusEnum    } from '../models/ListSmsOptOutChangelogResponseResultsInner';
-import { ListUsersResponse } from '../models/ListUsersResponse';
-import { ListUsersResponseResultsInner } from '../models/ListUsersResponseResultsInner';
-import { ListUsersResponseResultsInnerWorkspacesInner } from '../models/ListUsersResponseResultsInnerWorkspacesInner';
-import { ListWorkspacesResponse } from '../models/ListWorkspacesResponse';
-import { ListWorkspacesResponseResultsInner } from '../models/ListWorkspacesResponseResultsInner';
+import { LinkedObjectRefreshErrorClass } from '../models/LinkedObjectRefreshError';
+import { LinkedObjectRefreshIntegrationError, LinkedObjectRefreshIntegrationErrorTypeEnum    } from '../models/LinkedObjectRefreshIntegrationError';
+import { LinkedObjectRefreshIntegrationErrorItem } from '../models/LinkedObjectRefreshIntegrationErrorItem';
+import { LinkedObjectRefreshRequestError } from '../models/LinkedObjectRefreshRequestError';
+import { LinkedObjectRefreshRequestErrorDetailClass } from '../models/LinkedObjectRefreshRequestErrorDetail';
+import { MemberCreateRequest   } from '../models/MemberCreateRequest';
+import { MemberCreateResponse       } from '../models/MemberCreateResponse';
 import { MemberDetailsResponse } from '../models/MemberDetailsResponse';
 import { MemberListResponse } from '../models/MemberListResponse';
-import { ModelDate      , ModelDateTypeEnum     } from '../models/ModelDate';
-import { NotarizationRequestDetailsResponse , NotarizationRequestDetailsResponseStatusEnum           } from '../models/NotarizationRequestDetailsResponse';
+import { MemberNotFoundError } from '../models/MemberNotFoundError';
+import { MemberRemoveError } from '../models/MemberRemoveError';
+import { MemberRequestError } from '../models/MemberRequestError';
+import { MemberRoleUpdateError } from '../models/MemberRoleUpdateError';
+import { MemberRoleUpdateErrorDetailClass } from '../models/MemberRoleUpdateErrorDetail';
+import { MemberRoleUpdateRequest  } from '../models/MemberRoleUpdateRequest';
+import { MemberRoleUpdateResponse     } from '../models/MemberRoleUpdateResponse';
+import { MemberTokenCreateRequest } from '../models/MemberTokenCreateRequest';
+import { MemberTokenCreateResponse } from '../models/MemberTokenCreateResponse';
+import { NotFoundError } from '../models/NotFoundError';
+import { NotarizationCreateInvitee } from '../models/NotarizationCreateInvitee';
+import { NotarizationCreateRequest } from '../models/NotarizationCreateRequest';
+import { NotarizationCreateRequestInvitation } from '../models/NotarizationCreateRequestInvitation';
+import { NotarizationCreateRequestNotary } from '../models/NotarizationCreateRequestNotary';
+import { NotarizationCreateResponse  , NotarizationCreateResponseStatusEnum       } from '../models/NotarizationCreateResponse';
+import { NotarizationCreateResponseCreatedBy } from '../models/NotarizationCreateResponseCreatedBy';
+import { NotarizationCreateResponseInvitee } from '../models/NotarizationCreateResponseInvitee';
+import { NotarizationRequestDetailsResponse , NotarizationRequestDetailsResponseStatusEnum          , NotarizationRequestDetailsResponseTerminationReasonEnum    } from '../models/NotarizationRequestDetailsResponse';
 import { NotarizationRequestDetailsResponseCreatedBy } from '../models/NotarizationRequestDetailsResponseCreatedBy';
-import { NotarizationRequestDetailsResponseInviteesInner } from '../models/NotarizationRequestDetailsResponseInviteesInner';
 import { NotarizationRequestDetailsResponseRecording } from '../models/NotarizationRequestDetailsResponseRecording';
-import { NotarizationRequestDetailsResponseSignedDocumentsInner   , NotarizationRequestDetailsResponseSignedDocumentsInnerDocumentTypeEnum   } from '../models/NotarizationRequestDetailsResponseSignedDocumentsInner';
+import { NotarizationRequestInvitee } from '../models/NotarizationRequestInvitee';
+import { NotarizationRequestListItem , NotarizationRequestListItemStatusEnum         } from '../models/NotarizationRequestListItem';
+import { NotarizationRequestListResponse } from '../models/NotarizationRequestListResponse';
+import { NotarizationSignedDocument   , NotarizationSignedDocumentDocumentTypeEnum   } from '../models/NotarizationSignedDocument';
+import { NotaryListItem   , NotaryListItemStatusEnum    } from '../models/NotaryListItem';
+import { NotaryListResponse } from '../models/NotaryListResponse';
+import { OAuth2AccessTokenError } from '../models/OAuth2AccessTokenError';
 import { OAuth2AccessTokenResponse } from '../models/OAuth2AccessTokenResponse';
-import { Payment      , PaymentTypeEnum    } from '../models/Payment';
+import { PermissionError } from '../models/PermissionError';
+import { PermissionErrorDetailClass } from '../models/PermissionErrorDetail';
 import { PricingResponse } from '../models/PricingResponse';
 import { PricingTableRequest } from '../models/PricingTableRequest';
+import { PricingTableRequestRow } from '../models/PricingTableRequestRow';
+import { PricingTableRequestRowData , PricingTableRequestRowDataPricingMethodEnum    } from '../models/PricingTableRequestRowData';
+import { PricingTableRequestRowImage } from '../models/PricingTableRequestRowImage';
 import { PricingTableRequestRowOptions } from '../models/PricingTableRequestRowOptions';
-import { PricingTableRequestSectionsInner } from '../models/PricingTableRequestSectionsInner';
-import { PricingTableRequestSectionsInnerRowsInner } from '../models/PricingTableRequestSectionsInnerRowsInner';
+import { PricingTableRequestRowTier } from '../models/PricingTableRequestRowTier';
+import { PricingTableRequestSection } from '../models/PricingTableRequestSection';
 import { PricingTableResponse } from '../models/PricingTableResponse';
-import { PricingTableResponseItemsInner } from '../models/PricingTableResponseItemsInner';
-import { PricingTableResponseItemsInnerDiscount } from '../models/PricingTableResponseItemsInnerDiscount';
-import { PricingTableResponseItemsInnerOptions } from '../models/PricingTableResponseItemsInnerOptions';
+import { PricingTableResponseItem } from '../models/PricingTableResponseItem';
+import { PricingTableResponseItemDiscount } from '../models/PricingTableResponseItemDiscount';
+import { PricingTableResponseItemOptions } from '../models/PricingTableResponseItemOptions';
 import { PricingTableResponseSummary } from '../models/PricingTableResponseSummary';
+import { PrivacySettings } from '../models/PrivacySettings';
+import { PrivacySettingsUpdateRequest } from '../models/PrivacySettingsUpdateRequest';
 import { ProductCatalogCatalogCustomBundleItem } from '../models/ProductCatalogCatalogCustomBundleItem';
 import { ProductCatalogCatalogItemInBundle } from '../models/ProductCatalogCatalogItemInBundle';
 import { ProductCatalogCustomBundleItemNoId } from '../models/ProductCatalogCustomBundleItemNoId';
 import { ProductCatalogCustomCatalogItemInBundle } from '../models/ProductCatalogCustomCatalogItemInBundle';
-import { ProductCatalogItemPatchRequest      } from '../models/ProductCatalogItemPatchRequest';
-import { ProductCatalogItemPatchRequestBundleItemsInner } from '../models/ProductCatalogItemPatchRequestBundleItemsInner';
-import { ProductCatalogItemPatchRequestBundleItemsInnerItemOrUuidClass } from '../models/ProductCatalogItemPatchRequestBundleItemsInnerItemOrUuid';
-import { ProductCatalogItemPatchRequestProductVariant } from '../models/ProductCatalogItemPatchRequestProductVariant';
+import { ProductCatalogItemCustomField } from '../models/ProductCatalogItemCustomField';
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { ProductCatalogItemPriceConfiguration        } from '../models/ProductCatalogItemPriceConfiguration';
+import { ProductCatalogItemPriceConfigurationResponse } from '../models/ProductCatalogItemPriceConfigurationResponse';
 import { ProductCatalogItemPriceTier } from '../models/ProductCatalogItemPriceTier';
 import { ProductCatalogItemRequest          } from '../models/ProductCatalogItemRequest';
-import { ProductCatalogItemRequestBundleItemsInner } from '../models/ProductCatalogItemRequestBundleItemsInner';
-import { ProductCatalogItemRequestBundleItemsInnerItemOrUuidClass } from '../models/ProductCatalogItemRequestBundleItemsInnerItemOrUuid';
-import { ProductCatalogItemRequestCustomFieldsInner } from '../models/ProductCatalogItemRequestCustomFieldsInner';
-import { ProductCatalogItemRequestImagesInner } from '../models/ProductCatalogItemRequestImagesInner';
+import { ProductCatalogItemRequestBundleItem } from '../models/ProductCatalogItemRequestBundleItem';
+import { ProductCatalogItemRequestBundleItemItemOrUuidClass } from '../models/ProductCatalogItemRequestBundleItemItemOrUuid';
 import { ProductCatalogItemResponse             } from '../models/ProductCatalogItemResponse';
-import { ProductCatalogItemResponseBundleItemsInner } from '../models/ProductCatalogItemResponseBundleItemsInner';
-import { ProductCatalogItemResponseBundleItemsInnerItem } from '../models/ProductCatalogItemResponseBundleItemsInnerItem';
-import { ProductCatalogItemResponseDefaultPriceConfiguration } from '../models/ProductCatalogItemResponseDefaultPriceConfiguration';
-import { ProductCatalogItemResponseVariantsInner } from '../models/ProductCatalogItemResponseVariantsInner';
+import { ProductCatalogItemResponseBundleItem } from '../models/ProductCatalogItemResponseBundleItem';
+import { ProductCatalogItemResponseBundleItemItem } from '../models/ProductCatalogItemResponseBundleItemItem';
+import { ProductCatalogItemSearchListItem                           } from '../models/ProductCatalogItemSearchListItem';
+import { ProductCatalogItemSearchListResponse } from '../models/ProductCatalogItemSearchListResponse';
+import { ProductCatalogItemUpdateBundleItem } from '../models/ProductCatalogItemUpdateBundleItem';
+import { ProductCatalogItemUpdateBundleItemItemOrUuidClass } from '../models/ProductCatalogItemUpdateBundleItemItemOrUuid';
+import { ProductCatalogItemUpdateRequest      } from '../models/ProductCatalogItemUpdateRequest';
+import { ProductCatalogItemUpdateRequestProductVariant } from '../models/ProductCatalogItemUpdateRequestProductVariant';
+import { ProductCatalogItemVariant } from '../models/ProductCatalogItemVariant';
 import { ProductCatalogPricingMethodEnum } from '../models/ProductCatalogPricingMethodEnum';
-import { ProductCatalogSearchCatalogItemResponse                           } from '../models/ProductCatalogSearchCatalogItemResponse';
-import { ProductCatalogSearchCatalogItemResponseCustomFieldsInner } from '../models/ProductCatalogSearchCatalogItemResponseCustomFieldsInner';
-import { ProductCatalogSearchCatalogItemResponseImagesInner } from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
-import { ProductCatalogSearchCatalogItemResponseTiersInner } from '../models/ProductCatalogSearchCatalogItemResponseTiersInner';
 import { ProductCatalogTypeEnum } from '../models/ProductCatalogTypeEnum';
+import { QuoteColumnOption } from '../models/QuoteColumnOption';
 import { QuoteResponse } from '../models/QuoteResponse';
-import { QuoteResponseMergeRulesInner } from '../models/QuoteResponseMergeRulesInner';
-import { QuoteResponseMergeRulesInnerAction } from '../models/QuoteResponseMergeRulesInnerAction';
-import { QuoteResponseMergeRulesInnerCondition } from '../models/QuoteResponseMergeRulesInnerCondition';
-import { QuoteResponseMergeRulesInnerConditionComparisonInner } from '../models/QuoteResponseMergeRulesInnerConditionComparisonInner';
+import { QuoteResponseMergeRule } from '../models/QuoteResponseMergeRule';
+import { QuoteResponseMergeRuleAction } from '../models/QuoteResponseMergeRuleAction';
+import { QuoteResponseMergeRuleComparison } from '../models/QuoteResponseMergeRuleComparison';
+import { QuoteResponseMergeRuleCondition } from '../models/QuoteResponseMergeRuleCondition';
+import { QuoteResponseRecurringSubtotal } from '../models/QuoteResponseRecurringSubtotal';
+import { QuoteResponseSection } from '../models/QuoteResponseSection';
 import { QuoteResponseSectionColumn } from '../models/QuoteResponseSectionColumn';
-import { QuoteResponseSectionItem } from '../models/QuoteResponseSectionItem';
+import { QuoteResponseSectionItem                            } from '../models/QuoteResponseSectionItem';
+import { QuoteResponseSectionItemDiscountsValue } from '../models/QuoteResponseSectionItemDiscountsValue';
 import { QuoteResponseSectionItemOptions } from '../models/QuoteResponseSectionItemOptions';
 import { QuoteResponseSectionSummary } from '../models/QuoteResponseSectionSummary';
-import { QuoteResponseSectionsInner } from '../models/QuoteResponseSectionsInner';
 import { QuoteResponseSettings, QuoteResponseSettingsSelectionTypeEnum   } from '../models/QuoteResponseSettings';
 import { QuoteResponseSummary } from '../models/QuoteResponseSummary';
-import { QuoteResponseSummaryDiscountsValue } from '../models/QuoteResponseSummaryDiscountsValue';
-import { QuoteResponseSummaryRecurringSubtotalInner } from '../models/QuoteResponseSummaryRecurringSubtotalInner';
-import { QuoteSectionSettings  , QuoteSectionSettingsSelectionTypeEnum   } from '../models/QuoteSectionSettings';
+import { QuoteSectionSettings  , QuoteSectionSettingsSelectionTypeEnum    } from '../models/QuoteSectionSettings';
 import { QuoteUpdateRequest } from '../models/QuoteUpdateRequest';
 import { QuoteUpdateRequestBillingFrequencyEnum } from '../models/QuoteUpdateRequestBillingFrequencyEnum';
 import { QuoteUpdateRequestDiscountTypeEnum } from '../models/QuoteUpdateRequestDiscountTypeEnum';
+import { QuoteUpdateRequestPriceTier } from '../models/QuoteUpdateRequestPriceTier';
 import { QuoteUpdateRequestSettings  } from '../models/QuoteUpdateRequestSettings';
 import { QuoteUpdateRequestSettingsSelectionTypeTypeEnum } from '../models/QuoteUpdateRequestSettingsSelectionTypeTypeEnum';
 import { QuoteUpdateRequestSummary } from '../models/QuoteUpdateRequestSummary';
 import { QuoteUpdateRequestSummaryDiscountsValue   } from '../models/QuoteUpdateRequestSummaryDiscountsValue';
-import { RadioButtons      , RadioButtonsTypeEnum     } from '../models/RadioButtons';
+import { QuotesBatchUpdateItem } from '../models/QuotesBatchUpdateItem';
+import { QuotesBatchUpdateRequest } from '../models/QuotesBatchUpdateRequest';
+import { QuotesBatchUpdateResponse } from '../models/QuotesBatchUpdateResponse';
+import { QuotesBatchUpdateResultClass } from '../models/QuotesBatchUpdateResult';
+import { QuotesBatchUpdateResultBase   } from '../models/QuotesBatchUpdateResultBase';
+import { QuotesBatchUpdateResultInternalError , QuotesBatchUpdateResultInternalErrorStatusEnum    } from '../models/QuotesBatchUpdateResultInternalError';
+import { QuotesBatchUpdateResultItemStatusEnum } from '../models/QuotesBatchUpdateResultItemStatusEnum';
+import { QuotesBatchUpdateResultNotFound , QuotesBatchUpdateResultNotFoundStatusEnum    } from '../models/QuotesBatchUpdateResultNotFound';
+import { QuotesBatchUpdateResultNotInDocument , QuotesBatchUpdateResultNotInDocumentStatusEnum    } from '../models/QuotesBatchUpdateResultNotInDocument';
+import { QuotesBatchUpdateResultOk , QuotesBatchUpdateResultOkStatusEnum    } from '../models/QuotesBatchUpdateResultOk';
+import { QuotesBatchUpdateResultValidationError , QuotesBatchUpdateResultValidationErrorStatusEnum    } from '../models/QuotesBatchUpdateResultValidationError';
 import { RecipientAssignedTo            , RecipientAssignedToTypeEnum   } from '../models/RecipientAssignedTo';
 import { RecipientAssignmentDetails } from '../models/RecipientAssignmentDetails';
 import { RecipientDeliveryMethods } from '../models/RecipientDeliveryMethods';
 import { RecipientKindEnum } from '../models/RecipientKindEnum';
-import { RecipientPersonalDetails } from '../models/RecipientPersonalDetails';
+import { RecipientPersonalDetails        } from '../models/RecipientPersonalDetails';
 import { RecipientRedirect } from '../models/RecipientRedirect';
 import { RecipientRedirectSettings } from '../models/RecipientRedirectSettings';
+import { RecipientTypeEnum } from '../models/RecipientTypeEnum';
 import { RecipientVerificationPlaceEnum } from '../models/RecipientVerificationPlaceEnum';
-import { RecipientVerificationSettings      } from '../models/RecipientVerificationSettings';
+import { RecipientVerificationSettings       } from '../models/RecipientVerificationSettings';
+import { RecipientVerificationSettingsEmailOtpVerification } from '../models/RecipientVerificationSettingsEmailOtpVerification';
 import { RecipientVerificationSettingsIdVerification } from '../models/RecipientVerificationSettingsIdVerification';
 import { RecipientVerificationSettingsKbaVerification } from '../models/RecipientVerificationSettingsKbaVerification';
 import { RecipientVerificationSettingsPasscodeVerification } from '../models/RecipientVerificationSettingsPasscodeVerification';
 import { RecipientVerificationSettingsPhoneVerification } from '../models/RecipientVerificationSettingsPhoneVerification';
+import { RecipientVerificationSettingsResponse       } from '../models/RecipientVerificationSettingsResponse';
 import { RecipientsGroupAssignedTo        , RecipientsGroupAssignedToTypeEnum   } from '../models/RecipientsGroupAssignedTo';
-import { RecipientsGroupAssignedToAllOfMembers } from '../models/RecipientsGroupAssignedToAllOfMembers';
-import { RemoveMember400Response } from '../models/RemoveMember400Response';
-import { RemoveMember404Response } from '../models/RemoveMember404Response';
+import { RecipientsGroupAssignedToMember } from '../models/RecipientsGroupAssignedToMember';
+import { RequestError } from '../models/RequestError';
+import { RequestTooLargeError } from '../models/RequestTooLargeError';
+import { ResourceLink } from '../models/ResourceLink';
 import { SectionInfoResponse } from '../models/SectionInfoResponse';
-import { Signature      , SignatureTypeEnum    } from '../models/Signature';
-import { Stamp      , StampTypeEnum    } from '../models/Stamp';
-import { StatusDocument404Response } from '../models/StatusDocument404Response';
-import { StatusDocumentAutoReminder400Response } from '../models/StatusDocumentAutoReminder400Response';
+import { SmsOptOutChangelogListItem , SmsOptOutChangelogListItemStatusEnum    } from '../models/SmsOptOutChangelogListItem';
+import { SmsOptOutChangelogListResponse } from '../models/SmsOptOutChangelogListResponse';
+import { SourceFileUrl } from '../models/SourceFileUrl';
+import { TableBlockSummary } from '../models/TableBlockSummary';
 import { TableCell } from '../models/TableCell';
 import { TableRequest } from '../models/TableRequest';
 import { TableRequestData } from '../models/TableRequestData';
-import { TableRequestDataSectionsInner } from '../models/TableRequestDataSectionsInner';
+import { TableRequestSection } from '../models/TableRequestSection';
+import { TemplateCreateFromUrlRequest } from '../models/TemplateCreateFromUrlRequest';
+import { TemplateCreateRequest } from '../models/TemplateCreateRequest';
+import { TemplateCreateRequestOwner } from '../models/TemplateCreateRequestOwner';
 import { TemplateCreateResponse } from '../models/TemplateCreateResponse';
+import { TemplateDetailsContentPlaceholder } from '../models/TemplateDetailsContentPlaceholder';
+import { TemplateDetailsImage } from '../models/TemplateDetailsImage';
+import { TemplateDetailsPreassignedMember } from '../models/TemplateDetailsPreassignedMember';
 import { TemplateDetailsResponse } from '../models/TemplateDetailsResponse';
-import { TemplateDetailsResponseContentPlaceholdersInner } from '../models/TemplateDetailsResponseContentPlaceholdersInner';
-import { TemplateDetailsResponseImagesInner } from '../models/TemplateDetailsResponseImagesInner';
-import { TemplateDetailsResponseRolesInner } from '../models/TemplateDetailsResponseRolesInner';
-import { TemplateDetailsResponseRolesInnerPreassignedPerson } from '../models/TemplateDetailsResponseRolesInnerPreassignedPerson';
-import { TemplateDetailsResponseRolesInnerPreassignedPersonMembersInner } from '../models/TemplateDetailsResponseRolesInnerPreassignedPersonMembersInner';
-import { TemplateDetailsResponseTokensInner } from '../models/TemplateDetailsResponseTokensInner';
+import { TemplateDetailsResponseCreatedBy } from '../models/TemplateDetailsResponseCreatedBy';
+import { TemplateDetailsRole } from '../models/TemplateDetailsRole';
+import { TemplateDetailsRolePreassignedPerson } from '../models/TemplateDetailsRolePreassignedPerson';
+import { TemplateDuplicateRequest } from '../models/TemplateDuplicateRequest';
+import { TemplateDuplicateResponse } from '../models/TemplateDuplicateResponse';
+import { TemplateDuplicateResponseMeta } from '../models/TemplateDuplicateResponseMeta';
+import { TemplateEditingSessionCreateResponse } from '../models/TemplateEditingSessionCreateResponse';
 import { TemplateListResponse } from '../models/TemplateListResponse';
+import { TemplateRoleUpdateItem } from '../models/TemplateRoleUpdateItem';
 import { TemplateSettingsResponse  } from '../models/TemplateSettingsResponse';
+import { TemplateSettingsUpdateRequest  } from '../models/TemplateSettingsUpdateRequest';
+import { TemplateSharesRequest } from '../models/TemplateSharesRequest';
+import { TemplateSharesResponse } from '../models/TemplateSharesResponse';
 import { TemplateStatusResponse     , TemplateStatusResponseStatusEnum   } from '../models/TemplateStatusResponse';
 import { TemplateUpdateRequest } from '../models/TemplateUpdateRequest';
 import { TemplatesFolderCreateRequest } from '../models/TemplatesFolderCreateRequest';
 import { TemplatesFolderCreateResponse } from '../models/TemplatesFolderCreateResponse';
+import { TemplatesFolderListItem } from '../models/TemplatesFolderListItem';
 import { TemplatesFolderListResponse } from '../models/TemplatesFolderListResponse';
-import { TemplatesFolderListResponseResultsInner } from '../models/TemplatesFolderListResponseResultsInner';
-import { TemplatesFolderRenameRequest } from '../models/TemplatesFolderRenameRequest';
-import { TemplatesFolderRenameResponse } from '../models/TemplatesFolderRenameResponse';
-import { Text      , TextTypeEnum     } from '../models/Text';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
-import { UpdateDocumentActor         , UpdateDocumentActorTypeEnum     } from '../models/UpdateDocumentActor';
-import { UpdateDocumentAutoRemindersRequest      } from '../models/UpdateDocumentAutoRemindersRequest';
-import { UpdateDocumentAutoRemindersResponse      } from '../models/UpdateDocumentAutoRemindersResponse';
-import { UpdateDocumentRecipient         , UpdateDocumentRecipientTypeEnum   } from '../models/UpdateDocumentRecipient';
-import { UpdateDocumentRecipientGroup    , UpdateDocumentRecipientGroupTypeEnum    } from '../models/UpdateDocumentRecipientGroup';
-import { UpdateDocumentSettingsRequest    } from '../models/UpdateDocumentSettingsRequest';
+import { TemplatesFolderUpdateRequest } from '../models/TemplatesFolderUpdateRequest';
+import { TemplatesFolderUpdateResponse } from '../models/TemplatesFolderUpdateResponse';
+import { Token } from '../models/Token';
+import { TokenValue } from '../models/TokenValue';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
+import { UpdateDocumentActorClass } from '../models/UpdateDocumentActor';
+import { UpdateDocumentRecipient       , UpdateDocumentRecipientTypeEnum    } from '../models/UpdateDocumentRecipient';
+import { UpdateDocumentRecipientGroup  , UpdateDocumentRecipientGroupTypeEnum     } from '../models/UpdateDocumentRecipientGroup';
 import { UpdateIntegrationQuoteSection } from '../models/UpdateIntegrationQuoteSection';
-import { UpdateIntegrationQuoteSectionItem                    } from '../models/UpdateIntegrationQuoteSectionItem';
+import { UpdateIntegrationQuoteSectionColumn } from '../models/UpdateIntegrationQuoteSectionColumn';
+import { UpdateIntegrationQuoteSectionItem                      } from '../models/UpdateIntegrationQuoteSectionItem';
 import { UpdateIntegrationQuoteSectionItemOptions } from '../models/UpdateIntegrationQuoteSectionItemOptions';
 import { UpdateIntegrationQuoteSectionItemPriceSettings } from '../models/UpdateIntegrationQuoteSectionItemPriceSettings';
-import { UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner } from '../models/UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner';
 import { UpdateIntegrationQuoteSectionSettings    } from '../models/UpdateIntegrationQuoteSectionSettings';
-import { UpdateTemplateSettingsRequest  } from '../models/UpdateTemplateSettingsRequest';
 import { UploadSectionBase } from '../models/UploadSectionBase';
+import { UploadSectionByFileBase } from '../models/UploadSectionByFileBase';
+import { UploadSectionByFileRequest } from '../models/UploadSectionByFileRequest';
 import { UploadSectionByTemplateRequest } from '../models/UploadSectionByTemplateRequest';
-import { UploadSectionByTemplateRequestAllOfContentLibraryItems } from '../models/UploadSectionByTemplateRequestAllOfContentLibraryItems';
-import { UploadSectionByTemplateRequestAllOfContentPlaceholders } from '../models/UploadSectionByTemplateRequestAllOfContentPlaceholders';
+import { UploadSectionContentLibraryItem } from '../models/UploadSectionContentLibraryItem';
+import { UploadSectionContentPlaceholder } from '../models/UploadSectionContentPlaceholder';
+import { UploadSectionListItem } from '../models/UploadSectionListItem';
 import { UploadSectionListResponse } from '../models/UploadSectionListResponse';
-import { UploadSectionListResponseResultsInner } from '../models/UploadSectionListResponseResultsInner';
 import { UploadSectionRequestClass } from '../models/UploadSectionRequest';
-import { UploadSectionRequestOneOf } from '../models/UploadSectionRequestOneOf';
 import { UploadSectionResponse         } from '../models/UploadSectionResponse';
 import { UploadSectionStatusEnum } from '../models/UploadSectionStatusEnum';
-import { UploadSectionStatusResponse        } from '../models/UploadSectionStatusResponse';
+import { UploadSectionStatusResponse         } from '../models/UploadSectionStatusResponse';
+import { UserCreateRequest    } from '../models/UserCreateRequest';
+import { UserCreateRequestUser } from '../models/UserCreateRequestUser';
+import { UserCreateResponse } from '../models/UserCreateResponse';
+import { UserCreateResponseWorkspace } from '../models/UserCreateResponseWorkspace';
+import { UserCreateWorkspace   } from '../models/UserCreateWorkspace';
+import { UserDetailsResponse } from '../models/UserDetailsResponse';
 import { UserLicenseEnum } from '../models/UserLicenseEnum';
+import { UserListItem } from '../models/UserListItem';
+import { UserListItemWorkspace } from '../models/UserListItemWorkspace';
+import { UserListResponse } from '../models/UserListResponse';
+import { UserRequestError } from '../models/UserRequestError';
+import { UserWorkspaceMembership    } from '../models/UserWorkspaceMembership';
+import { ValidationError } from '../models/ValidationError';
 import { WebhookEventDetailsResponse             } from '../models/WebhookEventDetailsResponse';
 import { WebhookEventErrorEnum } from '../models/WebhookEventErrorEnum';
 import { WebhookEventHttpStatusCodeGroupEnum } from '../models/WebhookEventHttpStatusCodeGroupEnum';
@@ -729,12 +933,20 @@ import { WebhookEventTriggerEnum } from '../models/WebhookEventTriggerEnum';
 import { WebhookSubscriptionCreateRequest } from '../models/WebhookSubscriptionCreateRequest';
 import { WebhookSubscriptionItemResponse          } from '../models/WebhookSubscriptionItemResponse';
 import { WebhookSubscriptionListResponse } from '../models/WebhookSubscriptionListResponse';
-import { WebhookSubscriptionPatchRequest } from '../models/WebhookSubscriptionPatchRequest';
 import { WebhookSubscriptionPayloadEnum } from '../models/WebhookSubscriptionPayloadEnum';
 import { WebhookSubscriptionSharedKeyResponse } from '../models/WebhookSubscriptionSharedKeyResponse';
 import { WebhookSubscriptionStatusEnum } from '../models/WebhookSubscriptionStatusEnum';
 import { WebhookSubscriptionTriggerEnum } from '../models/WebhookSubscriptionTriggerEnum';
+import { WebhookSubscriptionUpdateRequest } from '../models/WebhookSubscriptionUpdateRequest';
+import { WorkspaceBranding } from '../models/WorkspaceBranding';
+import { WorkspaceCreateRequest } from '../models/WorkspaceCreateRequest';
+import { WorkspaceCreateRequestSettings } from '../models/WorkspaceCreateRequestSettings';
+import { WorkspaceCreateResponse } from '../models/WorkspaceCreateResponse';
+import { WorkspaceListItem } from '../models/WorkspaceListItem';
+import { WorkspaceListResponse } from '../models/WorkspaceListResponse';
 import { WorkspaceMemberRoleEnum } from '../models/WorkspaceMemberRoleEnum';
+import { WorkspaceUpdateRequest } from '../models/WorkspaceUpdateRequest';
+import { WorkspaceUpdateResponse } from '../models/WorkspaceUpdateResponse';
 import { resolveTypeForAttributeMap } from '../pandadoc/oneOfTypeResolver';
 
 /* tslint:disable:no-unused-variable */
@@ -750,44 +962,76 @@ let primitives = [
                  ];
 
 let enumsMap: Set<string> = new Set<string>([
+    "AIExtractionNotStartedResponseCodeEnum",
+    "AIExtractionPendingResponseCodeEnum",
+    "AIMetadataAcceptanceStatusEnum",
+    "AIMetadataFieldTypeEnum",
     "ApiKeyTypeEnum",
     "ApiLogEnvironmentTypeEnum",
     "ApiLogMethodEnum",
     "ApiLogStatusEnum",
-    "BaseFieldAssignedToTypeEnum",
-    "CheckboxTypeEnum",
-    "CollectFileTypeEnum",
+    "ApprovalWorkflowGroupTypeEnum",
+    "BatchAIMetadataResultStatusEnum",
+    "BatchAIMetadataResultAccessDeniedStatusEnum",
+    "BatchAIMetadataResultExtractionFailedStatusEnum",
+    "BatchAIMetadataResultExtractionNotStartedStatusEnum",
+    "BatchAIMetadataResultExtractionPendingStatusEnum",
+    "BatchAIMetadataResultInternalErrorStatusEnum",
+    "BatchAIMetadataResultItemStatusEnum",
+    "BatchAIMetadataResultNotFoundStatusEnum",
+    "BatchAIMetadataResultOkStatusEnum",
     "ContentLibraryResponseStatusEnum",
     "CreateDocumentActorTypeEnum",
     "CreateDocumentRecipientTypeEnum",
     "CreateDocumentRecipientGroupTypeEnum",
-    "CreateNotarizationResponseStatusEnum",
-    "DocumentAutoRemindersResponseResultInnerStatusEnum",
+    "DocumentAttachmentTypeEnum",
+    "DocumentAutoReminderItemStatusEnum",
+    "DocumentContentFormatEnum",
     "DocumentDeliveryMethodEnum",
+    "DocumentDetailsActorTypeEnum",
     "DocumentDetailsRecipientTypeEnum",
     "DocumentDetailsRecipientGroupTypeEnum",
-    "DocumentDetailsResponseRecipientsInnerTypeEnum",
     "DocumentDocxExportStatusEnum",
     "DocumentFieldAnchorPointEnum",
+    "DocumentFieldPlacementEnum",
     "DocumentFieldTypeEnum",
+    "DocumentFieldsPlacementFilterEnum",
     "DocumentLanguageEnum",
+    "DocumentLockInfoLockTypeEnum",
+    "DocumentLockedResponseLockTypeEnum",
+    "DocumentLockedResponseTypeEnum",
+    "DocumentManualReminderResultEmailStatusEnum",
+    "DocumentManualReminderResultEmailDetailEnum",
+    "DocumentManualReminderResultSmsStatusEnum",
+    "DocumentManualReminderResultSmsDetailEnum",
     "DocumentOrderingFieldsEnum",
-    "DocumentSendManualReminder200ResponseResultInnerEmailStatusEnum",
-    "DocumentSendManualReminder200ResponseResultInnerEmailDetailEnum",
-    "DocumentSendManualReminder200ResponseResultInnerSmsStatusEnum",
-    "DocumentSendManualReminder200ResponseResultInnerSmsDetailEnum",
-    "DocumentStatusChangeRequestStatusEnum",
+    "DocumentQESStatusEnum",
     "DocumentStatusEnum",
     "DocumentStatusRequestEnum",
-    "DropdownTypeEnum",
+    "DocumentStatusUpdateRequestStatusEnum",
+    "DocumentSummaryTypeEnum",
     "FieldTypeEnum",
-    "InitialsTypeEnum",
-    "ListNotariesResponseResultsInnerStatusEnum",
-    "ListSmsOptOutChangelogResponseResultsInnerStatusEnum",
-    "ModelDateTypeEnum",
+    "FieldBaseAssignedToTypeEnum",
+    "FieldCheckboxTypeEnum",
+    "FieldCollectFileTypeEnum",
+    "FieldDateTypeEnum",
+    "FieldDropdownTypeEnum",
+    "FieldInitialsTypeEnum",
+    "FieldPaymentTypeEnum",
+    "FieldRadioButtonsTypeEnum",
+    "FieldSignatureTypeEnum",
+    "FieldStampTypeEnum",
+    "FieldTextTypeEnum",
+    "GeneralDocumentTypeEnum",
+    "HighLevelDocumentTypeEnum",
+    "LinkedObjectRefreshIntegrationErrorTypeEnum",
+    "NotarizationCreateResponseStatusEnum",
     "NotarizationRequestDetailsResponseStatusEnum",
-    "NotarizationRequestDetailsResponseSignedDocumentsInnerDocumentTypeEnum",
-    "PaymentTypeEnum",
+    "NotarizationRequestDetailsResponseTerminationReasonEnum",
+    "NotarizationRequestListItemStatusEnum",
+    "NotarizationSignedDocumentDocumentTypeEnum",
+    "NotaryListItemStatusEnum",
+    "PricingTableRequestRowDataPricingMethodEnum",
     "ProductCatalogPricingMethodEnum",
     "ProductCatalogTypeEnum",
     "QuoteResponseSettingsSelectionTypeEnum",
@@ -795,15 +1039,20 @@ let enumsMap: Set<string> = new Set<string>([
     "QuoteUpdateRequestBillingFrequencyEnum",
     "QuoteUpdateRequestDiscountTypeEnum",
     "QuoteUpdateRequestSettingsSelectionTypeTypeEnum",
-    "RadioButtonsTypeEnum",
+    "QuotesBatchUpdateResultStatusEnum",
+    "QuotesBatchUpdateResultInternalErrorStatusEnum",
+    "QuotesBatchUpdateResultItemStatusEnum",
+    "QuotesBatchUpdateResultNotFoundStatusEnum",
+    "QuotesBatchUpdateResultNotInDocumentStatusEnum",
+    "QuotesBatchUpdateResultOkStatusEnum",
+    "QuotesBatchUpdateResultValidationErrorStatusEnum",
     "RecipientAssignedToTypeEnum",
     "RecipientKindEnum",
+    "RecipientTypeEnum",
     "RecipientVerificationPlaceEnum",
     "RecipientsGroupAssignedToTypeEnum",
-    "SignatureTypeEnum",
-    "StampTypeEnum",
+    "SmsOptOutChangelogListItemStatusEnum",
     "TemplateStatusResponseStatusEnum",
-    "TextTypeEnum",
     "UpdateDocumentActorTypeEnum",
     "UpdateDocumentRecipientTypeEnum",
     "UpdateDocumentRecipientGroupTypeEnum",
@@ -819,109 +1068,98 @@ let enumsMap: Set<string> = new Set<string>([
 ]);
 
 let typeMap: {[index: string]: any} = {
-    "APILogDetailsResponse": APILogDetailsResponse,
-    "APILogListResponse": APILogListResponse,
-    "APILogListResponseResultsInner": APILogListResponseResultsInner,
-    "AccessToken400Response": AccessToken400Response,
-    "AddDsvNamedItemsRequest": AddDsvNamedItemsRequest,
-    "AddDsvNamedItemsRequestItemsInner": AddDsvNamedItemsRequestItemsInner,
-    "AddDsvNamedItemsResponse": AddDsvNamedItemsResponse,
-    "AddDsvNamedItemsResponseResultsInner": AddDsvNamedItemsResponseResultsInner,
-    "AddMember400Response": AddMember400Response,
-    "AddMemberRequest": AddMemberRequest,
-    "AddMemberResponse": AddMemberResponse,
-    "AppendCLIDataRequest": AppendCLIDataRequest,
-    "AppendCLIDataRequestCli": AppendCLIDataRequestCli,
-    "AppendCLIDataRequestCliPagesInner": AppendCLIDataRequestCliPagesInner,
-    "AppendCLIDataResponse": AppendCLIDataResponse,
-    "AppendCLIDataResponseBlockMapping": AppendCLIDataResponseBlockMapping,
-    "AppendCLIDataResponseBlockMappingImagesInner": AppendCLIDataResponseBlockMappingImagesInner,
-    "AppendCLIDataResponseBlockMappingPricingTablesInner": AppendCLIDataResponseBlockMappingPricingTablesInner,
-    "AppendCLIDataResponseBlockMappingTablesInner": AppendCLIDataResponseBlockMappingTablesInner,
-    "AppendCLIDataResponseBlockMappingTextsInner": AppendCLIDataResponseBlockMappingTextsInner,
-    "AppendCLIDataResponseCli": AppendCLIDataResponseCli,
-    "AppendCLIDataResponseCliPagesInner": AppendCLIDataResponseCliPagesInner,
+    "AIExtractionNotStartedResponse": AIExtractionNotStartedResponse,
+    "AIExtractionPendingResponse": AIExtractionPendingResponse,
+    "AIMetadataField": AIMetadataField,
+    "AIMetadataResponse": AIMetadataResponse,
+    "AIMetadataValue": AIMetadataValue,
+    "ActorBase": ActorBase,
+    "ApiError": ApiError,
+    "ApiErrorDetail": ApiErrorDetail,
+    "ApiKeyCreateRequest": ApiKeyCreateRequest,
+    "ApiKeyCreateResponse": ApiKeyCreateResponse,
+    "ApiLogDetailsResponse": ApiLogDetailsResponse,
+    "ApiLogListItem": ApiLogListItem,
+    "ApiLogListResponse": ApiLogListResponse,
+    "ApprovalWorkflowAssigneeByEmail": ApprovalWorkflowAssigneeByEmail,
+    "ApprovalWorkflowAssigneeByMembership": ApprovalWorkflowAssigneeByMembership,
+    "ApprovalWorkflowAssigneeDocumentSender": ApprovalWorkflowAssigneeDocumentSender,
+    "ApprovalWorkflowAssigneeRequest": ApprovalWorkflowAssigneeRequestClass,
+    "ApprovalWorkflowAssigneeResponse": ApprovalWorkflowAssigneeResponse,
+    "ApprovalWorkflowGroupRequest": ApprovalWorkflowGroupRequest,
+    "ApprovalWorkflowGroupResponse": ApprovalWorkflowGroupResponse,
+    "ApprovalWorkflowRequest": ApprovalWorkflowRequest,
+    "ApprovalWorkflowResponse": ApprovalWorkflowResponse,
+    "ApprovalWorkflowStepRequest": ApprovalWorkflowStepRequest,
+    "ApprovalWorkflowStepResponse": ApprovalWorkflowStepResponse,
+    "ApprovalWorkflowUser": ApprovalWorkflowUser,
     "AssignedToRecipientDeliveryMethods": AssignedToRecipientDeliveryMethods,
+    "AuthenticationError": AuthenticationError,
     "AutoReminders": AutoReminders,
-    "BaseActor": BaseActor,
-    "BaseEditingSessionResponse": BaseEditingSessionResponse,
-    "BaseField": BaseField,
-    "BaseFieldAssignedTo": BaseFieldAssignedTo,
-    "BaseIdentity": BaseIdentity,
-    "ChangeDocumentStatus409Response": ChangeDocumentStatus409Response,
-    "Checkbox": Checkbox,
-    "CollectFile": CollectFile,
-    "CollectFileAllOfValue": CollectFileAllOfValue,
+    "BatchAIMetadataRequest": BatchAIMetadataRequest,
+    "BatchAIMetadataResponse": BatchAIMetadataResponse,
+    "BatchAIMetadataResult": BatchAIMetadataResultClass,
+    "BatchAIMetadataResultAccessDenied": BatchAIMetadataResultAccessDenied,
+    "BatchAIMetadataResultBase": BatchAIMetadataResultBase,
+    "BatchAIMetadataResultExtractionFailed": BatchAIMetadataResultExtractionFailed,
+    "BatchAIMetadataResultExtractionNotStarted": BatchAIMetadataResultExtractionNotStarted,
+    "BatchAIMetadataResultExtractionPending": BatchAIMetadataResultExtractionPending,
+    "BatchAIMetadataResultInternalError": BatchAIMetadataResultInternalError,
+    "BatchAIMetadataResultNotFound": BatchAIMetadataResultNotFound,
+    "BatchAIMetadataResultOk": BatchAIMetadataResultOk,
+    "ConflictError": ConflictError,
     "ContactCreateRequest": ContactCreateRequest,
     "ContactDetailsResponse": ContactDetailsResponse,
     "ContactListResponse": ContactListResponse,
     "ContactUpdateRequest": ContactUpdateRequest,
     "ContentLibraryItemCreateFromUrlRequest": ContentLibraryItemCreateFromUrlRequest,
     "ContentLibraryItemCreateRequest": ContentLibraryItemCreateRequest,
+    "ContentLibraryItemListItem": ContentLibraryItemListItem,
     "ContentLibraryItemListResponse": ContentLibraryItemListResponse,
-    "ContentLibraryItemListResponseResultsInner": ContentLibraryItemListResponseResultsInner,
     "ContentLibraryItemResponse": ContentLibraryItemResponse,
     "ContentLibraryItemResponseCreatedBy": ContentLibraryItemResponseCreatedBy,
     "ContentLibraryResponse": ContentLibraryResponse,
-    "CreateApiKeyRequest": CreateApiKeyRequest,
-    "CreateApiKeyResponse": CreateApiKeyResponse,
-    "CreateDocument400Response": CreateDocument400Response,
-    "CreateDocumentActor": CreateDocumentActor,
-    "CreateDocumentEditingSession201Response": CreateDocumentEditingSession201Response,
-    "CreateDocumentFieldsRequest": CreateDocumentFieldsRequest,
-    "CreateDocumentFieldsResponse": CreateDocumentFieldsResponse,
+    "ContentPlaceholderRecipient": ContentPlaceholderRecipient,
+    "CreateDocumentActor": CreateDocumentActorClass,
     "CreateDocumentRecipient": CreateDocumentRecipient,
     "CreateDocumentRecipientGroup": CreateDocumentRecipientGroup,
-    "CreateMemberTokenRequest": CreateMemberTokenRequest,
-    "CreateMemberTokenResponse": CreateMemberTokenResponse,
-    "CreateNotarizationRequest": CreateNotarizationRequest,
-    "CreateNotarizationRequestInvitation": CreateNotarizationRequestInvitation,
-    "CreateNotarizationRequestInvitationInviteesInner": CreateNotarizationRequestInvitationInviteesInner,
-    "CreateNotarizationRequestNotary": CreateNotarizationRequestNotary,
-    "CreateNotarizationResponse": CreateNotarizationResponse,
-    "CreateNotarizationResponseCreatedBy": CreateNotarizationResponseCreatedBy,
-    "CreateNotarizationResponseInviteesInner": CreateNotarizationResponseInviteesInner,
-    "CreateTemplateEditingSession201Response": CreateTemplateEditingSession201Response,
-    "CreateTemplateFromUrlRequest": CreateTemplateFromUrlRequest,
-    "CreateTemplateRequest": CreateTemplateRequest,
-    "CreateTemplateRequestOwner": CreateTemplateRequestOwner,
-    "CreateUser400Response": CreateUser400Response,
-    "CreateUserRequest": CreateUserRequest,
-    "CreateUserRequestUser": CreateUserRequestUser,
-    "CreateUserRequestWorkspacesInner": CreateUserRequestWorkspacesInner,
-    "CreateUserResponse": CreateUserResponse,
-    "CreateUserResponseWorkspacesInner": CreateUserResponseWorkspacesInner,
-    "CreateWorkspaceRequest": CreateWorkspaceRequest,
-    "CreateWorkspaceResponse": CreateWorkspaceResponse,
-    "DetailsLogV2404Response": DetailsLogV2404Response,
+    "DocumentAppendCLIDataBlockMappingItem": DocumentAppendCLIDataBlockMappingItem,
+    "DocumentAppendCLIDataPage": DocumentAppendCLIDataPage,
+    "DocumentAppendCLIDataRequest": DocumentAppendCLIDataRequest,
+    "DocumentAppendCLIDataRequestCli": DocumentAppendCLIDataRequestCli,
+    "DocumentAppendCLIDataResponse": DocumentAppendCLIDataResponse,
+    "DocumentAppendCLIDataResponseBlockMapping": DocumentAppendCLIDataResponseBlockMapping,
+    "DocumentAppendCLIDataResponseCli": DocumentAppendCLIDataResponseCli,
     "DocumentAttachmentMetadata": DocumentAttachmentMetadata,
     "DocumentAttachmentRequest": DocumentAttachmentRequest,
     "DocumentAttachmentResponse": DocumentAttachmentResponse,
     "DocumentAttachmentResponseCreatedBy": DocumentAttachmentResponseCreatedBy,
+    "DocumentAuditTrailEntry": DocumentAuditTrailEntry,
+    "DocumentAuditTrailEntryUser": DocumentAuditTrailEntryUser,
     "DocumentAuditTrailResponse": DocumentAuditTrailResponse,
-    "DocumentAuditTrailResponseResultsInner": DocumentAuditTrailResponseResultsInner,
-    "DocumentAuditTrailResponseResultsInnerUser": DocumentAuditTrailResponseResultsInnerUser,
+    "DocumentAutoReminderItem": DocumentAutoReminderItem,
+    "DocumentAutoRemindersRequestError": DocumentAutoRemindersRequestError,
     "DocumentAutoRemindersResponse": DocumentAutoRemindersResponse,
-    "DocumentAutoRemindersResponse400": DocumentAutoRemindersResponse400,
-    "DocumentAutoRemindersResponseResultInner": DocumentAutoRemindersResponseResultInner,
+    "DocumentAutoRemindersUpdateRequest": DocumentAutoRemindersUpdateRequest,
+    "DocumentAutoRemindersUpdateResponse": DocumentAutoRemindersUpdateResponse,
+    "DocumentContentError": DocumentContentError,
+    "DocumentContentPlaceholder": DocumentContentPlaceholder,
+    "DocumentContentPlaceholderItem": DocumentContentPlaceholderItem,
+    "DocumentContentResponse": DocumentContentResponse,
+    "DocumentCreateByMarkdownRequest": DocumentCreateByMarkdownRequest,
     "DocumentCreateByPdfRequest": DocumentCreateByPdfRequest,
+    "DocumentCreateByPdfUrlRequest": DocumentCreateByPdfUrlRequest,
     "DocumentCreateByTemplateRequest": DocumentCreateByTemplateRequest,
-    "DocumentCreateByTemplateRequestContentPlaceholdersInner": DocumentCreateByTemplateRequestContentPlaceholdersInner,
-    "DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInner": DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInner,
-    "DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInnerRecipientsInner": DocumentCreateByTemplateRequestContentPlaceholdersInnerContentLibraryItemsInnerRecipientsInner,
     "DocumentCreateByTemplateRequestFieldsValue": DocumentCreateByTemplateRequestFieldsValue,
     "DocumentCreateByTemplateRequestFieldsValueValue": DocumentCreateByTemplateRequestFieldsValueValueClass,
-    "DocumentCreateByTemplateRequestImagesInner": DocumentCreateByTemplateRequestImagesInner,
     "DocumentCreateByTemplateRequestOwner": DocumentCreateByTemplateRequestOwner,
-    "DocumentCreateByTemplateRequestTextsInner": DocumentCreateByTemplateRequestTextsInner,
-    "DocumentCreateByTemplateRequestTokensInner": DocumentCreateByTemplateRequestTokensInner,
     "DocumentCreateLinkRequest": DocumentCreateLinkRequest,
     "DocumentCreateLinkResponse": DocumentCreateLinkResponse,
     "DocumentCreateRequest": DocumentCreateRequestClass,
-    "DocumentCreateRequestOneOf": DocumentCreateRequestOneOf,
-    "DocumentCreateRequestOneOf1": DocumentCreateRequestOneOf1,
     "DocumentCreateResponse": DocumentCreateResponse,
-    "DocumentCreateResponseLinksInner": DocumentCreateResponseLinksInner,
+    "DocumentDetailsActor": DocumentDetailsActorClass,
+    "DocumentDetailsImage": DocumentDetailsImage,
+    "DocumentDetailsLinkedObject": DocumentDetailsLinkedObject,
     "DocumentDetailsRecipient": DocumentDetailsRecipient,
     "DocumentDetailsRecipientGroup": DocumentDetailsRecipientGroup,
     "DocumentDetailsRecipientGroupMember": DocumentDetailsRecipientGroupMember,
@@ -929,160 +1167,231 @@ let typeMap: {[index: string]: any} = {
     "DocumentDetailsResponseApprovalExecution": DocumentDetailsResponseApprovalExecution,
     "DocumentDetailsResponseCreatedBy": DocumentDetailsResponseCreatedBy,
     "DocumentDetailsResponseGrandTotal": DocumentDetailsResponseGrandTotal,
-    "DocumentDetailsResponseImagesInner": DocumentDetailsResponseImagesInner,
-    "DocumentDetailsResponseLinkedObjectsInner": DocumentDetailsResponseLinkedObjectsInner,
-    "DocumentDetailsResponseLinkedObjectsInnerChildrenInner": DocumentDetailsResponseLinkedObjectsInnerChildrenInner,
-    "DocumentDetailsResponseRecipientsInner": DocumentDetailsResponseRecipientsInnerClass,
-    "DocumentDetailsResponseTablesInner": DocumentDetailsResponseTablesInner,
+    "DocumentDetailsResponseSentBy": DocumentDetailsResponseSentBy,
     "DocumentDetailsResponseTemplate": DocumentDetailsResponseTemplate,
-    "DocumentDetailsResponseTextsInner": DocumentDetailsResponseTextsInner,
+    "DocumentDetailsText": DocumentDetailsText,
     "DocumentDocxExport": DocumentDocxExport,
     "DocumentESignDisclosure": DocumentESignDisclosure,
     "DocumentESignDisclosureResult": DocumentESignDisclosureResult,
+    "DocumentEditingSessionCreateResponse": DocumentEditingSessionCreateResponse,
+    "DocumentFieldAssignmentItem": DocumentFieldAssignmentItem,
+    "DocumentFieldOption": DocumentFieldOption,
+    "DocumentFieldOptionCreate": DocumentFieldOptionCreate,
+    "DocumentFieldOptionCreatePosition": DocumentFieldOptionCreatePosition,
+    "DocumentFieldOptionPosition": DocumentFieldOptionPosition,
+    "DocumentFieldSettings": DocumentFieldSettings,
+    "DocumentFieldSettingsCreate": DocumentFieldSettingsCreate,
+    "DocumentFieldsAssignmentUpdateRequest": DocumentFieldsAssignmentUpdateRequest,
+    "DocumentFieldsCreateRequest": DocumentFieldsCreateRequest,
+    "DocumentFieldsCreateResponse": DocumentFieldsCreateResponse,
     "DocumentFieldsField": DocumentFieldsField,
     "DocumentFieldsFieldAssignedTo": DocumentFieldsFieldAssignedTo,
     "DocumentFieldsFieldCreate": DocumentFieldsFieldCreate,
     "DocumentFieldsLayout": DocumentFieldsLayout,
     "DocumentFieldsLayoutPosition": DocumentFieldsLayoutPosition,
     "DocumentFieldsLayoutStyle": DocumentFieldsLayoutStyle,
+    "DocumentFieldsListResponse": DocumentFieldsListResponse,
+    "DocumentImageBlock": DocumentImageBlock,
+    "DocumentListItem": DocumentListItem,
     "DocumentListResponse": DocumentListResponse,
-    "DocumentListResponseResultsInner": DocumentListResponseResultsInner,
+    "DocumentLockInfo": DocumentLockInfo,
+    "DocumentLockedResponse": DocumentLockedResponse,
+    "DocumentManualReminderItem": DocumentManualReminderItem,
+    "DocumentManualReminderItemEmailCustomization": DocumentManualReminderItemEmailCustomization,
+    "DocumentManualReminderResult": DocumentManualReminderResult,
+    "DocumentManualReminderResultEmail": DocumentManualReminderResultEmail,
+    "DocumentManualReminderResultEmailCustomization": DocumentManualReminderResultEmailCustomization,
+    "DocumentManualReminderResultSms": DocumentManualReminderResultSms,
     "DocumentRecipientCreateRequest": DocumentRecipientCreateRequest,
     "DocumentRecipientEditRequest": DocumentRecipientEditRequest,
+    "DocumentRecipientGroupEditMember": DocumentRecipientGroupEditMember,
+    "DocumentRecipientGroupEditRequest": DocumentRecipientGroupEditRequest,
     "DocumentRecipientResponse": DocumentRecipientResponse,
+    "DocumentRecipientUpdateRequest": DocumentRecipientUpdateRequest,
     "DocumentRevertToDraftResponse": DocumentRevertToDraftResponse,
-    "DocumentSendManualReminder200Response": DocumentSendManualReminder200Response,
-    "DocumentSendManualReminder200ResponseResultInner": DocumentSendManualReminder200ResponseResultInner,
-    "DocumentSendManualReminder200ResponseResultInnerEmail": DocumentSendManualReminder200ResponseResultInnerEmail,
-    "DocumentSendManualReminder200ResponseResultInnerEmailCustomization": DocumentSendManualReminder200ResponseResultInnerEmailCustomization,
-    "DocumentSendManualReminder200ResponseResultInnerSms": DocumentSendManualReminder200ResponseResultInnerSms,
-    "DocumentSendManualReminder409Response": DocumentSendManualReminder409Response,
+    "DocumentSearchAIError": DocumentSearchAIError,
+    "DocumentSearchAppliedFilter": DocumentSearchAppliedFilter,
+    "DocumentSearchClmMetadata": DocumentSearchClmMetadata,
+    "DocumentSearchDocumentType": DocumentSearchDocumentType,
+    "DocumentSearchEffectivePermissions": DocumentSearchEffectivePermissions,
+    "DocumentSearchExtraFields": DocumentSearchExtraFields,
+    "DocumentSearchGrandTotal": DocumentSearchGrandTotal,
+    "DocumentSearchParentTemplate": DocumentSearchParentTemplate,
+    "DocumentSearchPathEntry": DocumentSearchPathEntry,
+    "DocumentSearchRecipient": DocumentSearchRecipient,
+    "DocumentSearchResponse": DocumentSearchResponse,
+    "DocumentSearchResult": DocumentSearchResult,
+    "DocumentSearchResultFolder": DocumentSearchResultFolder,
+    "DocumentSearchResultOwner": DocumentSearchResultOwner,
+    "DocumentSearchSuggestion": DocumentSearchSuggestion,
+    "DocumentSendManualReminderConflict": DocumentSendManualReminderConflict,
     "DocumentSendManualReminderRequest": DocumentSendManualReminderRequest,
-    "DocumentSendManualReminderRequestRemindersInner": DocumentSendManualReminderRequestRemindersInner,
-    "DocumentSendManualReminderRequestRemindersInnerEmailCustomization": DocumentSendManualReminderRequestRemindersInnerEmailCustomization,
+    "DocumentSendManualReminderResponse": DocumentSendManualReminderResponse,
+    "DocumentSendRecipient": DocumentSendRecipient,
     "DocumentSendRequest": DocumentSendRequest,
     "DocumentSendRequestForwardingSettings": DocumentSendRequestForwardingSettings,
     "DocumentSendRequestSelectedApprovers": DocumentSendRequestSelectedApprovers,
-    "DocumentSendRequestSelectedApproversStepsInner": DocumentSendRequestSelectedApproversStepsInner,
-    "DocumentSendRequestSelectedApproversStepsInnerGroup": DocumentSendRequestSelectedApproversStepsInnerGroup,
-    "DocumentSendRequestSelectedApproversStepsInnerGroupAssigneesInner": DocumentSendRequestSelectedApproversStepsInnerGroupAssigneesInner,
     "DocumentSendRequestSender": DocumentSendRequestSender,
     "DocumentSendResponse": DocumentSendResponse,
-    "DocumentSendResponseRecipientsInner": DocumentSendResponseRecipientsInner,
+    "DocumentSendSelectedApproverAssignee": DocumentSendSelectedApproverAssignee,
+    "DocumentSendSelectedApproverStep": DocumentSendSelectedApproverStep,
+    "DocumentSendSelectedApproverStepGroup": DocumentSendSelectedApproverStepGroup,
     "DocumentSettingsResponse": DocumentSettingsResponse,
-    "DocumentStatusChangeRequest": DocumentStatusChangeRequest,
+    "DocumentSettingsUpdateRequest": DocumentSettingsUpdateRequest,
     "DocumentStatusResponse": DocumentStatusResponse,
+    "DocumentStatusUpdateRequest": DocumentStatusUpdateRequest,
+    "DocumentSummaryResponse": DocumentSummaryResponse,
+    "DocumentTextBlock": DocumentTextBlock,
     "DocumentTransferAllOwnershipRequest": DocumentTransferAllOwnershipRequest,
     "DocumentTransferOwnershipRequest": DocumentTransferOwnershipRequest,
     "DocumentUpdateRequest": DocumentUpdateRequest,
     "DocumentUpdateRequestFieldValue": DocumentUpdateRequestFieldValue,
-    "DocumentUpdateRequestImagesInner": DocumentUpdateRequestImagesInner,
-    "DocumentUpdateRequestTextsInner": DocumentUpdateRequestTextsInner,
-    "DocumentUpdateRequestTokensInner": DocumentUpdateRequestTokensInner,
+    "DocumentsBulkDeleteRequestItem": DocumentsBulkDeleteRequestItem,
+    "DocumentsBulkDeleteResponse": DocumentsBulkDeleteResponse,
     "DocumentsFolderCreateRequest": DocumentsFolderCreateRequest,
     "DocumentsFolderCreateResponse": DocumentsFolderCreateResponse,
+    "DocumentsFolderListItem": DocumentsFolderListItem,
     "DocumentsFolderListResponse": DocumentsFolderListResponse,
-    "DocumentsFolderListResponseResultsInner": DocumentsFolderListResponseResultsInner,
-    "DocumentsFolderRenameRequest": DocumentsFolderRenameRequest,
-    "DocumentsFolderRenameResponse": DocumentsFolderRenameResponse,
+    "DocumentsFolderUpdateRequest": DocumentsFolderUpdateRequest,
+    "DocumentsFolderUpdateResponse": DocumentsFolderUpdateResponse,
     "DocxExportTaskResponse": DocxExportTaskResponse,
-    "DocxExportTaskResponseAllOfDocxItems": DocxExportTaskResponseAllOfDocxItems,
-    "Dropdown": Dropdown,
+    "DocxExportTaskResponseDocxItem": DocxExportTaskResponseDocxItem,
+    "DsvNamedItem": DsvNamedItem,
+    "DsvNamedItemCreate": DsvNamedItemCreate,
+    "DsvNamedItemsCreateRequest": DsvNamedItemsCreateRequest,
+    "DsvNamedItemsCreateResponse": DsvNamedItemsCreateResponse,
     "EditingSessionRequest": EditingSessionRequest,
+    "EditingSessionResponseBase": EditingSessionResponseBase,
+    "ErrorDetail": ErrorDetail,
     "Field": Field,
+    "FieldBase": FieldBase,
+    "FieldBaseAssignedTo": FieldBaseAssignedTo,
+    "FieldCheckbox": FieldCheckbox,
+    "FieldCollectFile": FieldCollectFile,
+    "FieldCollectFileValue": FieldCollectFileValue,
+    "FieldDate": FieldDate,
+    "FieldDropdown": FieldDropdown,
+    "FieldInitials": FieldInitials,
+    "FieldPayment": FieldPayment,
+    "FieldRadioButtons": FieldRadioButtons,
+    "FieldSignature": FieldSignature,
+    "FieldStamp": FieldStamp,
+    "FieldText": FieldText,
+    "FormListItem": FormListItem,
     "FormListResponse": FormListResponse,
-    "FormListResponseResultsInner": FormListResponseResultsInner,
-    "Initials": Initials,
+    "IdentityBase": IdentityBase,
     "LinkedObjectChild": LinkedObjectChild,
     "LinkedObjectCreateRequest": LinkedObjectCreateRequest,
     "LinkedObjectCreateResponse": LinkedObjectCreateResponse,
+    "LinkedObjectDocumentItem": LinkedObjectDocumentItem,
     "LinkedObjectListResponse": LinkedObjectListResponse,
-    "ListCatalogItemsSearchResponse": ListCatalogItemsSearchResponse,
-    "ListDocumentFieldsResponse": ListDocumentFieldsResponse,
-    "ListDocuments400Response": ListDocuments400Response,
-    "ListDocuments401Response": ListDocuments401Response,
-    "ListDocuments403Response": ListDocuments403Response,
-    "ListDocuments403ResponseLinksInner": ListDocuments403ResponseLinksInner,
-    "ListDocuments429Response": ListDocuments429Response,
-    "ListDocumentsByLinkedObjectsResponseInner": ListDocumentsByLinkedObjectsResponseInner,
-    "ListLogsV2400Response": ListLogsV2400Response,
-    "ListLogsV2400ResponseDetailsInner": ListLogsV2400ResponseDetailsInner,
-    "ListLogsV2401Response": ListLogsV2401Response,
-    "ListLogsV2429Response": ListLogsV2429Response,
-    "ListNotaries403Response": ListNotaries403Response,
-    "ListNotariesResponse": ListNotariesResponse,
-    "ListNotariesResponseResultsInner": ListNotariesResponseResultsInner,
-    "ListSmsOptOutChangelogResponse": ListSmsOptOutChangelogResponse,
-    "ListSmsOptOutChangelogResponseResultsInner": ListSmsOptOutChangelogResponseResultsInner,
-    "ListUsersResponse": ListUsersResponse,
-    "ListUsersResponseResultsInner": ListUsersResponseResultsInner,
-    "ListUsersResponseResultsInnerWorkspacesInner": ListUsersResponseResultsInnerWorkspacesInner,
-    "ListWorkspacesResponse": ListWorkspacesResponse,
-    "ListWorkspacesResponseResultsInner": ListWorkspacesResponseResultsInner,
+    "LinkedObjectRefreshError": LinkedObjectRefreshErrorClass,
+    "LinkedObjectRefreshIntegrationError": LinkedObjectRefreshIntegrationError,
+    "LinkedObjectRefreshIntegrationErrorItem": LinkedObjectRefreshIntegrationErrorItem,
+    "LinkedObjectRefreshRequestError": LinkedObjectRefreshRequestError,
+    "LinkedObjectRefreshRequestErrorDetail": LinkedObjectRefreshRequestErrorDetailClass,
+    "MemberCreateRequest": MemberCreateRequest,
+    "MemberCreateResponse": MemberCreateResponse,
     "MemberDetailsResponse": MemberDetailsResponse,
     "MemberListResponse": MemberListResponse,
-    "ModelDate": ModelDate,
+    "MemberNotFoundError": MemberNotFoundError,
+    "MemberRemoveError": MemberRemoveError,
+    "MemberRequestError": MemberRequestError,
+    "MemberRoleUpdateError": MemberRoleUpdateError,
+    "MemberRoleUpdateErrorDetail": MemberRoleUpdateErrorDetailClass,
+    "MemberRoleUpdateRequest": MemberRoleUpdateRequest,
+    "MemberRoleUpdateResponse": MemberRoleUpdateResponse,
+    "MemberTokenCreateRequest": MemberTokenCreateRequest,
+    "MemberTokenCreateResponse": MemberTokenCreateResponse,
+    "NotFoundError": NotFoundError,
+    "NotarizationCreateInvitee": NotarizationCreateInvitee,
+    "NotarizationCreateRequest": NotarizationCreateRequest,
+    "NotarizationCreateRequestInvitation": NotarizationCreateRequestInvitation,
+    "NotarizationCreateRequestNotary": NotarizationCreateRequestNotary,
+    "NotarizationCreateResponse": NotarizationCreateResponse,
+    "NotarizationCreateResponseCreatedBy": NotarizationCreateResponseCreatedBy,
+    "NotarizationCreateResponseInvitee": NotarizationCreateResponseInvitee,
     "NotarizationRequestDetailsResponse": NotarizationRequestDetailsResponse,
     "NotarizationRequestDetailsResponseCreatedBy": NotarizationRequestDetailsResponseCreatedBy,
-    "NotarizationRequestDetailsResponseInviteesInner": NotarizationRequestDetailsResponseInviteesInner,
     "NotarizationRequestDetailsResponseRecording": NotarizationRequestDetailsResponseRecording,
-    "NotarizationRequestDetailsResponseSignedDocumentsInner": NotarizationRequestDetailsResponseSignedDocumentsInner,
+    "NotarizationRequestInvitee": NotarizationRequestInvitee,
+    "NotarizationRequestListItem": NotarizationRequestListItem,
+    "NotarizationRequestListResponse": NotarizationRequestListResponse,
+    "NotarizationSignedDocument": NotarizationSignedDocument,
+    "NotaryListItem": NotaryListItem,
+    "NotaryListResponse": NotaryListResponse,
+    "OAuth2AccessTokenError": OAuth2AccessTokenError,
     "OAuth2AccessTokenResponse": OAuth2AccessTokenResponse,
-    "Payment": Payment,
+    "PermissionError": PermissionError,
+    "PermissionErrorDetail": PermissionErrorDetailClass,
     "PricingResponse": PricingResponse,
     "PricingTableRequest": PricingTableRequest,
+    "PricingTableRequestRow": PricingTableRequestRow,
+    "PricingTableRequestRowData": PricingTableRequestRowData,
+    "PricingTableRequestRowImage": PricingTableRequestRowImage,
     "PricingTableRequestRowOptions": PricingTableRequestRowOptions,
-    "PricingTableRequestSectionsInner": PricingTableRequestSectionsInner,
-    "PricingTableRequestSectionsInnerRowsInner": PricingTableRequestSectionsInnerRowsInner,
+    "PricingTableRequestRowTier": PricingTableRequestRowTier,
+    "PricingTableRequestSection": PricingTableRequestSection,
     "PricingTableResponse": PricingTableResponse,
-    "PricingTableResponseItemsInner": PricingTableResponseItemsInner,
-    "PricingTableResponseItemsInnerDiscount": PricingTableResponseItemsInnerDiscount,
-    "PricingTableResponseItemsInnerOptions": PricingTableResponseItemsInnerOptions,
+    "PricingTableResponseItem": PricingTableResponseItem,
+    "PricingTableResponseItemDiscount": PricingTableResponseItemDiscount,
+    "PricingTableResponseItemOptions": PricingTableResponseItemOptions,
     "PricingTableResponseSummary": PricingTableResponseSummary,
+    "PrivacySettings": PrivacySettings,
+    "PrivacySettingsUpdateRequest": PrivacySettingsUpdateRequest,
     "ProductCatalogCatalogCustomBundleItem": ProductCatalogCatalogCustomBundleItem,
     "ProductCatalogCatalogItemInBundle": ProductCatalogCatalogItemInBundle,
     "ProductCatalogCustomBundleItemNoId": ProductCatalogCustomBundleItemNoId,
     "ProductCatalogCustomCatalogItemInBundle": ProductCatalogCustomCatalogItemInBundle,
-    "ProductCatalogItemPatchRequest": ProductCatalogItemPatchRequest,
-    "ProductCatalogItemPatchRequestBundleItemsInner": ProductCatalogItemPatchRequestBundleItemsInner,
-    "ProductCatalogItemPatchRequestBundleItemsInnerItemOrUuid": ProductCatalogItemPatchRequestBundleItemsInnerItemOrUuidClass,
-    "ProductCatalogItemPatchRequestProductVariant": ProductCatalogItemPatchRequestProductVariant,
+    "ProductCatalogItemCustomField": ProductCatalogItemCustomField,
+    "ProductCatalogItemImage": ProductCatalogItemImage,
     "ProductCatalogItemPriceConfiguration": ProductCatalogItemPriceConfiguration,
+    "ProductCatalogItemPriceConfigurationResponse": ProductCatalogItemPriceConfigurationResponse,
     "ProductCatalogItemPriceTier": ProductCatalogItemPriceTier,
     "ProductCatalogItemRequest": ProductCatalogItemRequest,
-    "ProductCatalogItemRequestBundleItemsInner": ProductCatalogItemRequestBundleItemsInner,
-    "ProductCatalogItemRequestBundleItemsInnerItemOrUuid": ProductCatalogItemRequestBundleItemsInnerItemOrUuidClass,
-    "ProductCatalogItemRequestCustomFieldsInner": ProductCatalogItemRequestCustomFieldsInner,
-    "ProductCatalogItemRequestImagesInner": ProductCatalogItemRequestImagesInner,
+    "ProductCatalogItemRequestBundleItem": ProductCatalogItemRequestBundleItem,
+    "ProductCatalogItemRequestBundleItemItemOrUuid": ProductCatalogItemRequestBundleItemItemOrUuidClass,
     "ProductCatalogItemResponse": ProductCatalogItemResponse,
-    "ProductCatalogItemResponseBundleItemsInner": ProductCatalogItemResponseBundleItemsInner,
-    "ProductCatalogItemResponseBundleItemsInnerItem": ProductCatalogItemResponseBundleItemsInnerItem,
-    "ProductCatalogItemResponseDefaultPriceConfiguration": ProductCatalogItemResponseDefaultPriceConfiguration,
-    "ProductCatalogItemResponseVariantsInner": ProductCatalogItemResponseVariantsInner,
-    "ProductCatalogSearchCatalogItemResponse": ProductCatalogSearchCatalogItemResponse,
-    "ProductCatalogSearchCatalogItemResponseCustomFieldsInner": ProductCatalogSearchCatalogItemResponseCustomFieldsInner,
-    "ProductCatalogSearchCatalogItemResponseImagesInner": ProductCatalogSearchCatalogItemResponseImagesInner,
-    "ProductCatalogSearchCatalogItemResponseTiersInner": ProductCatalogSearchCatalogItemResponseTiersInner,
+    "ProductCatalogItemResponseBundleItem": ProductCatalogItemResponseBundleItem,
+    "ProductCatalogItemResponseBundleItemItem": ProductCatalogItemResponseBundleItemItem,
+    "ProductCatalogItemSearchListItem": ProductCatalogItemSearchListItem,
+    "ProductCatalogItemSearchListResponse": ProductCatalogItemSearchListResponse,
+    "ProductCatalogItemUpdateBundleItem": ProductCatalogItemUpdateBundleItem,
+    "ProductCatalogItemUpdateBundleItemItemOrUuid": ProductCatalogItemUpdateBundleItemItemOrUuidClass,
+    "ProductCatalogItemUpdateRequest": ProductCatalogItemUpdateRequest,
+    "ProductCatalogItemUpdateRequestProductVariant": ProductCatalogItemUpdateRequestProductVariant,
+    "ProductCatalogItemVariant": ProductCatalogItemVariant,
+    "QuoteColumnOption": QuoteColumnOption,
     "QuoteResponse": QuoteResponse,
-    "QuoteResponseMergeRulesInner": QuoteResponseMergeRulesInner,
-    "QuoteResponseMergeRulesInnerAction": QuoteResponseMergeRulesInnerAction,
-    "QuoteResponseMergeRulesInnerCondition": QuoteResponseMergeRulesInnerCondition,
-    "QuoteResponseMergeRulesInnerConditionComparisonInner": QuoteResponseMergeRulesInnerConditionComparisonInner,
+    "QuoteResponseMergeRule": QuoteResponseMergeRule,
+    "QuoteResponseMergeRuleAction": QuoteResponseMergeRuleAction,
+    "QuoteResponseMergeRuleComparison": QuoteResponseMergeRuleComparison,
+    "QuoteResponseMergeRuleCondition": QuoteResponseMergeRuleCondition,
+    "QuoteResponseRecurringSubtotal": QuoteResponseRecurringSubtotal,
+    "QuoteResponseSection": QuoteResponseSection,
     "QuoteResponseSectionColumn": QuoteResponseSectionColumn,
     "QuoteResponseSectionItem": QuoteResponseSectionItem,
+    "QuoteResponseSectionItemDiscountsValue": QuoteResponseSectionItemDiscountsValue,
     "QuoteResponseSectionItemOptions": QuoteResponseSectionItemOptions,
     "QuoteResponseSectionSummary": QuoteResponseSectionSummary,
-    "QuoteResponseSectionsInner": QuoteResponseSectionsInner,
     "QuoteResponseSettings": QuoteResponseSettings,
     "QuoteResponseSummary": QuoteResponseSummary,
-    "QuoteResponseSummaryDiscountsValue": QuoteResponseSummaryDiscountsValue,
-    "QuoteResponseSummaryRecurringSubtotalInner": QuoteResponseSummaryRecurringSubtotalInner,
     "QuoteSectionSettings": QuoteSectionSettings,
     "QuoteUpdateRequest": QuoteUpdateRequest,
+    "QuoteUpdateRequestPriceTier": QuoteUpdateRequestPriceTier,
     "QuoteUpdateRequestSettings": QuoteUpdateRequestSettings,
     "QuoteUpdateRequestSummary": QuoteUpdateRequestSummary,
     "QuoteUpdateRequestSummaryDiscountsValue": QuoteUpdateRequestSummaryDiscountsValue,
-    "RadioButtons": RadioButtons,
+    "QuotesBatchUpdateItem": QuotesBatchUpdateItem,
+    "QuotesBatchUpdateRequest": QuotesBatchUpdateRequest,
+    "QuotesBatchUpdateResponse": QuotesBatchUpdateResponse,
+    "QuotesBatchUpdateResult": QuotesBatchUpdateResultClass,
+    "QuotesBatchUpdateResultBase": QuotesBatchUpdateResultBase,
+    "QuotesBatchUpdateResultInternalError": QuotesBatchUpdateResultInternalError,
+    "QuotesBatchUpdateResultNotFound": QuotesBatchUpdateResultNotFound,
+    "QuotesBatchUpdateResultNotInDocument": QuotesBatchUpdateResultNotInDocument,
+    "QuotesBatchUpdateResultOk": QuotesBatchUpdateResultOk,
+    "QuotesBatchUpdateResultValidationError": QuotesBatchUpdateResultValidationError,
     "RecipientAssignedTo": RecipientAssignedTo,
     "RecipientAssignmentDetails": RecipientAssignmentDetails,
     "RecipientDeliveryMethods": RecipientDeliveryMethods,
@@ -1090,74 +1399,106 @@ let typeMap: {[index: string]: any} = {
     "RecipientRedirect": RecipientRedirect,
     "RecipientRedirectSettings": RecipientRedirectSettings,
     "RecipientVerificationSettings": RecipientVerificationSettings,
+    "RecipientVerificationSettingsEmailOtpVerification": RecipientVerificationSettingsEmailOtpVerification,
     "RecipientVerificationSettingsIdVerification": RecipientVerificationSettingsIdVerification,
     "RecipientVerificationSettingsKbaVerification": RecipientVerificationSettingsKbaVerification,
     "RecipientVerificationSettingsPasscodeVerification": RecipientVerificationSettingsPasscodeVerification,
     "RecipientVerificationSettingsPhoneVerification": RecipientVerificationSettingsPhoneVerification,
+    "RecipientVerificationSettingsResponse": RecipientVerificationSettingsResponse,
     "RecipientsGroupAssignedTo": RecipientsGroupAssignedTo,
-    "RecipientsGroupAssignedToAllOfMembers": RecipientsGroupAssignedToAllOfMembers,
-    "RemoveMember400Response": RemoveMember400Response,
-    "RemoveMember404Response": RemoveMember404Response,
+    "RecipientsGroupAssignedToMember": RecipientsGroupAssignedToMember,
+    "RequestError": RequestError,
+    "RequestTooLargeError": RequestTooLargeError,
+    "ResourceLink": ResourceLink,
     "SectionInfoResponse": SectionInfoResponse,
-    "Signature": Signature,
-    "Stamp": Stamp,
-    "StatusDocument404Response": StatusDocument404Response,
-    "StatusDocumentAutoReminder400Response": StatusDocumentAutoReminder400Response,
+    "SmsOptOutChangelogListItem": SmsOptOutChangelogListItem,
+    "SmsOptOutChangelogListResponse": SmsOptOutChangelogListResponse,
+    "SourceFileUrl": SourceFileUrl,
+    "TableBlockSummary": TableBlockSummary,
     "TableCell": TableCell,
     "TableRequest": TableRequest,
     "TableRequestData": TableRequestData,
-    "TableRequestDataSectionsInner": TableRequestDataSectionsInner,
+    "TableRequestSection": TableRequestSection,
+    "TemplateCreateFromUrlRequest": TemplateCreateFromUrlRequest,
+    "TemplateCreateRequest": TemplateCreateRequest,
+    "TemplateCreateRequestOwner": TemplateCreateRequestOwner,
     "TemplateCreateResponse": TemplateCreateResponse,
+    "TemplateDetailsContentPlaceholder": TemplateDetailsContentPlaceholder,
+    "TemplateDetailsImage": TemplateDetailsImage,
+    "TemplateDetailsPreassignedMember": TemplateDetailsPreassignedMember,
     "TemplateDetailsResponse": TemplateDetailsResponse,
-    "TemplateDetailsResponseContentPlaceholdersInner": TemplateDetailsResponseContentPlaceholdersInner,
-    "TemplateDetailsResponseImagesInner": TemplateDetailsResponseImagesInner,
-    "TemplateDetailsResponseRolesInner": TemplateDetailsResponseRolesInner,
-    "TemplateDetailsResponseRolesInnerPreassignedPerson": TemplateDetailsResponseRolesInnerPreassignedPerson,
-    "TemplateDetailsResponseRolesInnerPreassignedPersonMembersInner": TemplateDetailsResponseRolesInnerPreassignedPersonMembersInner,
-    "TemplateDetailsResponseTokensInner": TemplateDetailsResponseTokensInner,
+    "TemplateDetailsResponseCreatedBy": TemplateDetailsResponseCreatedBy,
+    "TemplateDetailsRole": TemplateDetailsRole,
+    "TemplateDetailsRolePreassignedPerson": TemplateDetailsRolePreassignedPerson,
+    "TemplateDuplicateRequest": TemplateDuplicateRequest,
+    "TemplateDuplicateResponse": TemplateDuplicateResponse,
+    "TemplateDuplicateResponseMeta": TemplateDuplicateResponseMeta,
+    "TemplateEditingSessionCreateResponse": TemplateEditingSessionCreateResponse,
     "TemplateListResponse": TemplateListResponse,
+    "TemplateRoleUpdateItem": TemplateRoleUpdateItem,
     "TemplateSettingsResponse": TemplateSettingsResponse,
+    "TemplateSettingsUpdateRequest": TemplateSettingsUpdateRequest,
+    "TemplateSharesRequest": TemplateSharesRequest,
+    "TemplateSharesResponse": TemplateSharesResponse,
     "TemplateStatusResponse": TemplateStatusResponse,
     "TemplateUpdateRequest": TemplateUpdateRequest,
     "TemplatesFolderCreateRequest": TemplatesFolderCreateRequest,
     "TemplatesFolderCreateResponse": TemplatesFolderCreateResponse,
+    "TemplatesFolderListItem": TemplatesFolderListItem,
     "TemplatesFolderListResponse": TemplatesFolderListResponse,
-    "TemplatesFolderListResponseResultsInner": TemplatesFolderListResponseResultsInner,
-    "TemplatesFolderRenameRequest": TemplatesFolderRenameRequest,
-    "TemplatesFolderRenameResponse": TemplatesFolderRenameResponse,
-    "Text": Text,
-    "UpdateDocument400Response": UpdateDocument400Response,
-    "UpdateDocumentActor": UpdateDocumentActor,
-    "UpdateDocumentAutoRemindersRequest": UpdateDocumentAutoRemindersRequest,
-    "UpdateDocumentAutoRemindersResponse": UpdateDocumentAutoRemindersResponse,
+    "TemplatesFolderUpdateRequest": TemplatesFolderUpdateRequest,
+    "TemplatesFolderUpdateResponse": TemplatesFolderUpdateResponse,
+    "Token": Token,
+    "TokenValue": TokenValue,
+    "TooManyRequestsError": TooManyRequestsError,
+    "UpdateDocumentActor": UpdateDocumentActorClass,
     "UpdateDocumentRecipient": UpdateDocumentRecipient,
     "UpdateDocumentRecipientGroup": UpdateDocumentRecipientGroup,
-    "UpdateDocumentSettingsRequest": UpdateDocumentSettingsRequest,
     "UpdateIntegrationQuoteSection": UpdateIntegrationQuoteSection,
+    "UpdateIntegrationQuoteSectionColumn": UpdateIntegrationQuoteSectionColumn,
     "UpdateIntegrationQuoteSectionItem": UpdateIntegrationQuoteSectionItem,
     "UpdateIntegrationQuoteSectionItemOptions": UpdateIntegrationQuoteSectionItemOptions,
     "UpdateIntegrationQuoteSectionItemPriceSettings": UpdateIntegrationQuoteSectionItemPriceSettings,
-    "UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner": UpdateIntegrationQuoteSectionItemPriceSettingsTiersInner,
     "UpdateIntegrationQuoteSectionSettings": UpdateIntegrationQuoteSectionSettings,
-    "UpdateTemplateSettingsRequest": UpdateTemplateSettingsRequest,
     "UploadSectionBase": UploadSectionBase,
+    "UploadSectionByFileBase": UploadSectionByFileBase,
+    "UploadSectionByFileRequest": UploadSectionByFileRequest,
     "UploadSectionByTemplateRequest": UploadSectionByTemplateRequest,
-    "UploadSectionByTemplateRequestAllOfContentLibraryItems": UploadSectionByTemplateRequestAllOfContentLibraryItems,
-    "UploadSectionByTemplateRequestAllOfContentPlaceholders": UploadSectionByTemplateRequestAllOfContentPlaceholders,
+    "UploadSectionContentLibraryItem": UploadSectionContentLibraryItem,
+    "UploadSectionContentPlaceholder": UploadSectionContentPlaceholder,
+    "UploadSectionListItem": UploadSectionListItem,
     "UploadSectionListResponse": UploadSectionListResponse,
-    "UploadSectionListResponseResultsInner": UploadSectionListResponseResultsInner,
     "UploadSectionRequest": UploadSectionRequestClass,
-    "UploadSectionRequestOneOf": UploadSectionRequestOneOf,
     "UploadSectionResponse": UploadSectionResponse,
     "UploadSectionStatusResponse": UploadSectionStatusResponse,
+    "UserCreateRequest": UserCreateRequest,
+    "UserCreateRequestUser": UserCreateRequestUser,
+    "UserCreateResponse": UserCreateResponse,
+    "UserCreateResponseWorkspace": UserCreateResponseWorkspace,
+    "UserCreateWorkspace": UserCreateWorkspace,
+    "UserDetailsResponse": UserDetailsResponse,
+    "UserListItem": UserListItem,
+    "UserListItemWorkspace": UserListItemWorkspace,
+    "UserListResponse": UserListResponse,
+    "UserRequestError": UserRequestError,
+    "UserWorkspaceMembership": UserWorkspaceMembership,
+    "ValidationError": ValidationError,
     "WebhookEventDetailsResponse": WebhookEventDetailsResponse,
     "WebhookEventItemResponse": WebhookEventItemResponse,
     "WebhookEventPageResponse": WebhookEventPageResponse,
     "WebhookSubscriptionCreateRequest": WebhookSubscriptionCreateRequest,
     "WebhookSubscriptionItemResponse": WebhookSubscriptionItemResponse,
     "WebhookSubscriptionListResponse": WebhookSubscriptionListResponse,
-    "WebhookSubscriptionPatchRequest": WebhookSubscriptionPatchRequest,
     "WebhookSubscriptionSharedKeyResponse": WebhookSubscriptionSharedKeyResponse,
+    "WebhookSubscriptionUpdateRequest": WebhookSubscriptionUpdateRequest,
+    "WorkspaceBranding": WorkspaceBranding,
+    "WorkspaceCreateRequest": WorkspaceCreateRequest,
+    "WorkspaceCreateRequestSettings": WorkspaceCreateRequestSettings,
+    "WorkspaceCreateResponse": WorkspaceCreateResponse,
+    "WorkspaceListItem": WorkspaceListItem,
+    "WorkspaceListResponse": WorkspaceListResponse,
+    "WorkspaceUpdateRequest": WorkspaceUpdateRequest,
+    "WorkspaceUpdateResponse": WorkspaceUpdateResponse,
 }
 
 type MimeTypeDescriptor = {
@@ -1288,16 +1629,13 @@ export class ObjectSerializer {
             }
             return transformedData;
         } else if (type === "Date") {
-            if (!(data instanceof Date)) {
-                return data;
-            }
             if (format == "date") {
                 let month = data.getMonth()+1
-                let monthStr = month < 10 ? "0" + month.toString() : month.toString()
+                month = month < 10 ? "0" + month.toString() : month.toString()
                 let day = data.getDate();
-                let dayStr = day < 10 ? "0" + day.toString() : day.toString();
+                day = day < 10 ? "0" + day.toString() : day.toString();
 
-                return data.getFullYear() + "-" + monthStr + "-" + dayStr;
+                return data.getFullYear() + "-" + month + "-" + day;
             } else {
                 return data.toISOString();
             }
@@ -1313,8 +1651,8 @@ export class ObjectSerializer {
             type = this.findCorrectType(data, type);
 
             // get the map for the correct type.
-            // PandaDoc fix: DocumentCreateRequest oneOf union (delegates type resolution to runtime helper)
-            type = resolveTypeForAttributeMap(type, data);
+            // PandaDoc fix: resolve undiscriminated oneOf/anyOf unions via runtime helper
+            type = resolveTypeForAttributeMap(type, data, typeMap, "serialize");
             const ctor: any = (typeMap as any)[type];
             if (!ctor || typeof ctor.getAttributeTypeMap !== "function") {
                 return data;
@@ -1323,6 +1661,15 @@ export class ObjectSerializer {
             let instance: {[index: string]: any} = {};
             for (let attributeType of attributeTypes) {
                 instance[attributeType.baseName] = ObjectSerializer.serialize(data[attributeType.name], attributeType.type, attributeType.format);
+            }
+            // PandaDoc fix: preserve additionalProperties on models with open schemas
+            if (ctor.additionalProperties && data && typeof data === "object") {
+                const knownNames = new Set(attributeTypes.map((a: any) => a.name));
+                for (const key of Object.keys(data)) {
+                    if (!knownNames.has(key) && data[key] !== undefined) {
+                        instance[key] = data[key];
+                    }
+                }
             }
             return instance;
         }
@@ -1369,12 +1716,27 @@ export class ObjectSerializer {
             if (!typeMap[type]) { // dont know the type
                 return data;
             }
-            let instance = new typeMap[type]();
-            let attributeTypes = typeMap[type].getAttributeTypeMap();
+            // PandaDoc fix: resolve undiscriminated oneOf/anyOf unions via runtime helper
+            type = resolveTypeForAttributeMap(type, data, typeMap, "deserialize");
+            const ctor: any = (typeMap as any)[type];
+            if (!ctor || typeof ctor.getAttributeTypeMap !== "function") {
+                return data;
+            }
+            let instance = new ctor();
+            let attributeTypes = ctor.getAttributeTypeMap();
             for (let attributeType of attributeTypes) {
                 let value = ObjectSerializer.deserialize(data[attributeType.baseName], attributeType.type, attributeType.format);
                 if (value !== undefined) {
                     instance[attributeType.name] = value;
+                }
+            }
+            // PandaDoc fix: preserve additionalProperties on models with open schemas
+            if (ctor.additionalProperties && data && typeof data === "object") {
+                const knownBaseNames = new Set(attributeTypes.map((a: any) => a.baseName));
+                for (const key of Object.keys(data)) {
+                    if (!knownBaseNames.has(key) && data[key] !== undefined) {
+                        instance[key] = data[key];
+                    }
                 }
             }
             return instance;

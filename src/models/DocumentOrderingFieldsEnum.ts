@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Field used to sort a documents list. Prefix the field with `-` to sort in descending order. 
+*/
 export enum DocumentOrderingFieldsEnum {
     Name = 'name',
     DateCreated = 'date_created',

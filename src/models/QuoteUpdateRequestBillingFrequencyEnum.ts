@@ -9,10 +9,13 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* How often a recurring item is billed. Together with `contract_term` it defines the length of the billing period. 
+*/
 export enum QuoteUpdateRequestBillingFrequencyEnum {
     Weekly = 'weekly',
     Monthly = 'monthly',
     Annually = 'annually',
     Quarterly = 'quarterly',
-    Semiannualy = 'semiannualy'
+    Semiannually = 'semiannually'
 }

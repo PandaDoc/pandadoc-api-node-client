@@ -4,12 +4,12 @@ All URIs are relative to *https://api.pandadoc.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createDocumentAttachment**](DocumentAttachmentsApi.md#createDocumentAttachment) | **POST** /public/v1/documents/{id}/attachments | Create Document Attachment
-[**createDocumentAttachmentFromFileUpload**](DocumentAttachmentsApi.md#createDocumentAttachmentFromFileUpload) | **POST** /public/v1/documents/{id}/attachments?upload | Create Document Attachment From Upload
-[**deleteDocumentAttachment**](DocumentAttachmentsApi.md#deleteDocumentAttachment) | **DELETE** /public/v1/documents/{id}/attachments/{attachment_id} | Delete Document Attachment
-[**detailsDocumentAttachment**](DocumentAttachmentsApi.md#detailsDocumentAttachment) | **GET** /public/v1/documents/{id}/attachments/{attachment_id} | Document Attachment Details
-[**downloadDocumentAttachment**](DocumentAttachmentsApi.md#downloadDocumentAttachment) | **GET** /public/v1/documents/{id}/attachments/{attachment_id}/download | Download Document Attachment
-[**listDocumentAttachments**](DocumentAttachmentsApi.md#listDocumentAttachments) | **GET** /public/v1/documents/{id}/attachments | List Document Attachments
+[**createDocumentAttachment**](DocumentAttachmentsApi.md#createDocumentAttachment) | **POST** /public/v1/documents/{document_id}/attachments | Create Document Attachment
+[**createDocumentAttachmentFromUpload**](DocumentAttachmentsApi.md#createDocumentAttachmentFromUpload) | **POST** /public/v1/documents/{document_id}/attachments?upload | Create Document Attachment From Upload
+[**deleteDocumentAttachment**](DocumentAttachmentsApi.md#deleteDocumentAttachment) | **DELETE** /public/v1/documents/{document_id}/attachments/{attachment_id} | Delete Document Attachment
+[**detailsDocumentAttachment**](DocumentAttachmentsApi.md#detailsDocumentAttachment) | **GET** /public/v1/documents/{document_id}/attachments/{attachment_id} | Get Document Attachment Details
+[**downloadDocumentAttachment**](DocumentAttachmentsApi.md#downloadDocumentAttachment) | **GET** /public/v1/documents/{document_id}/attachments/{attachment_id}/download | Download Document Attachment
+[**listDocumentAttachments**](DocumentAttachmentsApi.md#listDocumentAttachments) | **GET** /public/v1/documents/{document_id}/attachments | List Document Attachments
 
 
 # **createDocumentAttachment**
@@ -31,9 +31,9 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
 const body:pd_api.DocumentAttachmentsApiCreateDocumentAttachmentRequest = {
-  // string | Document UUID
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // DocumentAttachmentRequest
+  // string | Specify document ID. 
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // DocumentAttachmentRequest | The attachment to create: a publicly accessible `source` URL of the file, plus the `name` it should be stored under in the document. 
   documentAttachmentRequest: null,
 };
 
@@ -47,8 +47,8 @@ apiInstance.createDocumentAttachment(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **documentAttachmentRequest** | **DocumentAttachmentRequest**|  |
- **id** | [**string**] | Document UUID | defaults to undefined
+ **documentAttachmentRequest** | **DocumentAttachmentRequest**| The attachment to create: a publicly accessible &#x60;source&#x60; URL of the file, plus the &#x60;name&#x60; it should be stored under in the document.  |
+ **documentId** | [**string**] | Specify document ID.  | defaults to undefined
 
 
 ### Return type
@@ -72,12 +72,13 @@ Name | Type | Description  | Notes
 **400** | Bad Request |  -  |
 **401** | Authentication error |  -  |
 **404** | Not found |  -  |
+**423** | Document is locked for editing |  -  |
 **429** | Too Many Requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createDocumentAttachmentFromFileUpload**
-> DocumentAttachmentResponse createDocumentAttachmentFromFileUpload()
+# **createDocumentAttachmentFromUpload**
+> DocumentAttachmentResponse createDocumentAttachmentFromUpload()
 
 Creates an attachment for a particular document
 
@@ -94,16 +95,16 @@ const configuration = pd_api.createConfiguration(
 );
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
-const body:pd_api.DocumentAttachmentsApiCreateDocumentAttachmentFromFileUploadRequest = {
-  // string | Document UUID
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
+const body:pd_api.DocumentAttachmentsApiCreateDocumentAttachmentFromUploadRequest = {
+  // string | Specify document ID. 
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
   // HttpFile | Binary file to be attached to a document (optional)
   file: { data: Buffer.from(fs.readFileSync('/path/to/file', 'utf-8')), name: '/path/to/file' },
   // string | Optional name to set for uploaded file (optional)
   name: "Additional agreement",
 };
 
-apiInstance.createDocumentAttachmentFromFileUpload(body).then((data) => {
+apiInstance.createDocumentAttachmentFromUpload(body).then((data) => {
   console.log('API called successfully. Returned data: %o', data);
 }).catch((error) => console.error(error));
 ```
@@ -113,7 +114,7 @@ apiInstance.createDocumentAttachmentFromFileUpload(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Document UUID | defaults to undefined
+ **documentId** | [**string**] | Specify document ID.  | defaults to undefined
  **file** | [**HttpFile**] | Binary file to be attached to a document | (optional) defaults to undefined
  **name** | [**string**] | Optional name to set for uploaded file | (optional) defaults to undefined
 
@@ -139,6 +140,7 @@ Name | Type | Description  | Notes
 **400** | Bad Request |  -  |
 **401** | Authentication error |  -  |
 **404** | Not found |  -  |
+**423** | Document is locked for editing |  -  |
 **429** | Too Many Requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -162,8 +164,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
 const body:pd_api.DocumentAttachmentsApiDeleteDocumentAttachmentRequest = {
-  // string | Document UUID.
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | Specify document ID. 
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
   // string | Attachment UUID.
   attachmentId: "89ce2f49-10fb-4e9b-b5f3-e28be2a5c042",
 };
@@ -178,7 +180,7 @@ apiInstance.deleteDocumentAttachment(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Document UUID. | defaults to undefined
+ **documentId** | [**string**] | Specify document ID.  | defaults to undefined
  **attachmentId** | [**string**] | Attachment UUID. | defaults to undefined
 
 
@@ -202,6 +204,7 @@ Name | Type | Description  | Notes
 **204** | No Content |  -  |
 **401** | Authentication error |  -  |
 **404** | Not found |  -  |
+**423** | Document is locked for editing |  -  |
 **429** | Too Many Requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -225,8 +228,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
 const body:pd_api.DocumentAttachmentsApiDetailsDocumentAttachmentRequest = {
-  // string | Document UUID.
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | Specify document ID. 
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
   // string | Attachment UUID.
   attachmentId: "89ce2f49-10fb-4e9b-b5f3-e28be2a5c042",
 };
@@ -241,7 +244,7 @@ apiInstance.detailsDocumentAttachment(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Document UUID. | defaults to undefined
+ **documentId** | [**string**] | Specify document ID.  | defaults to undefined
  **attachmentId** | [**string**] | Attachment UUID. | defaults to undefined
 
 
@@ -289,8 +292,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
 const body:pd_api.DocumentAttachmentsApiDownloadDocumentAttachmentRequest = {
-  // string | Document UUID.
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | Specify document ID. 
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
   // string | Attachment UUID.
   attachmentId: "89ce2f49-10fb-4e9b-b5f3-e28be2a5c042",
 };
@@ -305,7 +308,7 @@ apiInstance.downloadDocumentAttachment(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Document UUID. | defaults to undefined
+ **documentId** | [**string**] | Specify document ID.  | defaults to undefined
  **attachmentId** | [**string**] | Attachment UUID. | defaults to undefined
 
 
@@ -353,8 +356,8 @@ const configuration = pd_api.createConfiguration(
 const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 
 const body:pd_api.DocumentAttachmentsApiListDocumentAttachmentsRequest = {
-  // string | Document UUID
-  id: "BhVzRcxH9Z2LgfPPGXFUBa",
+  // string | Specify document ID.
+  documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
 };
 
 apiInstance.listDocumentAttachments(body).then((data) => {
@@ -367,7 +370,7 @@ apiInstance.listDocumentAttachments(body).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**string**] | Document UUID | defaults to undefined
+ **documentId** | [**string**] | Specify document ID. | defaults to undefined
 
 
 ### Return type

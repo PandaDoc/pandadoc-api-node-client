@@ -12,15 +12,18 @@ import { RecipientRedirect } from '../models/RecipientRedirect';
 import { RecipientVerificationSettings } from '../models/RecipientVerificationSettings';
 import { HttpFile } from '../http/http';
 
+/**
+* A single recipient of the created document, identified by email or phone number.
+*/
 export class CreateDocumentRecipient {
     /**
     * A recipient\'s role in the document from the template. A recipient will be added in CC if a role parameter is not provided.
     */
-    'role'?: string;
+    'role'?: string | null;
     /**
     * Set a signing order for a recipient. Learn more: https://developers.pandadoc.com/docs/set-signing-order 
     */
-    'signingOrder'?: number;
+    'signingOrder'?: number | null;
     /**
     * A recipient\'s email address.
     */
@@ -32,15 +35,18 @@ export class CreateDocumentRecipient {
     /**
     * A recipient\'s first name. We automatically take the first name from contact data if this field is missed.
     */
-    'firstName'?: string;
+    'firstName'?: string | null;
     /**
     * A recipient\'s last name. We automatically take the last name from contact data if this field is missed.
     */
-    'lastName'?: string;
+    'lastName'?: string | null;
     'deliveryMethods'?: RecipientDeliveryMethods | null;
     'redirect'?: RecipientRedirect;
+    /**
+    * Recipient type. Optional in requests — omitted values default to \"recipient\" (see the create-document examples); always present in responses. 
+    */
     'type'?: CreateDocumentRecipientTypeEnum;
-    'verificationSettings'?: RecipientVerificationSettings | null;
+    'verificationSettings'?: RecipientVerificationSettings;
 
     static readonly discriminator: string | undefined = undefined;
 

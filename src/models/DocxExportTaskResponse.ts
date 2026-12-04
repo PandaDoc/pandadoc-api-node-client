@@ -8,9 +8,12 @@
  */
 
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
-import { DocxExportTaskResponseAllOfDocxItems } from '../models/DocxExportTaskResponseAllOfDocxItems';
+import { DocxExportTaskResponseDocxItem } from '../models/DocxExportTaskResponseDocxItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Status of a DOCX export task, with download links once the export completes.
+*/
 export class DocxExportTaskResponse {
     /**
     * Export task id.
@@ -24,7 +27,7 @@ export class DocxExportTaskResponse {
     /**
     * DOCX files result URLs with their names.
     */
-    'docxItems'?: Array<DocxExportTaskResponseAllOfDocxItems>;
+    'docxItems'?: Array<DocxExportTaskResponseDocxItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -52,7 +55,7 @@ export class DocxExportTaskResponse {
         {
             "name": "docxItems",
             "baseName": "docx_items",
-            "type": "Array<DocxExportTaskResponseAllOfDocxItems>",
+            "type": "Array<DocxExportTaskResponseDocxItem>",
             "format": ""
         }    ];
 

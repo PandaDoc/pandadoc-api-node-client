@@ -10,14 +10,21 @@
 import { UploadSectionStatusEnum } from '../models/UploadSectionStatusEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Current processing state of an asynchronous section upload, together with the section and document identifiers produced by it.
+*/
 export class UploadSectionStatusResponse {
     'uuid'?: string;
     'documentUuid'?: string;
     'status'?: UploadSectionStatusEnum;
     'name'?: string;
-    'sectionsUuids'?: Array<string>;
+    'sectionUuids'?: Array<string>;
     'dateCreated'?: string;
     'dateModified'?: string;
+    /**
+    * Informational note present only while `status` is `document_sections_upload.UPLOADED`, warning that asynchronous processing is still in progress and the section may not exist yet. `null` for all other statuses.
+    */
+    'infoMessage'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -49,8 +56,8 @@ export class UploadSectionStatusResponse {
             "format": ""
         },
         {
-            "name": "sectionsUuids",
-            "baseName": "sections_uuids",
+            "name": "sectionUuids",
+            "baseName": "section_uuids",
             "type": "Array<string>",
             "format": ""
         },
@@ -63,6 +70,12 @@ export class UploadSectionStatusResponse {
         {
             "name": "dateModified",
             "baseName": "date_modified",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "infoMessage",
+            "baseName": "info_message",
             "type": "string",
             "format": ""
         }    ];

@@ -7,15 +7,18 @@
  * Do not edit the class manually.
  */
 
+import { DocumentImageBlock } from '../models/DocumentImageBlock';
+import { DocumentTextBlock } from '../models/DocumentTextBlock';
 import { DocumentUpdateRequestFieldValue } from '../models/DocumentUpdateRequestFieldValue';
-import { DocumentUpdateRequestImagesInner } from '../models/DocumentUpdateRequestImagesInner';
-import { DocumentUpdateRequestTextsInner } from '../models/DocumentUpdateRequestTextsInner';
-import { DocumentUpdateRequestTokensInner } from '../models/DocumentUpdateRequestTokensInner';
 import { PricingTableRequest } from '../models/PricingTableRequest';
 import { TableRequest } from '../models/TableRequest';
+import { TokenValue } from '../models/TokenValue';
 import { UpdateDocumentActor } from '../models/UpdateDocumentActor';
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for updating an existing document\'s name, recipients, fields, tokens or metadata.
+*/
 export class DocumentUpdateRequest {
     /**
     * The name of the document.
@@ -32,7 +35,7 @@ export class DocumentUpdateRequest {
     /**
     * Create or initialize multiple variables with their values using tokens/values list.
     */
-    'tokens'?: Array<DocumentUpdateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
     /**
     * Mark your document with one or several tags.
     */
@@ -46,11 +49,11 @@ export class DocumentUpdateRequest {
     /**
     * You can pass a list of images to image blocks (one image in one block) for replacement.
     */
-    'images'?: Array<DocumentUpdateRequestImagesInner>;
+    'images'?: Array<DocumentImageBlock>;
     /**
     * You can pass a list of texts to text blocks for replacement.
     */
-    'texts'?: Array<DocumentUpdateRequestTextsInner>;
+    'texts'?: Array<DocumentTextBlock>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -78,7 +81,7 @@ export class DocumentUpdateRequest {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentUpdateRequestTokensInner>",
+            "type": "Array<TokenValue>",
             "format": ""
         },
         {
@@ -108,13 +111,13 @@ export class DocumentUpdateRequest {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<DocumentUpdateRequestImagesInner>",
+            "type": "Array<DocumentImageBlock>",
             "format": ""
         },
         {
             "name": "texts",
             "baseName": "texts",
-            "type": "Array<DocumentUpdateRequestTextsInner>",
+            "type": "Array<DocumentTextBlock>",
             "format": ""
         }    ];
 

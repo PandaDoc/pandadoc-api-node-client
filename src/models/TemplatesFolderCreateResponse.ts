@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Details of the newly created template folder.
+*/
 export class TemplatesFolderCreateResponse {
     'uuid'?: string;
     'name'?: string;

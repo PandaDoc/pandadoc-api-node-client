@@ -12,6 +12,9 @@ import { RecipientRedirect } from '../models/RecipientRedirect';
 import { RecipientVerificationSettings } from '../models/RecipientVerificationSettings';
 import { HttpFile } from '../http/http';
 
+/**
+* New contact details for a single recipient of the document. Only the fields you send are changed; omitted fields keep their current values.
+*/
 export class DocumentRecipientEditRequest {
     /**
     * You cannot use the email of another contact when updating a recipient contact.
@@ -22,12 +25,13 @@ export class DocumentRecipientEditRequest {
     'firstName'?: string | null;
     'lastName'?: string | null;
     'company'?: string | null;
-    'jobTitle'?: string | null;
+    'title'?: string | null;
     'state'?: string | null;
     'streetAddress'?: string | null;
     'city'?: string | null;
     'postalCode'?: string | null;
-    'verificationSettings'?: RecipientVerificationSettings | null;
+    'country'?: string | null;
+    'verificationSettings'?: RecipientVerificationSettings;
     'redirect'?: RecipientRedirect;
 
     static readonly discriminator: string | undefined = undefined;
@@ -72,8 +76,8 @@ export class DocumentRecipientEditRequest {
             "format": ""
         },
         {
-            "name": "jobTitle",
-            "baseName": "job_title",
+            "name": "title",
+            "baseName": "title",
             "type": "string",
             "format": ""
         },
@@ -98,6 +102,12 @@ export class DocumentRecipientEditRequest {
         {
             "name": "postalCode",
             "baseName": "postal_code",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "country",
+            "baseName": "country",
             "type": "string",
             "format": ""
         },

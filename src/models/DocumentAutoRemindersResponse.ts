@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { DocumentAutoRemindersResponseResultInner } from '../models/DocumentAutoRemindersResponseResultInner';
+import { DocumentAutoReminderItem } from '../models/DocumentAutoReminderItem';
 import { HttpFile } from '../http/http';
 
+/**
+* Per-recipient outcome of the auto-reminders sent for a document.
+*/
 export class DocumentAutoRemindersResponse {
-    'result'?: Array<DocumentAutoRemindersResponseResultInner>;
+    'reminders'?: Array<DocumentAutoReminderItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -19,9 +22,9 @@ export class DocumentAutoRemindersResponse {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "result",
-            "baseName": "result",
-            "type": "Array<DocumentAutoRemindersResponseResultInner>",
+            "name": "reminders",
+            "baseName": "reminders",
+            "type": "Array<DocumentAutoReminderItem>",
             "format": ""
         }    ];
 

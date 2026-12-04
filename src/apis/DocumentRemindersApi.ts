@@ -11,19 +11,18 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { AuthenticationError } from '../models/AuthenticationError';
 import { AutoReminders } from '../models/AutoReminders';
+import { DocumentAutoRemindersRequestError } from '../models/DocumentAutoRemindersRequestError';
 import { DocumentAutoRemindersResponse } from '../models/DocumentAutoRemindersResponse';
-import { DocumentAutoRemindersResponse400 } from '../models/DocumentAutoRemindersResponse400';
-import { DocumentSendManualReminder200Response } from '../models/DocumentSendManualReminder200Response';
-import { DocumentSendManualReminder409Response } from '../models/DocumentSendManualReminder409Response';
+import { DocumentAutoRemindersUpdateRequest } from '../models/DocumentAutoRemindersUpdateRequest';
+import { DocumentAutoRemindersUpdateResponse } from '../models/DocumentAutoRemindersUpdateResponse';
+import { DocumentSendManualReminderConflict } from '../models/DocumentSendManualReminderConflict';
 import { DocumentSendManualReminderRequest } from '../models/DocumentSendManualReminderRequest';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { StatusDocument404Response } from '../models/StatusDocument404Response';
-import { StatusDocumentAutoReminder400Response } from '../models/StatusDocumentAutoReminder400Response';
-import { UpdateDocumentAutoRemindersRequest } from '../models/UpdateDocumentAutoRemindersRequest';
-import { UpdateDocumentAutoRemindersResponse } from '../models/UpdateDocumentAutoRemindersResponse';
+import { DocumentSendManualReminderResponse } from '../models/DocumentSendManualReminderResponse';
+import { NotFoundError } from '../models/NotFoundError';
+import { PermissionError } from '../models/PermissionError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
 
 /**
  * no description
@@ -33,8 +32,8 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * Sends manual reminders to one or more recipients of a specified document. 
      * Send Manual Reminder
-     * @param documentId The UUID of the document.
-     * @param documentSendManualReminderRequest 
+     * @param documentId The unique identifier of the document. 
+     * @param documentSendManualReminderRequest The recipients to remind and how to reach them. Pass one entry per recipient, each with its &#x60;recipient_id&#x60; and the &#x60;delivery_methods&#x60; (email and/or SMS) to use. 
      */
     public async createManualReminder(documentId: string, documentSendManualReminderRequest: DocumentSendManualReminderRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -93,8 +92,8 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
      * Retrieves the current auto reminder configuration for a specified document. 
-     * Document Auto Reminder Settings
-     * @param documentId The UUID of the document.
+     * Get Document Auto Reminder Settings
+     * @param documentId The unique identifier of the document. 
      */
     public async getDocumentAutoReminderSettings(documentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -137,7 +136,7 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * Retrieves the current auto reminder status per recipient for a specified document. Recipients who could not receive reminders due to validations (recipient groups, non-signers, etc.) will be skipped and not included in the response. 
      * Document Auto Reminder Status
-     * @param documentId The UUID of the document.
+     * @param documentId The unique identifier of the document. 
      */
     public async statusDocumentAutoReminder(documentId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -180,10 +179,10 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
     /**
      * Configures automatic reminders for document recipients.  These reminders are sent after the document\'s initial dispatch.  Settings include enabling reminders, delivery method (email/SMS), initial delay,  and recurrence frequency. 
      * Update Document Auto Reminder Settings
-     * @param documentId The UUID of the document.
-     * @param updateDocumentAutoRemindersRequest 
+     * @param documentId The unique identifier of the document. 
+     * @param documentAutoRemindersUpdateRequest Auto reminder settings to apply. Set &#x60;enabled&#x60; to &#x60;false&#x60; to turn reminders off; to enable them, also provide the delivery method, the initial delay, and (for recurring reminders) the recurrence frequency. 
      */
-    public async updateDocumentAutoReminderSettings(documentId: string, updateDocumentAutoRemindersRequest: UpdateDocumentAutoRemindersRequest, _options?: Configuration): Promise<RequestContext> {
+    public async updateDocumentAutoReminderSettings(documentId: string, documentAutoRemindersUpdateRequest: DocumentAutoRemindersUpdateRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'documentId' is not null or undefined
@@ -192,9 +191,9 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
         }
 
 
-        // verify required parameter 'updateDocumentAutoRemindersRequest' is not null or undefined
-        if (updateDocumentAutoRemindersRequest === null || updateDocumentAutoRemindersRequest === undefined) {
-            throw new RequiredError("DocumentRemindersApi", "updateDocumentAutoReminderSettings", "updateDocumentAutoRemindersRequest");
+        // verify required parameter 'documentAutoRemindersUpdateRequest' is not null or undefined
+        if (documentAutoRemindersUpdateRequest === null || documentAutoRemindersUpdateRequest === undefined) {
+            throw new RequiredError("DocumentRemindersApi", "updateDocumentAutoReminderSettings", "documentAutoRemindersUpdateRequest");
         }
 
 
@@ -213,7 +212,7 @@ export class DocumentRemindersApiRequestFactory extends BaseAPIRequestFactory {
         ]);
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(updateDocumentAutoRemindersRequest, "UpdateDocumentAutoRemindersRequest", ""),
+            ObjectSerializer.serialize(documentAutoRemindersUpdateRequest, "DocumentAutoRemindersUpdateRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -249,62 +248,62 @@ export class DocumentRemindersApiResponseProcessor {
      * @params response Response returned by the server for a request to createManualReminder
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async createManualReminderWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSendManualReminder200Response >> {
+     public async createManualReminderWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentSendManualReminderResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: DocumentSendManualReminder200Response = ObjectSerializer.deserialize(
+            const body: DocumentSendManualReminderResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "DocumentSendManualReminder200Response", ""
-            ) as DocumentSendManualReminder200Response;
+                "DocumentSendManualReminderResponse", ""
+            ) as DocumentSendManualReminderResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("409", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: DocumentSendManualReminder409Response = ObjectSerializer.deserialize(
+            const body: DocumentSendManualReminderConflict = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "DocumentSendManualReminder409Response", ""
-            ) as DocumentSendManualReminder409Response;
-            throw new ApiException<DocumentSendManualReminder409Response>(response.httpStatusCode, "Returned when a manual reminder cannot be sent due to the document\&#39;s current status. This occurs when:   - The document has not been sent yet.   - The document is in a final state (e.g., completed, paid, declined, or expired).   - The document is in \&quot;suggesting mode,\&quot; during which reminders are disabled. ", body, response.headers, rawBody, rawBodyParsed);
+                "DocumentSendManualReminderConflict", ""
+            ) as DocumentSendManualReminderConflict;
+            throw new ApiException<DocumentSendManualReminderConflict>(response.httpStatusCode, "Returned when a manual reminder cannot be sent due to the document\&#39;s current status. This occurs when:   - The document has not been sent yet.   - The document is in a final state (e.g., completed, paid, declined, or expired).   - The document is in \&quot;suggesting mode,\&quot; during which reminders are disabled. ", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: DocumentSendManualReminder200Response = ObjectSerializer.deserialize(
+            const body: DocumentSendManualReminderResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "DocumentSendManualReminder200Response", ""
-            ) as DocumentSendManualReminder200Response;
+                "DocumentSendManualReminderResponse", ""
+            ) as DocumentSendManualReminderResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -336,43 +335,43 @@ export class DocumentRemindersApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: DocumentAutoRemindersResponse400 = ObjectSerializer.deserialize(
+            const body: DocumentAutoRemindersRequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "DocumentAutoRemindersResponse400", ""
-            ) as DocumentAutoRemindersResponse400;
-            throw new ApiException<DocumentAutoRemindersResponse400>(response.httpStatusCode, "Returned when auto reminder settings could not be retrieved from the document. This occurs when document is in a final state (e.g., completed, paid, declined, or expired). ", body, response.headers, rawBody, rawBodyParsed);
+                "DocumentAutoRemindersRequestError", ""
+            ) as DocumentAutoRemindersRequestError;
+            throw new ApiException<DocumentAutoRemindersRequestError>(response.httpStatusCode, "Returned when auto reminder settings could not be retrieved from the document. This occurs when document is in a final state (e.g., completed, paid, declined, or expired). ", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -412,43 +411,43 @@ export class DocumentRemindersApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocumentAutoReminder400Response = ObjectSerializer.deserialize(
+            const body: DocumentAutoRemindersRequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocumentAutoReminder400Response", ""
-            ) as StatusDocumentAutoReminder400Response;
-            throw new ApiException<StatusDocumentAutoReminder400Response>(response.httpStatusCode, "Returned when auto reminder status could not be retrieved due to the document\&#39;s current status or  reminders configuration. This occurs when:   - The document has not been sent yet.   - The document is in a final state (e.g., completed, paid, declined, or expired).   - The auto reminders are disabled in the document settings. ", body, response.headers, rawBody, rawBodyParsed);
+                "DocumentAutoRemindersRequestError", ""
+            ) as DocumentAutoRemindersRequestError;
+            throw new ApiException<DocumentAutoRemindersRequestError>(response.httpStatusCode, "Returned when auto reminder status could not be retrieved due to the document\&#39;s current status or  reminders configuration. This occurs when:   - The document has not been sent yet.   - The document is in a final state (e.g., completed, paid, declined, or expired).   - The auto reminders are disabled in the document settings. ", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -477,62 +476,62 @@ export class DocumentRemindersApiResponseProcessor {
      * @params response Response returned by the server for a request to updateDocumentAutoReminderSettings
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async updateDocumentAutoReminderSettingsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<UpdateDocumentAutoRemindersResponse >> {
+     public async updateDocumentAutoReminderSettingsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<DocumentAutoRemindersUpdateResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: UpdateDocumentAutoRemindersResponse = ObjectSerializer.deserialize(
+            const body: DocumentAutoRemindersUpdateResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "UpdateDocumentAutoRemindersResponse", ""
-            ) as UpdateDocumentAutoRemindersResponse;
+                "DocumentAutoRemindersUpdateResponse", ""
+            ) as DocumentAutoRemindersUpdateResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: DocumentAutoRemindersResponse400 = ObjectSerializer.deserialize(
+            const body: DocumentAutoRemindersRequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "DocumentAutoRemindersResponse400", ""
-            ) as DocumentAutoRemindersResponse400;
-            throw new ApiException<DocumentAutoRemindersResponse400>(response.httpStatusCode, "Returned when auto reminder settings could not be retrieved from the document. This occurs when document is in a final state (e.g., completed, paid, declined, or expired). ", body, response.headers, rawBody, rawBodyParsed);
+                "DocumentAutoRemindersRequestError", ""
+            ) as DocumentAutoRemindersRequestError;
+            throw new ApiException<DocumentAutoRemindersRequestError>(response.httpStatusCode, "Returned when auto reminder settings could not be retrieved from the document. This occurs when document is in a final state (e.g., completed, paid, declined, or expired). ", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: UpdateDocumentAutoRemindersResponse = ObjectSerializer.deserialize(
+            const body: DocumentAutoRemindersUpdateResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "UpdateDocumentAutoRemindersResponse", ""
-            ) as UpdateDocumentAutoRemindersResponse;
+                "DocumentAutoRemindersUpdateResponse", ""
+            ) as DocumentAutoRemindersUpdateResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

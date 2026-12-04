@@ -7,15 +7,18 @@
  * Do not edit the class manually.
  */
 
-import { ProductCatalogSearchCatalogItemResponseImagesInner } from '../models/ProductCatalogSearchCatalogItemResponseImagesInner';
+import { ProductCatalogItemImage } from '../models/ProductCatalogItemImage';
 import { HttpFile } from '../http/http';
 
+/**
+* A custom bundle item supplied in a create or update request. Unlike the stored item it has no catalog id; these fields describe the item to add to the bundle. 
+*/
 export class ProductCatalogCustomBundleItemNoId {
     'title'?: string;
     'sku'?: string | null;
     'description'?: string | null;
     'imageUrl'?: string | null;
-    'images'?: Array<ProductCatalogSearchCatalogItemResponseImagesInner> | null;
+    'images'?: Array<ProductCatalogItemImage> | null;
     'price'?: number | null;
     'currency'?: string;
 
@@ -51,7 +54,7 @@ export class ProductCatalogCustomBundleItemNoId {
         {
             "name": "images",
             "baseName": "images",
-            "type": "Array<ProductCatalogSearchCatalogItemResponseImagesInner>",
+            "type": "Array<ProductCatalogItemImage>",
             "format": ""
         },
         {

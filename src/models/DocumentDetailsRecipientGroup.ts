@@ -8,18 +8,22 @@
  */
 
 import { DocumentDetailsRecipientGroupMember } from '../models/DocumentDetailsRecipientGroupMember';
+import { RecipientTypeEnum } from '../models/RecipientTypeEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* A group of recipients that acts as one signing party within a document.
+*/
 export class DocumentDetailsRecipientGroup {
     'id'?: string;
-    'recipientType'?: string;
-    'role'?: string;
+    'recipientType'?: RecipientTypeEnum;
+    'role'?: string | null;
     'roles'?: Array<string>;
     'signingOrder'?: number | null;
     'email'?: string | null;
     'hasCompleted'?: boolean;
     'name'?: string;
-    'type'?: DocumentDetailsRecipientGroupTypeEnum;
+    'type': DocumentDetailsRecipientGroupTypeEnum;
     'members'?: Array<DocumentDetailsRecipientGroupMember>;
 
     static readonly discriminator: string | undefined = undefined;
@@ -36,7 +40,7 @@ export class DocumentDetailsRecipientGroup {
         {
             "name": "recipientType",
             "baseName": "recipient_type",
-            "type": "string",
+            "type": "RecipientTypeEnum",
             "format": ""
         },
         {

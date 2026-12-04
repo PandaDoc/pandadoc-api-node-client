@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Parameters for opening an editing session: the email the E-Token is issued for and how long that token remains valid.
+*/
 export class EditingSessionRequest {
     /**
     * Email of the user to create the editing session for

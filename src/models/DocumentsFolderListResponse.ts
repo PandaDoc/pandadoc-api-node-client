@@ -7,11 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { DocumentsFolderListResponseResultsInner } from '../models/DocumentsFolderListResponseResultsInner';
+import { DocumentsFolderListItem } from '../models/DocumentsFolderListItem';
 import { HttpFile } from '../http/http';
 
+/**
+* A page of folders in the workspace documents folder tree.
+*/
 export class DocumentsFolderListResponse {
-    'results'?: Array<DocumentsFolderListResponseResultsInner>;
+    'results'?: Array<DocumentsFolderListItem>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -21,7 +24,7 @@ export class DocumentsFolderListResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<DocumentsFolderListResponseResultsInner>",
+            "type": "Array<DocumentsFolderListItem>",
             "format": ""
         }    ];
 

@@ -7,9 +7,12 @@
  * Do not edit the class manually.
  */
 
-import { DocumentAuditTrailResponseResultsInner } from '../models/DocumentAuditTrailResponseResultsInner';
+import { DocumentAuditTrailEntry } from '../models/DocumentAuditTrailEntry';
 import { HttpFile } from '../http/http';
 
+/**
+* Paginated audit trail of actions performed on a document.
+*/
 export class DocumentAuditTrailResponse {
     /**
     * Total number of audit trail entries available.
@@ -18,7 +21,7 @@ export class DocumentAuditTrailResponse {
     /**
     * List of audit trail entries returned for the current page.
     */
-    'results'?: Array<DocumentAuditTrailResponseResultsInner>;
+    'results'?: Array<DocumentAuditTrailEntry>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -34,7 +37,7 @@ export class DocumentAuditTrailResponse {
         {
             "name": "results",
             "baseName": "results",
-            "type": "Array<DocumentAuditTrailResponseResultsInner>",
+            "type": "Array<DocumentAuditTrailEntry>",
             "format": ""
         }    ];
 

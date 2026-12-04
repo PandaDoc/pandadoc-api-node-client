@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Request body for attaching a file to a document from a URL.
+*/
 export class DocumentAttachmentRequest {
     /**
     * Optional name to set for uploaded file

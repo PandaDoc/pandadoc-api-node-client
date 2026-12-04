@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Processing status of a document section upload.
+*/
 export enum UploadSectionStatusEnum {
     DocumentSectionsUploadUploaded = 'document_sections_upload.UPLOADED',
     DocumentSectionsUploadProcessed = 'document_sections_upload.PROCESSED',

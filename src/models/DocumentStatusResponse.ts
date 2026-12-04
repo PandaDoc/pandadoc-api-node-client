@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Lifecycle status of a single document.
+*/
 export class DocumentStatusResponse {
     'id'?: string;
     'name'?: string;

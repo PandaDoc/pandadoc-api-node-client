@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* A newly created recipient session link with its expiry.
+*/
 export class DocumentCreateLinkResponse {
     /**
     * The session ID.

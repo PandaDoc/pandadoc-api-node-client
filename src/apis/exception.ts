@@ -7,6 +7,18 @@
  * => ApiException(404, someErrorMessageObject)
  *
  */
+function formatExceptionBody(body: unknown, rawBody?: string): string {
+    const isEmptyObject =
+        typeof body === "object" &&
+        body !== null &&
+        !Array.isArray(body) &&
+        Object.keys(body).length === 0;
+    if ((body === undefined || isEmptyObject) && rawBody) {
+        return rawBody;
+    }
+    return JSON.stringify(body);
+}
+
 export class ApiException<T> extends Error {
     /**
      * @param rawBody Raw response body string (when available). Useful when the OpenAPI schema does not model the error payload.
@@ -20,8 +32,9 @@ export class ApiException<T> extends Error {
         public rawBody?: string,
         public rawBodyParsed?: any,
     ) {
-        super("HTTP-Code: " + code + "\nMessage: " + message + "\nBody: " + JSON.stringify(body) + "\nHeaders: " +
+        super("HTTP-Code: " + code + "\nMessage: " + message + "\nBody: " + formatExceptionBody(body, rawBody) + "\nHeaders: " +
         JSON.stringify(headers));
+        Object.setPrototypeOf(this, new.target.prototype);
     }
 }
 

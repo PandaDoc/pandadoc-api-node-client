@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Numeric document status code used when filtering documents.
+*/
 export enum DocumentStatusRequestEnum {
     NUMBER_0 = 0,
     NUMBER_1 = 1,
@@ -23,5 +26,6 @@ export enum DocumentStatusRequestEnum {
     NUMBER_10 = 10,
     NUMBER_11 = 11,
     NUMBER_12 = 12,
-    NUMBER_13 = 13
+    NUMBER_13 = 13,
+    NUMBER_14 = 14
 }

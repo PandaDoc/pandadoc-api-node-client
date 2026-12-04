@@ -10,6 +10,9 @@
 import { UploadSectionStatusEnum } from '../models/UploadSectionStatusEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Result of a section upload request: the identifiers and processing status of the new section, plus a hint on what to do next.
+*/
 export class UploadSectionResponse {
     'uuid'?: string;
     'name'?: string;

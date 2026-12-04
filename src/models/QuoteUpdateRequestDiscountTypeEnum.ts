@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* How the adjustment value is interpreted: `percent` applies a share of the base amount, `flat` deducts a fixed amount in the quote currency. 
+*/
 export enum QuoteUpdateRequestDiscountTypeEnum {
     Percent = 'percent',
     Flat = 'flat'

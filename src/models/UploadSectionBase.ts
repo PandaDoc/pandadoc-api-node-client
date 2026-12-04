@@ -8,9 +8,12 @@
  */
 
 import { CreateDocumentActor } from '../models/CreateDocumentActor';
-import { DocumentUpdateRequestTokensInner } from '../models/DocumentUpdateRequestTokensInner';
+import { TokenValue } from '../models/TokenValue';
 import { HttpFile } from '../http/http';
 
+/**
+* Fields shared by every way of uploading a section: the document name, its recipients, tokens to pre-fill and tags to mark it with.
+*/
 export class UploadSectionBase {
     /**
     * Name the document you are creating.
@@ -23,7 +26,7 @@ export class UploadSectionBase {
     /**
     * You may pass a list of tokens/values to pre-fill tokens (variables) used in a template. Name is a token (variable) name in a template. Value is a real value you would like to replace a token (variable) with. 
     */
-    'tokens'?: Array<DocumentUpdateRequestTokensInner>;
+    'tokens'?: Array<TokenValue>;
     /**
     * Mark your document with one or several tags.
     */
@@ -49,7 +52,7 @@ export class UploadSectionBase {
         {
             "name": "tokens",
             "baseName": "tokens",
-            "type": "Array<DocumentUpdateRequestTokensInner>",
+            "type": "Array<TokenValue>",
             "format": ""
         },
         {

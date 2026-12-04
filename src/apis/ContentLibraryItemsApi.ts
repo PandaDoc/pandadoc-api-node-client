@@ -11,17 +11,17 @@ import { readRawBodyAndParse, tryParseRawBody } from '../pandadoc/httpErrorBody'
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { AuthenticationError } from '../models/AuthenticationError';
 import { ContentLibraryItemCreateFromUrlRequest } from '../models/ContentLibraryItemCreateFromUrlRequest';
 import { ContentLibraryItemCreateRequest } from '../models/ContentLibraryItemCreateRequest';
 import { ContentLibraryItemListResponse } from '../models/ContentLibraryItemListResponse';
 import { ContentLibraryItemResponse } from '../models/ContentLibraryItemResponse';
 import { ContentLibraryResponse } from '../models/ContentLibraryResponse';
-import { CreateDocument400Response } from '../models/CreateDocument400Response';
-import { ListDocuments401Response } from '../models/ListDocuments401Response';
-import { ListDocuments403Response } from '../models/ListDocuments403Response';
-import { ListDocuments429Response } from '../models/ListDocuments429Response';
-import { StatusDocument404Response } from '../models/StatusDocument404Response';
-import { UpdateDocument400Response } from '../models/UpdateDocument400Response';
+import { NotFoundError } from '../models/NotFoundError';
+import { PermissionError } from '../models/PermissionError';
+import { RequestError } from '../models/RequestError';
+import { TooManyRequestsError } from '../models/TooManyRequestsError';
+import { ValidationError } from '../models/ValidationError';
 
 /**
  * no description
@@ -31,7 +31,7 @@ export class ContentLibraryItemsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * This API endpoint allows users to create an empty item in the content library. No actual content or data is required to be provided in the initial creation. 
      * Create Content Library Item
-     * @param contentLibraryItemCreateFromUrlRequest 
+     * @param contentLibraryItemCreateFromUrlRequest Content library item creation request. Provide at least the item name; the item is created empty.
      */
     public async createContentLibraryItem(contentLibraryItemCreateFromUrlRequest: ContentLibraryItemCreateFromUrlRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -119,7 +119,10 @@ export class ContentLibraryItemsApiRequestFactory extends BaseAPIRequestFactory 
         }
         if (data !== undefined) {
              // TODO: replace .append with .set
-             localVarFormParams.append('data', data as any);
+             const serializedFormParam = typeof data === "string"
+                 ? data
+                 : JSON.stringify(ObjectSerializer.serialize(data, "ContentLibraryItemCreateRequest", ""));
+             localVarFormParams.append('data', serializedFormParam);
         }
 
         requestContext.setBody(localVarFormParams);
@@ -153,21 +156,21 @@ export class ContentLibraryItemsApiRequestFactory extends BaseAPIRequestFactory 
 
     /**
      * Retrieve detailed information about a specific content library item using its ID. The details include:  - **Roles** - **All fields with values** - **All tokens with values** - **Pricing information (pricing tables, products, etc)** - **Metadata** - **Tags** - **Modification Timestamps**: note that `date_modified` means any changes associated with the CLI, while `content_date_modified` logs any changes in CLI content. 
-     * Content Library Item Details
-     * @param id Content Library Item ID
+     * Get Content Library Item Details
+     * @param contentLibraryItemId Content Library Item ID 
      */
-    public async detailsContentLibraryItem(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async detailsContentLibraryItem(contentLibraryItemId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("ContentLibraryItemsApi", "detailsContentLibraryItem", "id");
+        // verify required parameter 'contentLibraryItemId' is not null or undefined
+        if (contentLibraryItemId === null || contentLibraryItemId === undefined) {
+            throw new RequiredError("ContentLibraryItemsApi", "detailsContentLibraryItem", "contentLibraryItemId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/content-library-items/{id}/details'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/content-library-items/{content_library_item_id}/details'
+            .replace('{' + 'content_library_item_id' + '}', encodeURIComponent(String(contentLibraryItemId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -197,12 +200,12 @@ export class ContentLibraryItemsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * The endpoint retrieves items from the content library in PandaDoc. This endpoint supports filtering options to narrow down the results, allowing users to search by query, tags, folder, and more.  > ### ⚠️ Please avoid empty values for the parameters > API returns \"400\" error when any of the parameters has an empty value. Please remove such a parameter from the request or add a value. 
      * List Content Library Item
-     * @param q Search query. Filter by content library item name.
+     * @param q Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level). 
      * @param id Specify content library item ID.
      * @param deleted Returns only the deleted content library items.
      * @param folderUuid The UUID of the folder where the content library items are stored.
      * @param count Specify how many content library items to return. Default is 50 content library items, maximum is 100 content library items.
-     * @param page Specify which page of the dataset to return.
+     * @param page Specify which page of the dataset to return. 
      * @param tag Search tag. Filter by content library item tag.
      */
     public async listContentLibraryItems(q?: string, id?: string, deleted?: boolean, folderUuid?: string, count?: number, page?: number, tag?: string, _options?: Configuration): Promise<RequestContext> {
@@ -281,20 +284,20 @@ export class ContentLibraryItemsApiRequestFactory extends BaseAPIRequestFactory 
     /**
      * Requesting the CLI status helps verify that a CLI is in the expected state before invoking additional API methods.  ## Available CLI Statuses  The following is a complete list of all possible CLI statuses returned:  | CLI Status | Status Description | |-----------------|--------------------| | `cli.UPLOADED`  | The CLI upload process has been initiated and is currently in progress. It will soon transition to the `cli.PROCESSED` state. | | `cli.PROCESSED` | The CLI has been successfully uploaded and created. At this stage, all aspects of the CLI are editable. | | `cli.ERROR`     | The CLI upload process has failed. Please refer to the error details in the response for more information. | 
      * Content Library Item Status
-     * @param id Content Library Item ID
+     * @param contentLibraryItemId Content Library Item ID 
      */
-    public async statusContentLibraryItem(id: string, _options?: Configuration): Promise<RequestContext> {
+    public async statusContentLibraryItem(contentLibraryItemId: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
-        // verify required parameter 'id' is not null or undefined
-        if (id === null || id === undefined) {
-            throw new RequiredError("ContentLibraryItemsApi", "statusContentLibraryItem", "id");
+        // verify required parameter 'contentLibraryItemId' is not null or undefined
+        if (contentLibraryItemId === null || contentLibraryItemId === undefined) {
+            throw new RequiredError("ContentLibraryItemsApi", "statusContentLibraryItem", "contentLibraryItemId");
         }
 
 
         // Path Params
-        const localVarPath = '/public/v1/content-library-items/{id}'
-            .replace('{' + 'id' + '}', encodeURIComponent(String(id)));
+        const localVarPath = '/public/v1/content-library-items/{content_library_item_id}'
+            .replace('{' + 'content_library_item_id' + '}', encodeURIComponent(String(contentLibraryItemId)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -343,35 +346,35 @@ export class ContentLibraryItemsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -411,35 +414,35 @@ export class ContentLibraryItemsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: CreateDocument400Response = ObjectSerializer.deserialize(
+            const body: ValidationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "CreateDocument400Response", ""
-            ) as CreateDocument400Response;
-            throw new ApiException<CreateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "ValidationError", ""
+            ) as ValidationError;
+            throw new ApiException<ValidationError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -479,35 +482,35 @@ export class ContentLibraryItemsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -547,27 +550,27 @@ export class ContentLibraryItemsApiResponseProcessor {
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: UpdateDocument400Response = ObjectSerializer.deserialize(
+            const body: RequestError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "UpdateDocument400Response", ""
-            ) as UpdateDocument400Response;
-            throw new ApiException<UpdateDocument400Response>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
+                "RequestError", ""
+            ) as RequestError;
+            throw new ApiException<RequestError>(response.httpStatusCode, "Bad Request", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -607,35 +610,35 @@ export class ContentLibraryItemsApiResponseProcessor {
         }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments401Response = ObjectSerializer.deserialize(
+            const body: AuthenticationError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments401Response", ""
-            ) as ListDocuments401Response;
-            throw new ApiException<ListDocuments401Response>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
+                "AuthenticationError", ""
+            ) as AuthenticationError;
+            throw new ApiException<AuthenticationError>(response.httpStatusCode, "Authentication error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("403", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments403Response = ObjectSerializer.deserialize(
+            const body: PermissionError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments403Response", ""
-            ) as ListDocuments403Response;
-            throw new ApiException<ListDocuments403Response>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
+                "PermissionError", ""
+            ) as PermissionError;
+            throw new ApiException<PermissionError>(response.httpStatusCode, "Permission error", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: StatusDocument404Response = ObjectSerializer.deserialize(
+            const body: NotFoundError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "StatusDocument404Response", ""
-            ) as StatusDocument404Response;
-            throw new ApiException<StatusDocument404Response>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
+                "NotFoundError", ""
+            ) as NotFoundError;
+            throw new ApiException<NotFoundError>(response.httpStatusCode, "Not found", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
-            const body: ListDocuments429Response = ObjectSerializer.deserialize(
+            const body: TooManyRequestsError = ObjectSerializer.deserialize(
                 rawBodyParsed,
-                "ListDocuments429Response", ""
-            ) as ListDocuments429Response;
-            throw new ApiException<ListDocuments429Response>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
+                "TooManyRequestsError", ""
+            ) as TooManyRequestsError;
+            throw new ApiException<TooManyRequestsError>(response.httpStatusCode, "Too Many Requests", body, response.headers, rawBody, rawBodyParsed);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

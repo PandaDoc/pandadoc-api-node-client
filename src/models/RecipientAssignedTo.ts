@@ -19,7 +19,7 @@ export class RecipientAssignedTo {
     'email'?: string;
     'recipientType'?: string;
     'roles'?: Array<string>;
-    'signingOrder'?: number;
+    'signingOrder'?: number | null;
     'hasCompleted'?: boolean;
     'firstName'?: string;
     'lastName'?: string;

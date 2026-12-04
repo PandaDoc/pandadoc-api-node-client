@@ -10,9 +10,12 @@
 import { RecipientKindEnum } from '../models/RecipientKindEnum';
 import { HttpFile } from '../http/http';
 
+/**
+* Reference to an existing contact or contact group that should be added to the document as a recipient.
+*/
 export class DocumentRecipientCreateRequest {
     /**
-    * Contact uuid.
+    * The ID of the recipient to add.  - For `kind: contact` — the contact ID returned by the List Contacts endpoint. - For `kind: contact_group` — the contact group ID. 
     */
     'id': string;
     'kind': RecipientKindEnum;

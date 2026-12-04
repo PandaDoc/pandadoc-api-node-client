@@ -7,14 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { QuoteResponseSummaryRecurringSubtotalInner } from '../models/QuoteResponseSummaryRecurringSubtotalInner';
+import { QuoteResponseRecurringSubtotal } from '../models/QuoteResponseRecurringSubtotal';
 import { HttpFile } from '../http/http';
 
 export class QuoteResponseSectionSummary {
     'total'?: string;
     'subtotal'?: string | null;
     'oneTimeSubtotal'?: string | null;
-    'recurringSubtotal'?: Array<QuoteResponseSummaryRecurringSubtotalInner> | null;
+    'recurringSubtotal'?: Array<QuoteResponseRecurringSubtotal> | null;
     'totalQty'?: string | null;
     'discounts'?: any | null;
     'taxes'?: any | null;
@@ -48,7 +48,7 @@ export class QuoteResponseSectionSummary {
         {
             "name": "recurringSubtotal",
             "baseName": "recurring_subtotal",
-            "type": "Array<QuoteResponseSummaryRecurringSubtotalInner>",
+            "type": "Array<QuoteResponseRecurringSubtotal>",
             "format": ""
         },
         {

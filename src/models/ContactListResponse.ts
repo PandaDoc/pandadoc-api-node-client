@@ -10,6 +10,9 @@
 import { ContactDetailsResponse } from '../models/ContactDetailsResponse';
 import { HttpFile } from '../http/http';
 
+/**
+* A list of contacts stored in the organization.
+*/
 export class ContactListResponse {
     'results'?: Array<ContactDetailsResponse>;
 

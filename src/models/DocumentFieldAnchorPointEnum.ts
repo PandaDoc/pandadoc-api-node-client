@@ -9,6 +9,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Corner of a document page that a field\'s position offsets are measured from.
+*/
 export enum DocumentFieldAnchorPointEnum {
     Topleft = 'topleft',
     Topright = 'topright',

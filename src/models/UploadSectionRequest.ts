@@ -7,24 +7,34 @@
  * Do not edit the class manually.
  */
 
+import { UploadSectionByFileRequest } from '../models/UploadSectionByFileRequest';
 import { UploadSectionByTemplateRequest } from '../models/UploadSectionByTemplateRequest';
-import { UploadSectionRequestOneOf } from '../models/UploadSectionRequestOneOf';
 import { HttpFile } from '../http/http';
 
+/**
+* Create a document section either from a PandaDoc template (`UploadSectionByTemplateRequest`) or from a PDF/DocX/RTF file by URL (`UploadSectionByFileRequest`). 
+*/
 /**
  * @type UploadSectionRequest
  * Type
  * @export
  */
-export type UploadSectionRequest = UploadSectionByTemplateRequest | UploadSectionRequestOneOf;
+export type UploadSectionRequest = UploadSectionByFileRequest | UploadSectionByTemplateRequest;
 
 /**
 * @type UploadSectionRequestClass
+    * Create a document section either from a PandaDoc template (`UploadSectionByTemplateRequest`) or from a PDF/DocX/RTF file by URL (`UploadSectionByFileRequest`). 
 * @export
 */
 export class UploadSectionRequestClass {
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
+
+    static readonly oneOfTypes: Array<string> = [
+        "UploadSectionByFileRequest",
+        "UploadSectionByTemplateRequest",
+    ];
 }
+
 
