@@ -14,7 +14,14 @@ export class QuoteResponseSectionColumn {
     'header'?: string | null;
     'name'?: string;
     'mergeName'?: string | null;
+    /**
+    * Hidden in the quote builder and in the document content.
+    */
     'hidden'?: boolean;
+    /**
+    * Hidden in the document content. Always true for a hidden column; otherwise the column is still visible in the quote builder.
+    */
+    'hiddenInContent'?: boolean;
     'formulaExpression'?: string | null;
     'formulaErrorCode'?: string | null;
     /**
@@ -48,6 +55,12 @@ export class QuoteResponseSectionColumn {
         {
             "name": "hidden",
             "baseName": "hidden",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "hiddenInContent",
+            "baseName": "hidden_in_content",
             "type": "boolean",
             "format": ""
         },

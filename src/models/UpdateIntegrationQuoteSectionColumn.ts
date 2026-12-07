@@ -14,7 +14,14 @@ export class UpdateIntegrationQuoteSectionColumn {
     'header'?: string | null;
     'name': string;
     'mergeName'?: string | null;
+    /**
+    * Hidden in the quote builder and in the document content.
+    */
     'hidden': boolean;
+    /**
+    * Hidden in the document content, still visible in the quote builder. Omitted leaves the value unchanged. A hidden column is always hidden in the content, regardless of this value.
+    */
+    'hiddenInContent'?: boolean;
     'formulaExpression'?: string | null;
     /**
     * Dropdown choices of the column. When set, item values of the column must be one of them. Provide 1 to 15 unique, trimmed options and mark exactly one as default. Omitted leaves the options unchanged, null removes them, an empty list is an error. Options can only be set on text, number, currency and contract term columns.
@@ -47,6 +54,12 @@ export class UpdateIntegrationQuoteSectionColumn {
         {
             "name": "hidden",
             "baseName": "hidden",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "hiddenInContent",
+            "baseName": "hidden_in_content",
             "type": "boolean",
             "format": ""
         },
