@@ -160,6 +160,7 @@ const body:pd_api.QuotesApiUpdateQuoteRequest = {
             name: "name_example",
             mergeName: "mergeName_example",
             hidden: true,
+            hiddenInContent: true,
             formulaExpression: "formulaExpression_example",
             options: [
               {
