@@ -467,6 +467,14 @@ export class NotaryApiResponseProcessor {
             ) as NotarizationRequestDetailsResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: ApiError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "ApiError", ""
+            ) as ApiError;
+            throw new ApiException<ApiError>(response.httpStatusCode, "Bad Request error", body, response.headers, rawBody, rawBodyParsed);
+        }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
             const body: ApiError = ObjectSerializer.deserialize(
