@@ -12,7 +12,7 @@ import { DocumentFieldsLayoutStyle } from '../models/DocumentFieldsLayoutStyle';
 import { HttpFile } from '../http/http';
 
 /**
-* Page, position and size of a field placed on a document.
+* Page, position, and size of a field placed on a document.
 */
 export class DocumentFieldsLayout {
     'page': number;

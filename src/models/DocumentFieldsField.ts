@@ -28,6 +28,9 @@ export class DocumentFieldsField {
     'placeholder'?: string;
     'assignedTo'?: DocumentFieldsFieldAssignedTo;
     'layout'?: DocumentFieldsLayout;
+    /**
+    * Short UUID of the section containing this field. Not a canonical UUID — PandaDoc\'s public API always encodes this as a short, non-dashed identifier. 
+    */
     'sectionUuid'?: string;
     'placement'?: DocumentFieldPlacementEnum;
     'settings'?: DocumentFieldSettings;
@@ -105,7 +108,7 @@ export class DocumentFieldsField {
             "name": "sectionUuid",
             "baseName": "section_uuid",
             "type": "string",
-            "format": "uuid"
+            "format": ""
         },
         {
             "name": "placement",

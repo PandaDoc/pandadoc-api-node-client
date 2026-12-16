@@ -58,7 +58,7 @@ const body:pd_api.DocumentFieldsApiCreateDocumentFieldsRequest = {
           page: 1,
           position: {
             offsetX: 0,
-            offsetY: 0,
+            offsetY: 184,
             anchorPoint: "topleft",
           },
           style: {

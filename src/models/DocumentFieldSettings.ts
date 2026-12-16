@@ -11,55 +11,55 @@ import { DocumentFieldOption } from '../models/DocumentFieldOption';
 import { HttpFile } from '../http/http';
 
 /**
-* Field configuration. The returned properties depend on the field `type`. 
+* Field configuration returned by the API. Every property is optional here because the set that actually appears depends on the field `type` — see each property\'s description for which type(s) it applies to. 
 */
 export class DocumentFieldSettings {
     /**
-    * Whether the recipient must complete the field.
+    * Whether the recipient must complete the field. Present on all field types.
     */
     'required'?: boolean;
     /**
-    * Placeholder text shown in the field. Applies to all field types except `checkbox` and `radio_buttons`.
+    * Placeholder text shown in the field. Applies to date, text, dropdown, payment_details, collect_file, signature, stamp, and initials fields. Not present on radio_buttons or checkbox fields. 
     */
     'placeholder'?: string;
     /**
-    * Whether the entered value is hidden behind a mask. Applies to text, date, and dropdown fields.
+    * Whether the entered value is hidden behind a mask. Applies to date, text, and dropdown fields only.
     */
     'masked'?: boolean;
     /**
-    * Whether the value can span multiple lines. Applies to text fields.
+    * Whether the value can span multiple lines. Applies to text fields only.
     */
     'multiline'?: boolean;
     /**
-    * Whether the date is filled in automatically. Applies to date fields.
+    * Whether the date field is automatically filled in. Applies to date fields only.
     */
     'autofilled'?: boolean;
     /**
-    * Interval used to autofill the date. Applies to date fields.
+    * Number of days used to autofill the date, when `autofilled` is `true`. Applies to date fields only.
     */
     'autofillInterval'?: number | null;
     /**
-    * Date display format. Applies to date fields.
+    * Format used to display the date value. Applies to date fields only.
     */
     'dateFormat'?: string;
     /**
-    * Payment collector ID. Applies to payment fields.
+    * UUID of the linked payment collector. Applies to payment_details fields only.
     */
     'collectorUuid'?: string;
     /**
-    * Caption shown to the recipient. Applies to collected file fields.
+    * Caption text shown under the upload prompt. Applies to collect_file fields only.
     */
     'caption'?: string;
     /**
-    * Whether any recipient can download the uploaded file. Applies to collected file fields.
+    * Whether any recipient can download the uploaded file. Applies to collect_file fields only.
     */
     'anybodyCanDownload'?: boolean;
     /**
-    * Whether option values are shown next to the radio buttons. Applies to `radio_buttons` fields.
+    * Whether option values are shown next to the radio buttons. Applies to `radio_buttons` fields only.
     */
     'showValues'?: boolean;
     /**
-    * Selectable options. Applies to `radio_buttons` and `dropdown` fields.
+    * Selectable options. Applies to `radio_buttons` and `dropdown` fields. Only `radio_buttons` options include a `position`. 
     */
     'options'?: Array<DocumentFieldOption>;
 

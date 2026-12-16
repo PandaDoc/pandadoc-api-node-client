@@ -11,8 +11,14 @@ import { DocumentFieldAnchorPointEnum } from '../models/DocumentFieldAnchorPoint
 import { HttpFile } from '../http/http';
 
 export class DocumentFieldsLayoutPosition {
-    'offsetX': number;
-    'offsetY': number;
+    /**
+    * Horizontal offset in pixels from the anchor point, serialized as a decimal string.
+    */
+    'offsetX': string;
+    /**
+    * Vertical offset in pixels from the anchor point, serialized as a decimal string.
+    */
+    'offsetY': string;
     'anchorPoint': DocumentFieldAnchorPointEnum;
 
     static readonly discriminator: string | undefined = undefined;
@@ -23,13 +29,13 @@ export class DocumentFieldsLayoutPosition {
         {
             "name": "offsetX",
             "baseName": "offset_x",
-            "type": "number",
+            "type": "string",
             "format": ""
         },
         {
             "name": "offsetY",
             "baseName": "offset_y",
-            "type": "number",
+            "type": "string",
             "format": ""
         },
         {
