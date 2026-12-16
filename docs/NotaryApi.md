@@ -205,6 +205,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Details about notarization request |  -  |
+**400** | Bad Request error |  -  |
 **401** | Authentication error |  -  |
 **403** | Permission error |  -  |
 **404** | Not found error |  -  |
