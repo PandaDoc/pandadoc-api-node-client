@@ -294,7 +294,7 @@ const apiInstance = new pd_api.TemplatesApi(configuration);
 
 const body:pd_api.TemplatesApiDetailsTemplateRequest = {
   // string | Template ID
-  templateId: "vibuun3DXG8QDDLfXm27Ne",
+  templateId: "kdk5rUayVDX9SWzNMJ5mJX",
 };
 
 apiInstance.detailsTemplate(body).then((data) => {

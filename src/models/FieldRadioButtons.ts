@@ -23,7 +23,7 @@ export class FieldRadioButtons {
     /**
     * Placeholder of a field
     */
-    'placeholder'?: string;
+    'placeholder'?: string | null;
     'assignedTo'?: FieldBaseAssignedTo;
     'fieldId'?: string;
     /**
@@ -34,7 +34,7 @@ export class FieldRadioButtons {
     /**
     * Value of the Radio Buttons field.
     */
-    'value'?: string;
+    'value'?: string | null;
     'mergeField'?: string;
 
     static readonly discriminator: string | undefined = undefined;

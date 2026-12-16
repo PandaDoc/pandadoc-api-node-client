@@ -23,7 +23,7 @@ export class FieldDropdown {
     /**
     * Placeholder of a field
     */
-    'placeholder'?: string;
+    'placeholder'?: string | null;
     'assignedTo'?: FieldBaseAssignedTo;
     'fieldId'?: string;
     /**
@@ -34,7 +34,7 @@ export class FieldDropdown {
     /**
     * Value of the Dropdown field.
     */
-    'value'?: string;
+    'value'?: string | null;
     'mergeField'?: string;
 
     static readonly discriminator: string | undefined = undefined;

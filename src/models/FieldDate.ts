@@ -23,7 +23,7 @@ export class FieldDate {
     /**
     * Placeholder of a field
     */
-    'placeholder'?: string;
+    'placeholder'?: string | null;
     'assignedTo'?: FieldBaseAssignedTo;
     'fieldId'?: string;
     /**
@@ -34,7 +34,7 @@ export class FieldDate {
     /**
     * Value of the Date field.
     */
-    'value'?: Date;
+    'value'?: Date | null;
     'mergeField'?: string;
 
     static readonly discriminator: string | undefined = undefined;
