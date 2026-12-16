@@ -204,7 +204,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**202** | The signed document file is not ready yet (for example, a bundle overall PDF or ZIP is still being produced). Retry after the indicated number of seconds. No response body is returned.  |  * Retry-After -  <br>  |
+**202** | The signed document file is not ready yet (for example, a bundle overall PDF or ZIP is still being produced). Retry after the indicated number of seconds. No response body is returned.  |  * Retry-After - Seconds to wait before retrying when the requested file is being produced. <br>  |
 **400** | Bad Request |  -  |
 **401** | Authentication error |  -  |
 **403** | Permission error |  -  |
@@ -237,6 +237,8 @@ const body:pd_api.DocumentDownloadAndExportApiDownloadProtectedDocumentRequest =
   documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
   // boolean | Download document bundle as a zip-archive of separate PDFs (1 file per section). (optional)
   separateFiles: false,
+  // DocumentDownloadCertificateModeEnum | Select the certificate mode for the downloaded document. `per_section` includes a certificate after each section; `no_certificate` omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with `per_section`.  (optional)
+  certificate: "per_section",
 };
 
 apiInstance.downloadProtectedDocument(body).then((data) => {
@@ -251,6 +253,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **documentId** | [**string**] | Specify document ID.  | defaults to undefined
  **separateFiles** | [**boolean**] | Download document bundle as a zip-archive of separate PDFs (1 file per section). | (optional) defaults to false
+ **certificate** | **DocumentDownloadCertificateModeEnum** | Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;.  | (optional) defaults to undefined
 
 
 ### Return type
@@ -271,11 +274,12 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**202** | The signed document file is not ready yet (for example, a bundle overall PDF or ZIP is still being produced). Retry after the indicated number of seconds. No response body is returned.  |  * Retry-After -  <br>  |
+**202** | The signed document file is not ready yet (for example, a bundle overall PDF or ZIP is still being produced). Retry after the indicated number of seconds. No response body is returned.  |  * Retry-After - Seconds to wait before retrying when the requested file is being produced. <br>  |
+**400** | Invalid certificate mode or a mode unsupported for the document. |  -  |
 **401** | Authentication error |  -  |
 **403** | Permission error |  -  |
 **404** | Not found |  -  |
-**409** | Conflict |  -  |
+**409** | The document is in a conflicting state, or the requested signed file is still being produced. When a certificate mode is requested and generation is in progress, retry after the number of seconds in &#x60;Retry-After&#x60;.  |  * Retry-After - Seconds to wait before retrying when the requested file is being produced. <br>  |
 **429** | Too Many Requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

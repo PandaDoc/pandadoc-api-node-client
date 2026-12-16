@@ -113,6 +113,9 @@ export * from '../models/DocumentDetailsResponseTemplate';
 export * from '../models/DocumentDetailsText';
 export * from '../models/DocumentDocxExport';
 export * from '../models/DocumentDocxExportStatusEnum';
+export * from '../models/DocumentDownloadCertificateModeEnum';
+export * from '../models/DocumentDownloadValidationError';
+export * from '../models/DocumentDownloadValidationErrorDetail';
 export * from '../models/DocumentESignDisclosure';
 export * from '../models/DocumentESignDisclosureResult';
 export * from '../models/DocumentEditingSessionCreateResponse';
@@ -588,6 +591,9 @@ import { DocumentDetailsResponseTemplate } from '../models/DocumentDetailsRespon
 import { DocumentDetailsText } from '../models/DocumentDetailsText';
 import { DocumentDocxExport    } from '../models/DocumentDocxExport';
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
+import { DocumentDownloadCertificateModeEnum } from '../models/DocumentDownloadCertificateModeEnum';
+import { DocumentDownloadValidationError } from '../models/DocumentDownloadValidationError';
+import { DocumentDownloadValidationErrorDetailClass } from '../models/DocumentDownloadValidationErrorDetail';
 import { DocumentESignDisclosure } from '../models/DocumentESignDisclosure';
 import { DocumentESignDisclosureResult } from '../models/DocumentESignDisclosureResult';
 import { DocumentEditingSessionCreateResponse } from '../models/DocumentEditingSessionCreateResponse';
@@ -992,6 +998,7 @@ let enumsMap: Set<string> = new Set<string>([
     "DocumentDetailsRecipientTypeEnum",
     "DocumentDetailsRecipientGroupTypeEnum",
     "DocumentDocxExportStatusEnum",
+    "DocumentDownloadCertificateModeEnum",
     "DocumentFieldAnchorPointEnum",
     "DocumentFieldPlacementEnum",
     "DocumentFieldTypeEnum",
@@ -1171,6 +1178,8 @@ let typeMap: {[index: string]: any} = {
     "DocumentDetailsResponseTemplate": DocumentDetailsResponseTemplate,
     "DocumentDetailsText": DocumentDetailsText,
     "DocumentDocxExport": DocumentDocxExport,
+    "DocumentDownloadValidationError": DocumentDownloadValidationError,
+    "DocumentDownloadValidationErrorDetail": DocumentDownloadValidationErrorDetailClass,
     "DocumentESignDisclosure": DocumentESignDisclosure,
     "DocumentESignDisclosureResult": DocumentESignDisclosureResult,
     "DocumentEditingSessionCreateResponse": DocumentEditingSessionCreateResponse,

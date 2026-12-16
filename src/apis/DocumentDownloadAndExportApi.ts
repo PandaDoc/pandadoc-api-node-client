@@ -15,6 +15,8 @@ import { ApiError } from '../models/ApiError';
 import { AuthenticationError } from '../models/AuthenticationError';
 import { ConflictError } from '../models/ConflictError';
 import { DocumentDocxExport } from '../models/DocumentDocxExport';
+import { DocumentDownloadCertificateModeEnum } from '../models/DocumentDownloadCertificateModeEnum';
+import { DocumentDownloadValidationError } from '../models/DocumentDownloadValidationError';
 import { DocxExportTaskResponse } from '../models/DocxExportTaskResponse';
 import { NotFoundError } from '../models/NotFoundError';
 import { PermissionError } from '../models/PermissionError';
@@ -203,14 +205,16 @@ export class DocumentDownloadAndExportApiRequestFactory extends BaseAPIRequestFa
      * Download Protected Document
      * @param documentId Specify document ID. 
      * @param separateFiles Download document bundle as a zip-archive of separate PDFs (1 file per section).
+     * @param certificate Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
      */
-    public async downloadProtectedDocument(documentId: string, separateFiles?: boolean, _options?: Configuration): Promise<RequestContext> {
+    public async downloadProtectedDocument(documentId: string, separateFiles?: boolean, certificate?: DocumentDownloadCertificateModeEnum, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'documentId' is not null or undefined
         if (documentId === null || documentId === undefined) {
             throw new RequiredError("DocumentDownloadAndExportApi", "downloadProtectedDocument", "documentId");
         }
+
 
 
 
@@ -225,6 +229,11 @@ export class DocumentDownloadAndExportApiRequestFactory extends BaseAPIRequestFa
         // Query Params
         if (separateFiles !== undefined) {
             requestContext.setQueryParam("separate_files", ObjectSerializer.serialize(separateFiles, "boolean", ""));
+        }
+
+        // Query Params
+        if (certificate !== undefined) {
+            requestContext.setQueryParam("certificate", ObjectSerializer.serialize(certificate, "DocumentDownloadCertificateModeEnum", ""));
         }
 
 
@@ -488,6 +497,14 @@ export class DocumentDownloadAndExportApiResponseProcessor {
         if (isCodeInRange("202", response.httpStatusCode)) {
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, undefined);
         }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
+            const body: DocumentDownloadValidationError = ObjectSerializer.deserialize(
+                rawBodyParsed,
+                "DocumentDownloadValidationError", "binary"
+            ) as DocumentDownloadValidationError;
+            throw new ApiException<DocumentDownloadValidationError>(response.httpStatusCode, "Invalid certificate mode or a mode unsupported for the document.", body, response.headers, rawBody, rawBodyParsed);
+        }
         if (isCodeInRange("401", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
             const body: AuthenticationError = ObjectSerializer.deserialize(
@@ -518,7 +535,7 @@ export class DocumentDownloadAndExportApiResponseProcessor {
                 rawBodyParsed,
                 "ConflictError", "binary"
             ) as ConflictError;
-            throw new ApiException<ConflictError>(response.httpStatusCode, "Conflict", body, response.headers, rawBody, rawBodyParsed);
+            throw new ApiException<ConflictError>(response.httpStatusCode, "The document is in a conflicting state, or the requested signed file is still being produced. When a certificate mode is requested and generation is in progress, retry after the number of seconds in &#x60;Retry-After&#x60;. ", body, response.headers, rawBody, rawBodyParsed);
         }
         if (isCodeInRange("429", response.httpStatusCode)) {
             const { rawBody, rawBodyParsed } = await readRawBodyAndParse(response, contentType);
