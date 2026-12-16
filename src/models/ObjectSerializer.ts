@@ -291,6 +291,7 @@ export * from '../models/PricingTableRequestRowOptions';
 export * from '../models/PricingTableRequestRowTier';
 export * from '../models/PricingTableRequestSection';
 export * from '../models/PricingTableResponse';
+export * from '../models/PricingTableResponseColumn';
 export * from '../models/PricingTableResponseItem';
 export * from '../models/PricingTableResponseItemDiscount';
 export * from '../models/PricingTableResponseItemOptions';
@@ -377,6 +378,7 @@ export * from '../models/RecipientsGroupAssignedToMember';
 export * from '../models/RequestError';
 export * from '../models/RequestTooLargeError';
 export * from '../models/ResourceLink';
+export * from '../models/RoleAssignedTo';
 export * from '../models/SectionInfoResponse';
 export * from '../models/SmsOptOutChangelogListItem';
 export * from '../models/SmsOptOutChangelogListResponse';
@@ -401,7 +403,21 @@ export * from '../models/TemplateDuplicateRequest';
 export * from '../models/TemplateDuplicateResponse';
 export * from '../models/TemplateDuplicateResponseMeta';
 export * from '../models/TemplateEditingSessionCreateResponse';
+export * from '../models/TemplateField';
+export * from '../models/TemplateFieldBase';
+export * from '../models/TemplateFieldCheckbox';
+export * from '../models/TemplateFieldCollectFile';
+export * from '../models/TemplateFieldDate';
+export * from '../models/TemplateFieldDropdown';
+export * from '../models/TemplateFieldInitials';
+export * from '../models/TemplateFieldPayment';
+export * from '../models/TemplateFieldRadioButtons';
+export * from '../models/TemplateFieldSignature';
+export * from '../models/TemplateFieldStamp';
+export * from '../models/TemplateFieldText';
 export * from '../models/TemplateListResponse';
+export * from '../models/TemplatePricingResponse';
+export * from '../models/TemplatePricingTableResponse';
 export * from '../models/TemplateRoleUpdateItem';
 export * from '../models/TemplateSettingsResponse';
 export * from '../models/TemplateSettingsUpdateRequest';
@@ -769,6 +785,7 @@ import { PricingTableRequestRowOptions } from '../models/PricingTableRequestRowO
 import { PricingTableRequestRowTier } from '../models/PricingTableRequestRowTier';
 import { PricingTableRequestSection } from '../models/PricingTableRequestSection';
 import { PricingTableResponse } from '../models/PricingTableResponse';
+import { PricingTableResponseColumn } from '../models/PricingTableResponseColumn';
 import { PricingTableResponseItem } from '../models/PricingTableResponseItem';
 import { PricingTableResponseItemDiscount } from '../models/PricingTableResponseItemDiscount';
 import { PricingTableResponseItemOptions } from '../models/PricingTableResponseItemOptions';
@@ -855,6 +872,7 @@ import { RecipientsGroupAssignedToMember } from '../models/RecipientsGroupAssign
 import { RequestError } from '../models/RequestError';
 import { RequestTooLargeError } from '../models/RequestTooLargeError';
 import { ResourceLink } from '../models/ResourceLink';
+import { RoleAssignedTo    , RoleAssignedToTypeEnum   } from '../models/RoleAssignedTo';
 import { SectionInfoResponse } from '../models/SectionInfoResponse';
 import { SmsOptOutChangelogListItem , SmsOptOutChangelogListItemStatusEnum    } from '../models/SmsOptOutChangelogListItem';
 import { SmsOptOutChangelogListResponse } from '../models/SmsOptOutChangelogListResponse';
@@ -879,7 +897,21 @@ import { TemplateDuplicateRequest } from '../models/TemplateDuplicateRequest';
 import { TemplateDuplicateResponse } from '../models/TemplateDuplicateResponse';
 import { TemplateDuplicateResponseMeta } from '../models/TemplateDuplicateResponseMeta';
 import { TemplateEditingSessionCreateResponse } from '../models/TemplateEditingSessionCreateResponse';
+import { TemplateField       , TemplateFieldTypeEnum     } from '../models/TemplateField';
+import { TemplateFieldBase         } from '../models/TemplateFieldBase';
+import { TemplateFieldCheckbox       , TemplateFieldCheckboxTypeEnum     } from '../models/TemplateFieldCheckbox';
+import { TemplateFieldCollectFile       , TemplateFieldCollectFileTypeEnum    } from '../models/TemplateFieldCollectFile';
+import { TemplateFieldDate       , TemplateFieldDateTypeEnum     } from '../models/TemplateFieldDate';
+import { TemplateFieldDropdown       , TemplateFieldDropdownTypeEnum     } from '../models/TemplateFieldDropdown';
+import { TemplateFieldInitials       , TemplateFieldInitialsTypeEnum    } from '../models/TemplateFieldInitials';
+import { TemplateFieldPayment       , TemplateFieldPaymentTypeEnum    } from '../models/TemplateFieldPayment';
+import { TemplateFieldRadioButtons       , TemplateFieldRadioButtonsTypeEnum     } from '../models/TemplateFieldRadioButtons';
+import { TemplateFieldSignature       , TemplateFieldSignatureTypeEnum    } from '../models/TemplateFieldSignature';
+import { TemplateFieldStamp       , TemplateFieldStampTypeEnum    } from '../models/TemplateFieldStamp';
+import { TemplateFieldText       , TemplateFieldTextTypeEnum     } from '../models/TemplateFieldText';
 import { TemplateListResponse } from '../models/TemplateListResponse';
+import { TemplatePricingResponse } from '../models/TemplatePricingResponse';
+import { TemplatePricingTableResponse } from '../models/TemplatePricingTableResponse';
 import { TemplateRoleUpdateItem } from '../models/TemplateRoleUpdateItem';
 import { TemplateSettingsResponse  } from '../models/TemplateSettingsResponse';
 import { TemplateSettingsUpdateRequest  } from '../models/TemplateSettingsUpdateRequest';
@@ -1058,7 +1090,19 @@ let enumsMap: Set<string> = new Set<string>([
     "RecipientTypeEnum",
     "RecipientVerificationPlaceEnum",
     "RecipientsGroupAssignedToTypeEnum",
+    "RoleAssignedToTypeEnum",
     "SmsOptOutChangelogListItemStatusEnum",
+    "TemplateFieldTypeEnum",
+    "TemplateFieldCheckboxTypeEnum",
+    "TemplateFieldCollectFileTypeEnum",
+    "TemplateFieldDateTypeEnum",
+    "TemplateFieldDropdownTypeEnum",
+    "TemplateFieldInitialsTypeEnum",
+    "TemplateFieldPaymentTypeEnum",
+    "TemplateFieldRadioButtonsTypeEnum",
+    "TemplateFieldSignatureTypeEnum",
+    "TemplateFieldStampTypeEnum",
+    "TemplateFieldTextTypeEnum",
     "TemplateStatusResponseStatusEnum",
     "UpdateDocumentActorTypeEnum",
     "UpdateDocumentRecipientTypeEnum",
@@ -1342,6 +1386,7 @@ let typeMap: {[index: string]: any} = {
     "PricingTableRequestRowTier": PricingTableRequestRowTier,
     "PricingTableRequestSection": PricingTableRequestSection,
     "PricingTableResponse": PricingTableResponse,
+    "PricingTableResponseColumn": PricingTableResponseColumn,
     "PricingTableResponseItem": PricingTableResponseItem,
     "PricingTableResponseItemDiscount": PricingTableResponseItemDiscount,
     "PricingTableResponseItemOptions": PricingTableResponseItemOptions,
@@ -1419,6 +1464,7 @@ let typeMap: {[index: string]: any} = {
     "RequestError": RequestError,
     "RequestTooLargeError": RequestTooLargeError,
     "ResourceLink": ResourceLink,
+    "RoleAssignedTo": RoleAssignedTo,
     "SectionInfoResponse": SectionInfoResponse,
     "SmsOptOutChangelogListItem": SmsOptOutChangelogListItem,
     "SmsOptOutChangelogListResponse": SmsOptOutChangelogListResponse,
@@ -1443,7 +1489,21 @@ let typeMap: {[index: string]: any} = {
     "TemplateDuplicateResponse": TemplateDuplicateResponse,
     "TemplateDuplicateResponseMeta": TemplateDuplicateResponseMeta,
     "TemplateEditingSessionCreateResponse": TemplateEditingSessionCreateResponse,
+    "TemplateField": TemplateField,
+    "TemplateFieldBase": TemplateFieldBase,
+    "TemplateFieldCheckbox": TemplateFieldCheckbox,
+    "TemplateFieldCollectFile": TemplateFieldCollectFile,
+    "TemplateFieldDate": TemplateFieldDate,
+    "TemplateFieldDropdown": TemplateFieldDropdown,
+    "TemplateFieldInitials": TemplateFieldInitials,
+    "TemplateFieldPayment": TemplateFieldPayment,
+    "TemplateFieldRadioButtons": TemplateFieldRadioButtons,
+    "TemplateFieldSignature": TemplateFieldSignature,
+    "TemplateFieldStamp": TemplateFieldStamp,
+    "TemplateFieldText": TemplateFieldText,
     "TemplateListResponse": TemplateListResponse,
+    "TemplatePricingResponse": TemplatePricingResponse,
+    "TemplatePricingTableResponse": TemplatePricingTableResponse,
     "TemplateRoleUpdateItem": TemplateRoleUpdateItem,
     "TemplateSettingsResponse": TemplateSettingsResponse,
     "TemplateSettingsUpdateRequest": TemplateSettingsUpdateRequest,

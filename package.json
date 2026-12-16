@@ -1,6 +1,6 @@
 {
   "name": "pandadoc-node-client",
-  "version": "7.0.0-rc.92",
+  "version": "7.0.0-rc.93",
   "description": "The Official PandaDoc Node client SDK",
   "author": "PandaDoc",
   "repository": {

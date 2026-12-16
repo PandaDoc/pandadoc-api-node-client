@@ -15,6 +15,9 @@ export class TemplateDetailsResponseCreatedBy {
     'firstName'?: string;
     'lastName'?: string;
     'avatar'?: string | null;
+    /**
+    * Workspace membership ID of the user who created the template.
+    */
     'membershipId'?: string;
 
     static readonly discriminator: string | undefined = undefined;

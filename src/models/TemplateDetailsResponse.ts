@@ -7,13 +7,14 @@
  * Do not edit the class manually.
  */
 
-import { Field } from '../models/Field';
-import { PricingResponse } from '../models/PricingResponse';
+import { DocumentLockInfo } from '../models/DocumentLockInfo';
 import { TableBlockSummary } from '../models/TableBlockSummary';
 import { TemplateDetailsContentPlaceholder } from '../models/TemplateDetailsContentPlaceholder';
 import { TemplateDetailsImage } from '../models/TemplateDetailsImage';
 import { TemplateDetailsResponseCreatedBy } from '../models/TemplateDetailsResponseCreatedBy';
 import { TemplateDetailsRole } from '../models/TemplateDetailsRole';
+import { TemplateField } from '../models/TemplateField';
+import { TemplatePricingResponse } from '../models/TemplatePricingResponse';
 import { Token } from '../models/Token';
 import { HttpFile } from '../http/http';
 
@@ -36,8 +37,8 @@ export class TemplateDetailsResponse {
     /**
     * Template fields.
     */
-    'fields'?: Array<Field>;
-    'pricing'?: PricingResponse;
+    'fields'?: Array<TemplateField>;
+    'pricing'?: TemplatePricingResponse;
     'tags'?: Array<string>;
     'roles'?: Array<TemplateDetailsRole>;
     'version'?: string;
@@ -47,6 +48,10 @@ export class TemplateDetailsResponse {
     */
     'tables'?: Array<TableBlockSummary>;
     'images'?: Array<TemplateDetailsImage>;
+    /**
+    * Active editing lock on the template, if any. `null` when the template is not locked or the lock has expired. 
+    */
+    'lock'?: DocumentLockInfo | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -110,13 +115,13 @@ export class TemplateDetailsResponse {
         {
             "name": "fields",
             "baseName": "fields",
-            "type": "Array<Field>",
+            "type": "Array<TemplateField>",
             "format": ""
         },
         {
             "name": "pricing",
             "baseName": "pricing",
-            "type": "PricingResponse",
+            "type": "TemplatePricingResponse",
             "format": ""
         },
         {
@@ -153,6 +158,12 @@ export class TemplateDetailsResponse {
             "name": "images",
             "baseName": "images",
             "type": "Array<TemplateDetailsImage>",
+            "format": ""
+        },
+        {
+            "name": "lock",
+            "baseName": "lock",
+            "type": "DocumentLockInfo",
             "format": ""
         }    ];
 

@@ -23,7 +23,7 @@ export class FieldInitials {
     /**
     * Placeholder of a field
     */
-    'placeholder'?: string;
+    'placeholder'?: string | null;
     'assignedTo'?: FieldBaseAssignedTo;
     'fieldId'?: string;
     /**
