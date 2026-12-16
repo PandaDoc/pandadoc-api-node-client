@@ -17,6 +17,14 @@ export class DocumentFieldsFieldAssignedTo {
     'phone'?: string;
     'recipientType'?: string;
     'hasCompleted'?: boolean;
+    /**
+    * Recipient\'s role on the document. `null` if not set.
+    */
+    'role'?: string | null;
+    /**
+    * All roles assigned to this recipient.
+    */
+    'roles'?: Array<string>;
     'signingOrder'?: any | null;
     'deliveryMethods'?: any | null;
     'redirect'?: any | null;
@@ -67,6 +75,18 @@ export class DocumentFieldsFieldAssignedTo {
             "name": "hasCompleted",
             "baseName": "has_completed",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "role",
+            "baseName": "role",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "roles",
+            "baseName": "roles",
+            "type": "Array<string>",
             "format": ""
         },
         {

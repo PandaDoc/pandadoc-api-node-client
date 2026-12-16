@@ -140,6 +140,8 @@ import { DocumentFieldsField } from '../models/DocumentFieldsField';
 import { DocumentFieldsFieldAssignedTo } from '../models/DocumentFieldsFieldAssignedTo';
 import { DocumentFieldsFieldCreate } from '../models/DocumentFieldsFieldCreate';
 import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
+import { DocumentFieldsLayoutCreate } from '../models/DocumentFieldsLayoutCreate';
+import { DocumentFieldsLayoutCreatePosition } from '../models/DocumentFieldsLayoutCreatePosition';
 import { DocumentFieldsLayoutPosition } from '../models/DocumentFieldsLayoutPosition';
 import { DocumentFieldsLayoutStyle } from '../models/DocumentFieldsLayoutStyle';
 import { DocumentFieldsListResponse } from '../models/DocumentFieldsListResponse';

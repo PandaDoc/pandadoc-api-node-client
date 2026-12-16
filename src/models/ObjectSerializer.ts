@@ -136,6 +136,8 @@ export * from '../models/DocumentFieldsField';
 export * from '../models/DocumentFieldsFieldAssignedTo';
 export * from '../models/DocumentFieldsFieldCreate';
 export * from '../models/DocumentFieldsLayout';
+export * from '../models/DocumentFieldsLayoutCreate';
+export * from '../models/DocumentFieldsLayoutCreatePosition';
 export * from '../models/DocumentFieldsLayoutPosition';
 export * from '../models/DocumentFieldsLayoutStyle';
 export * from '../models/DocumentFieldsListResponse';
@@ -630,6 +632,8 @@ import { DocumentFieldsField               } from '../models/DocumentFieldsField
 import { DocumentFieldsFieldAssignedTo } from '../models/DocumentFieldsFieldAssignedTo';
 import { DocumentFieldsFieldCreate       } from '../models/DocumentFieldsFieldCreate';
 import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
+import { DocumentFieldsLayoutCreate } from '../models/DocumentFieldsLayoutCreate';
+import { DocumentFieldsLayoutCreatePosition    } from '../models/DocumentFieldsLayoutCreatePosition';
 import { DocumentFieldsLayoutPosition    } from '../models/DocumentFieldsLayoutPosition';
 import { DocumentFieldsLayoutStyle } from '../models/DocumentFieldsLayoutStyle';
 import { DocumentFieldsListResponse } from '../models/DocumentFieldsListResponse';
@@ -1241,6 +1245,8 @@ let typeMap: {[index: string]: any} = {
     "DocumentFieldsFieldAssignedTo": DocumentFieldsFieldAssignedTo,
     "DocumentFieldsFieldCreate": DocumentFieldsFieldCreate,
     "DocumentFieldsLayout": DocumentFieldsLayout,
+    "DocumentFieldsLayoutCreate": DocumentFieldsLayoutCreate,
+    "DocumentFieldsLayoutCreatePosition": DocumentFieldsLayoutCreatePosition,
     "DocumentFieldsLayoutPosition": DocumentFieldsLayoutPosition,
     "DocumentFieldsLayoutStyle": DocumentFieldsLayoutStyle,
     "DocumentFieldsListResponse": DocumentFieldsListResponse,

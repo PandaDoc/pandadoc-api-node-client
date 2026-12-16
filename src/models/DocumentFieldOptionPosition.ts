@@ -10,11 +10,11 @@
 import { HttpFile } from '../http/http';
 
 /**
-* Option position relative to the field. Returned for `radio_buttons` fields.
+* Option position relative to the field. Present only for `radio_buttons` options.
 */
 export class DocumentFieldOptionPosition {
-    'offsetX'?: number;
-    'offsetY'?: number;
+    'offsetX': number;
+    'offsetY': number;
 
     static readonly discriminator: string | undefined = undefined;
 

@@ -9,7 +9,7 @@
 
 import { DocumentFieldSettingsCreate } from '../models/DocumentFieldSettingsCreate';
 import { DocumentFieldTypeEnum } from '../models/DocumentFieldTypeEnum';
-import { DocumentFieldsLayout } from '../models/DocumentFieldsLayout';
+import { DocumentFieldsLayoutCreate } from '../models/DocumentFieldsLayoutCreate';
 import { HttpFile } from '../http/http';
 
 /**
@@ -30,7 +30,7 @@ export class DocumentFieldsFieldCreate {
     */
     'assignedTo'?: string;
     'settings'?: DocumentFieldSettingsCreate;
-    'layout': DocumentFieldsLayout;
+    'layout': DocumentFieldsLayoutCreate;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -70,7 +70,7 @@ export class DocumentFieldsFieldCreate {
         {
             "name": "layout",
             "baseName": "layout",
-            "type": "DocumentFieldsLayout",
+            "type": "DocumentFieldsLayoutCreate",
             "format": ""
         }    ];
 
