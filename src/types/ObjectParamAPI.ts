@@ -117,6 +117,9 @@ import { DocumentDetailsResponseTemplate } from '../models/DocumentDetailsRespon
 import { DocumentDetailsText } from '../models/DocumentDetailsText';
 import { DocumentDocxExport } from '../models/DocumentDocxExport';
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
+import { DocumentDownloadCertificateModeEnum } from '../models/DocumentDownloadCertificateModeEnum';
+import { DocumentDownloadValidationError } from '../models/DocumentDownloadValidationError';
+import { DocumentDownloadValidationErrorDetail } from '../models/DocumentDownloadValidationErrorDetail';
 import { DocumentESignDisclosure } from '../models/DocumentESignDisclosure';
 import { DocumentESignDisclosureResult } from '../models/DocumentESignDisclosureResult';
 import { DocumentEditingSessionCreateResponse } from '../models/DocumentEditingSessionCreateResponse';
@@ -1655,6 +1658,13 @@ export interface DocumentDownloadAndExportApiDownloadProtectedDocumentRequest {
      * @memberof DocumentDownloadAndExportApidownloadProtectedDocument
      */
     separateFiles?: boolean
+    /**
+     * Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
+     * Defaults to: undefined
+     * @type DocumentDownloadCertificateModeEnum
+     * @memberof DocumentDownloadAndExportApidownloadProtectedDocument
+     */
+    certificate?: DocumentDownloadCertificateModeEnum
 }
 
 export class ObjectDocumentDownloadAndExportApi {
@@ -1724,7 +1734,7 @@ export class ObjectDocumentDownloadAndExportApi {
      * @param param the request object
      */
     public downloadProtectedDocumentWithHttpInfo(param: DocumentDownloadAndExportApiDownloadProtectedDocumentRequest, options?: ConfigurationOptions): Promise<HttpInfo<HttpFile | void>> {
-        return this.api.downloadProtectedDocumentWithHttpInfo(param.documentId, param.separateFiles,  options).toPromise();
+        return this.api.downloadProtectedDocumentWithHttpInfo(param.documentId, param.separateFiles, param.certificate,  options).toPromise();
     }
 
     /**
@@ -1733,7 +1743,7 @@ export class ObjectDocumentDownloadAndExportApi {
      * @param param the request object
      */
     public downloadProtectedDocument(param: DocumentDownloadAndExportApiDownloadProtectedDocumentRequest, options?: ConfigurationOptions): Promise<HttpFile | void> {
-        return this.api.downloadProtectedDocument(param.documentId, param.separateFiles,  options).toPromise();
+        return this.api.downloadProtectedDocument(param.documentId, param.separateFiles, param.certificate,  options).toPromise();
     }
 
 }

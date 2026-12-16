@@ -118,6 +118,9 @@ import { DocumentDetailsResponseTemplate } from '../models/DocumentDetailsRespon
 import { DocumentDetailsText } from '../models/DocumentDetailsText';
 import { DocumentDocxExport } from '../models/DocumentDocxExport';
 import { DocumentDocxExportStatusEnum } from '../models/DocumentDocxExportStatusEnum';
+import { DocumentDownloadCertificateModeEnum } from '../models/DocumentDownloadCertificateModeEnum';
+import { DocumentDownloadValidationError } from '../models/DocumentDownloadValidationError';
+import { DocumentDownloadValidationErrorDetail } from '../models/DocumentDownloadValidationErrorDetail';
 import { DocumentESignDisclosure } from '../models/DocumentESignDisclosure';
 import { DocumentESignDisclosureResult } from '../models/DocumentESignDisclosureResult';
 import { DocumentEditingSessionCreateResponse } from '../models/DocumentEditingSessionCreateResponse';
@@ -1715,11 +1718,12 @@ export class ObservableDocumentDownloadAndExportApi {
      * Download Protected Document
      * @param documentId Specify document ID. 
      * @param [separateFiles] Download document bundle as a zip-archive of separate PDFs (1 file per section).
+     * @param [certificate] Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
      */
-    public downloadProtectedDocumentWithHttpInfo(documentId: string, separateFiles?: boolean, _options?: ConfigurationOptions): Observable<HttpInfo<HttpFile | void>> {
+    public downloadProtectedDocumentWithHttpInfo(documentId: string, separateFiles?: boolean, certificate?: DocumentDownloadCertificateModeEnum, _options?: ConfigurationOptions): Observable<HttpInfo<HttpFile | void>> {
         const _config = mergeConfiguration(this.configuration, _options);
 
-        const requestContextPromise = this.requestFactory.downloadProtectedDocument(documentId, separateFiles, _config);
+        const requestContextPromise = this.requestFactory.downloadProtectedDocument(documentId, separateFiles, certificate, _config);
         // build promise chain
         let middlewarePreObservable = from<RequestContext>(requestContextPromise);
         for (const middleware of _config.middleware) {
@@ -1741,9 +1745,10 @@ export class ObservableDocumentDownloadAndExportApi {
      * Download Protected Document
      * @param documentId Specify document ID. 
      * @param [separateFiles] Download document bundle as a zip-archive of separate PDFs (1 file per section).
+     * @param [certificate] Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
      */
-    public downloadProtectedDocument(documentId: string, separateFiles?: boolean, _options?: ConfigurationOptions): Observable<HttpFile | void> {
-        return this.downloadProtectedDocumentWithHttpInfo(documentId, separateFiles, _options).pipe(map((apiResponse: HttpInfo<HttpFile | void>) => apiResponse.data));
+    public downloadProtectedDocument(documentId: string, separateFiles?: boolean, certificate?: DocumentDownloadCertificateModeEnum, _options?: ConfigurationOptions): Observable<HttpFile | void> {
+        return this.downloadProtectedDocumentWithHttpInfo(documentId, separateFiles, certificate, _options).pipe(map((apiResponse: HttpInfo<HttpFile | void>) => apiResponse.data));
     }
 
 }
