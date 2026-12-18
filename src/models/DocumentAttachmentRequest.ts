@@ -18,7 +18,7 @@ export class DocumentAttachmentRequest {
     */
     'name'?: string;
     /**
-    * URL link to the file to be attached to a document
+    * URL of the file to attach to the document. The URL must use HTTPS on port 443 and a host name, not an IP address. URLs with credentials (`https://user:password@host/`) are rejected. The URL can be at most 2048 characters long. The file can be at most 50 MB (52,428,800 bytes).
     */
     'source'?: string;
 

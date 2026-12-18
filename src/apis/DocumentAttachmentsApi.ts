@@ -26,7 +26,7 @@ import { ValidationError } from '../models/ValidationError';
 export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
-     * Creates an attachment for a particular document
+     * Creates an attachment for a particular document from a file URL.  > ⏱️ PandaDoc downloads the file after it sends the response. > > If the download fails, PandaDoc does not add the attachment, and the > response does not show the error. For example, the download fails when > the URL redirects, the host does not respond, or the file is larger than > 50 MB. To make sure that PandaDoc added the attachment, list the document > attachments. 
      * Create Document Attachment
      * @param documentId Specify document ID. 
      * @param documentAttachmentRequest The attachment to create: a publicly accessible &#x60;source&#x60; URL of the file, plus the &#x60;name&#x60; it should be stored under in the document. 
@@ -90,7 +90,7 @@ export class DocumentAttachmentsApiRequestFactory extends BaseAPIRequestFactory 
      * Creates an attachment for a particular document
      * Create Document Attachment From Upload
      * @param documentId Specify document ID. 
-     * @param file Binary file to be attached to a document
+     * @param file Binary file to be attached to a document. The file can be at most 50 MB (52,428,800 bytes).
      * @param name Optional name to set for uploaded file
      */
     public async createDocumentAttachmentFromUpload(documentId: string, file?: HttpFile, name?: string, _options?: Configuration): Promise<RequestContext> {

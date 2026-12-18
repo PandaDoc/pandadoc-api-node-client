@@ -13,6 +13,9 @@ import { HttpFile } from '../http/http';
 * Image block replacement payload pairing a block name with image URLs.
 */
 export class DocumentImageBlock {
+    /**
+    * URLs of the images to put in the block. Each URL must use HTTPS on port 443 and a host name, not an IP address. URLs with credentials (`https://user:password@host/`) are rejected. Each URL can be at most 2048 characters long.
+    */
     'urls': Array<string>;
     'name': string;
 
