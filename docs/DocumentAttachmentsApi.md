@@ -15,7 +15,7 @@ Method | HTTP request | Description
 # **createDocumentAttachment**
 > DocumentAttachmentResponse createDocumentAttachment(documentAttachmentRequest)
 
-Creates an attachment for a particular document
+Creates an attachment for a particular document from a file URL.  > ⏱️ PandaDoc downloads the file after it sends the response. > > If the download fails, PandaDoc does not add the attachment, and the > response does not show the error. For example, the download fails when > the URL redirects, the host does not respond, or the file is larger than > 50 MB. To make sure that PandaDoc added the attachment, list the document > attachments. 
 
 ### Example
 
@@ -98,7 +98,7 @@ const apiInstance = new pd_api.DocumentAttachmentsApi(configuration);
 const body:pd_api.DocumentAttachmentsApiCreateDocumentAttachmentFromUploadRequest = {
   // string | Specify document ID. 
   documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // HttpFile | Binary file to be attached to a document (optional)
+  // HttpFile | Binary file to be attached to a document. The file can be at most 50 MB (52,428,800 bytes). (optional)
   file: { data: Buffer.from(fs.readFileSync('/path/to/file', 'utf-8')), name: '/path/to/file' },
   // string | Optional name to set for uploaded file (optional)
   name: "Additional agreement",
@@ -115,7 +115,7 @@ apiInstance.createDocumentAttachmentFromUpload(body).then((data) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **documentId** | [**string**] | Specify document ID.  | defaults to undefined
- **file** | [**HttpFile**] | Binary file to be attached to a document | (optional) defaults to undefined
+ **file** | [**HttpFile**] | Binary file to be attached to a document. The file can be at most 50 MB (52,428,800 bytes). | (optional) defaults to undefined
  **name** | [**string**] | Optional name to set for uploaded file | (optional) defaults to undefined
 
 
