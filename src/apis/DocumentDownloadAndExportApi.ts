@@ -204,8 +204,8 @@ export class DocumentDownloadAndExportApiRequestFactory extends BaseAPIRequestFa
      * Download a completed document as a verifiable PDF (Download Protected Document) > 🚧 Production key only >  > This endpoint only works with a Production key. You\'ll get a 401 Unauthorized error when trying to use a Sandbox key.  Download a signed PDF of a completed document 
      * Download Protected Document
      * @param documentId Specify document ID. 
-     * @param separateFiles Download document bundle as a zip-archive of separate PDFs (1 file per section).
-     * @param certificate Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
+     * @param separateFiles Download document bundle as a zip-archive of separate PDFs (1 file per section; when combined with &#x60;certificate&#x3D;single&#x60;, the archive also includes a separate consolidated certificate PDF). 
+     * @param certificate Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;single&#x60; (beta) places one consolidated certificate at the end of the combined PDF, or as a separate certificate PDF (&#x60;certificate_{ref_number}.pdf&#x60;) alongside certificate-free section PDFs when &#x60;separate_files&#x3D;true&#x60;; &#x60;no_certificate&#x60; omits it. Workspace settings do not restrict the requested mode. If omitted, the document is downloaded with &#x60;per_section&#x60;. 
      */
     public async downloadProtectedDocument(documentId: string, separateFiles?: boolean, certificate?: DocumentDownloadCertificateModeEnum, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;

@@ -14,5 +14,6 @@ import { HttpFile } from '../http/http';
 */
 export enum DocumentDownloadCertificateModeEnum {
     PerSection = 'per_section',
-    NoCertificate = 'no_certificate'
+    NoCertificate = 'no_certificate',
+    Single = 'single'
 }
