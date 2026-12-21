@@ -235,9 +235,9 @@ const apiInstance = new pd_api.DocumentDownloadAndExportApi(configuration);
 const body:pd_api.DocumentDownloadAndExportApiDownloadProtectedDocumentRequest = {
   // string | Specify document ID. 
   documentId: "BhVzRcxH9Z2LgfPPGXFUBa",
-  // boolean | Download document bundle as a zip-archive of separate PDFs (1 file per section). (optional)
+  // boolean | Download document bundle as a zip-archive of separate PDFs (1 file per section; when combined with `certificate=single`, the archive also includes a separate consolidated certificate PDF).  (optional)
   separateFiles: false,
-  // DocumentDownloadCertificateModeEnum | Select the certificate mode for the downloaded document. `per_section` includes a certificate after each section; `no_certificate` omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with `per_section`.  (optional)
+  // DocumentDownloadCertificateModeEnum | Select the certificate mode for the downloaded document. `per_section` includes a certificate after each section; `single` (beta) places one consolidated certificate at the end of the combined PDF, or as a separate certificate PDF (`certificate_{ref_number}.pdf`) alongside certificate-free section PDFs when `separate_files=true`; `no_certificate` omits it. Workspace settings do not restrict the requested mode. If omitted, the document is downloaded with `per_section`.  (optional)
   certificate: "per_section",
 };
 
@@ -252,8 +252,8 @@ apiInstance.downloadProtectedDocument(body).then((data) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **documentId** | [**string**] | Specify document ID.  | defaults to undefined
- **separateFiles** | [**boolean**] | Download document bundle as a zip-archive of separate PDFs (1 file per section). | (optional) defaults to false
- **certificate** | **DocumentDownloadCertificateModeEnum** | Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;no_certificate&#x60; omits it. The requested mode must be allowed by the workspace settings. If omitted, the document is downloaded with &#x60;per_section&#x60;.  | (optional) defaults to undefined
+ **separateFiles** | [**boolean**] | Download document bundle as a zip-archive of separate PDFs (1 file per section; when combined with &#x60;certificate&#x3D;single&#x60;, the archive also includes a separate consolidated certificate PDF).  | (optional) defaults to false
+ **certificate** | **DocumentDownloadCertificateModeEnum** | Select the certificate mode for the downloaded document. &#x60;per_section&#x60; includes a certificate after each section; &#x60;single&#x60; (beta) places one consolidated certificate at the end of the combined PDF, or as a separate certificate PDF (&#x60;certificate_{ref_number}.pdf&#x60;) alongside certificate-free section PDFs when &#x60;separate_files&#x3D;true&#x60;; &#x60;no_certificate&#x60; omits it. Workspace settings do not restrict the requested mode. If omitted, the document is downloaded with &#x60;per_section&#x60;.  | (optional) defaults to undefined
 
 
 ### Return type
